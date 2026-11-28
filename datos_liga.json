@@ -35796,8 +35796,8 @@
             "IdCategoria": 218,
             "IdJornada": 2416,
             "IdGrupo": 156,
-            "IdEstadoPartido": 0,
-            "EstadoPartido": "Pendiente de Jugar",
+            "IdEstadoPartido": 11,
+            "EstadoPartido": "Disputado sin Incidencias",
             "IdCampo": 32,
             "Campo": "CALLE DE LA COSTA BRAVA, 4 - GIMNASIO - CUBIERTO",
             "CampoJuego": {
@@ -35824,9 +35824,9 @@
             "URLEscudoEquipoVisitante": "/static/escudos/Emblema_0001.jpg",
             "IdInstitucionVisitante": 1,
             "FechaHora": "2026-11-28T16:30:00",
-            "ResultadoEquipoLocal": 0,
-            "ResultadoEquipoVisitante": 0,
-            "IdEquipoGanador": 0,
+            "ResultadoEquipoLocal": 46,
+            "ResultadoEquipoVisitante": 6,
+            "IdEquipoGanador": 167,
             "ResultadoParcial1": "",
             "ResultadoParcial2": "",
             "ResultadoParcial3": "",
@@ -60446,8 +60446,8 @@
             "IdCategoria": 303,
             "IdJornada": 2571,
             "IdGrupo": 174,
-            "IdEstadoPartido": 0,
-            "EstadoPartido": "Pendiente de Jugar",
+            "IdEstadoPartido": 11,
+            "EstadoPartido": "Disputado sin Incidencias",
             "IdCampo": 98,
             "Campo": "CALLE DE JORGE JUAN, 165 - PATIO E.S.O. - EXTERIOR",
             "CampoJuego": {
@@ -60474,9 +60474,9 @@
             "URLEscudoEquipoVisitante": "/static/escudos/Emblema_0048.jpg",
             "IdInstitucionVisitante": 48,
             "FechaHora": "2026-11-28T11:30:00",
-            "ResultadoEquipoLocal": 0,
-            "ResultadoEquipoVisitante": 0,
-            "IdEquipoGanador": 0,
+            "ResultadoEquipoLocal": 2,
+            "ResultadoEquipoVisitante": 12,
+            "IdEquipoGanador": 194,
             "ResultadoParcial1": "",
             "ResultadoParcial2": "",
             "ResultadoParcial3": "",
@@ -62126,8 +62126,8 @@
             "IdCategoria": 303,
             "IdJornada": 2580,
             "IdGrupo": 175,
-            "IdEstadoPartido": 0,
-            "EstadoPartido": "Pendiente de Jugar",
+            "IdEstadoPartido": 11,
+            "EstadoPartido": "Disputado sin Incidencias",
             "IdCampo": 180,
             "Campo": "AVENIDA DE MADRID, 55 - PISTA 2 PABELLÓN - CUBIERTO",
             "CampoJuego": {
@@ -62154,9 +62154,9 @@
             "URLEscudoEquipoVisitante": "/static/escudos/Emblema_0049.jpg",
             "IdInstitucionVisitante": 49,
             "FechaHora": "2026-11-28T12:30:00",
-            "ResultadoEquipoLocal": 0,
+            "ResultadoEquipoLocal": 10,
             "ResultadoEquipoVisitante": 0,
-            "IdEquipoGanador": 0,
+            "IdEquipoGanador": 949,
             "ResultadoParcial1": "",
             "ResultadoParcial2": "",
             "ResultadoParcial3": "",
@@ -86057,8 +86057,8 @@
             "IdCategoria": 318,
             "IdJornada": 2810,
             "IdGrupo": 197,
-            "IdEstadoPartido": 0,
-            "EstadoPartido": "Pendiente de Jugar",
+            "IdEstadoPartido": 11,
+            "EstadoPartido": "Disputado sin Incidencias",
             "IdCampo": 98,
             "Campo": "CALLE DE JORGE JUAN, 165 - PATIO E.S.O. - EXTERIOR",
             "CampoJuego": {
@@ -86085,9 +86085,9 @@
             "URLEscudoEquipoVisitante": "/static/escudos/Emblema_0004.jpg",
             "IdInstitucionVisitante": 4,
             "FechaHora": "2026-11-28T12:45:00",
-            "ResultadoEquipoLocal": 0,
-            "ResultadoEquipoVisitante": 0,
-            "IdEquipoGanador": 0,
+            "ResultadoEquipoLocal": 7,
+            "ResultadoEquipoVisitante": 3,
+            "IdEquipoGanador": 1144,
             "ResultadoParcial1": "",
             "ResultadoParcial2": "",
             "ResultadoParcial3": "",
@@ -246738,8 +246738,8 @@
         "IdCategoria": 218,
         "IdJornada": 2416,
         "IdGrupo": 156,
-        "IdEstadoPartido": 0,
-        "EstadoPartido": "Pendiente de Jugar",
+        "IdEstadoPartido": 11,
+        "EstadoPartido": "Disputado sin Incidencias",
         "IdCampo": 32,
         "Campo": "CALLE DE LA COSTA BRAVA, 4 - GIMNASIO - CUBIERTO",
         "CampoJuego": {
@@ -246766,9 +246766,9 @@
         "URLEscudoEquipoVisitante": "/static/escudos/Emblema_0001.jpg",
         "IdInstitucionVisitante": 1,
         "FechaHora": "2026-11-28T16:30:00",
-        "ResultadoEquipoLocal": 0,
-        "ResultadoEquipoVisitante": 0,
-        "IdEquipoGanador": 0,
+        "ResultadoEquipoLocal": 46,
+        "ResultadoEquipoVisitante": 6,
+        "IdEquipoGanador": 167,
         "ResultadoParcial1": "",
         "ResultadoParcial2": "",
         "ResultadoParcial3": "",
@@ -311428,8 +311428,8 @@
         "IdCategoria": 303,
         "IdJornada": 2571,
         "IdGrupo": 174,
-        "IdEstadoPartido": 0,
-        "EstadoPartido": "Pendiente de Jugar",
+        "IdEstadoPartido": 11,
+        "EstadoPartido": "Disputado sin Incidencias",
         "IdCampo": 98,
         "Campo": "CALLE DE JORGE JUAN, 165 - PATIO E.S.O. - EXTERIOR",
         "CampoJuego": {
@@ -311456,9 +311456,9 @@
         "URLEscudoEquipoVisitante": "/static/escudos/Emblema_0048.jpg",
         "IdInstitucionVisitante": 48,
         "FechaHora": "2026-11-28T11:30:00",
-        "ResultadoEquipoLocal": 0,
-        "ResultadoEquipoVisitante": 0,
-        "IdEquipoGanador": 0,
+        "ResultadoEquipoLocal": 2,
+        "ResultadoEquipoVisitante": 12,
+        "IdEquipoGanador": 194,
         "ResultadoParcial1": "",
         "ResultadoParcial2": "",
         "ResultadoParcial3": "",
@@ -315602,8 +315602,8 @@
         "IdCategoria": 303,
         "IdJornada": 2580,
         "IdGrupo": 175,
-        "IdEstadoPartido": 0,
-        "EstadoPartido": "Pendiente de Jugar",
+        "IdEstadoPartido": 11,
+        "EstadoPartido": "Disputado sin Incidencias",
         "IdCampo": 180,
         "Campo": "AVENIDA DE MADRID, 55 - PISTA 2 PABELLÓN - CUBIERTO",
         "CampoJuego": {
@@ -315630,9 +315630,9 @@
         "URLEscudoEquipoVisitante": "/static/escudos/Emblema_0049.jpg",
         "IdInstitucionVisitante": 49,
         "FechaHora": "2026-11-28T12:30:00",
-        "ResultadoEquipoLocal": 0,
+        "ResultadoEquipoLocal": 10,
         "ResultadoEquipoVisitante": 0,
-        "IdEquipoGanador": 0,
+        "IdEquipoGanador": 949,
         "ResultadoParcial1": "",
         "ResultadoParcial2": "",
         "ResultadoParcial3": "",
@@ -383147,8 +383147,8 @@
         "IdCategoria": 318,
         "IdJornada": 2810,
         "IdGrupo": 197,
-        "IdEstadoPartido": 0,
-        "EstadoPartido": "Pendiente de Jugar",
+        "IdEstadoPartido": 11,
+        "EstadoPartido": "Disputado sin Incidencias",
         "IdCampo": 98,
         "Campo": "CALLE DE JORGE JUAN, 165 - PATIO E.S.O. - EXTERIOR",
         "CampoJuego": {
@@ -383175,9 +383175,9 @@
         "URLEscudoEquipoVisitante": "/static/escudos/Emblema_0004.jpg",
         "IdInstitucionVisitante": 4,
         "FechaHora": "2026-11-28T12:45:00",
-        "ResultadoEquipoLocal": 0,
-        "ResultadoEquipoVisitante": 0,
-        "IdEquipoGanador": 0,
+        "ResultadoEquipoLocal": 7,
+        "ResultadoEquipoVisitante": 3,
+        "IdEquipoGanador": 1144,
         "ResultadoParcial1": "",
         "ResultadoParcial2": "",
         "ResultadoParcial3": "",
@@ -527063,10 +527063,10 @@
       {
         "NombreEquipo": "EL PRADO \"NEGRO\"",
         "URLEscudo": "/static/escudos/Emblema_0104_EL PR.JPG",
-        "Puntos": 4,
-        "Jugados": 2,
-        "GF": 86,
-        "GC": 4,
+        "Puntos": 6,
+        "Jugados": 3,
+        "GF": 132,
+        "GC": 10,
         "Posicion": 1
       },
       {
@@ -527115,21 +527115,21 @@
         "Posicion": 6
       },
       {
-        "NombreEquipo": "SANTA ANA Y SAN RAFAEL",
-        "URLEscudo": "/static/escudos/Emblema_0001.jpg",
-        "Puntos": 0,
-        "Jugados": 1,
-        "GF": 6,
-        "GC": 46,
-        "Posicion": 7
-      },
-      {
         "NombreEquipo": "NUESTRA SEÑORA DE LAS NIEVES",
         "URLEscudo": "/static/escudos/Emblema_0022_NUEST.PNG",
         "Puntos": 0,
         "Jugados": 1,
         "GF": 1,
         "GC": 42,
+        "Posicion": 7
+      },
+      {
+        "NombreEquipo": "SANTA ANA Y SAN RAFAEL",
+        "URLEscudo": "/static/escudos/Emblema_0001.jpg",
+        "Puntos": 0,
+        "Jugados": 2,
+        "GF": 12,
+        "GC": 92,
         "Posicion": 8
       },
       {
@@ -528528,13 +528528,22 @@
         "Posicion": 1
       },
       {
+        "NombreEquipo": "CLARET \"B\"",
+        "URLEscudo": "/static/escudos/Emblema_0048.jpg",
+        "Puntos": 3,
+        "Jugados": 2,
+        "GF": 17,
+        "GC": 7,
+        "Posicion": 2
+      },
+      {
         "NombreEquipo": "JESÚS MARÍA \"C\"",
         "URLEscudo": "/static/escudos/Emblema_0029.jpg",
         "Puntos": 2,
         "Jugados": 1,
         "GF": 10,
         "GC": 4,
-        "Posicion": 2
+        "Posicion": 3
       },
       {
         "NombreEquipo": "SANTA MARÍA DEL PILAR \"C\"",
@@ -528543,7 +528552,7 @@
         "Jugados": 1,
         "GF": 5,
         "GC": 4,
-        "Posicion": 3
+        "Posicion": 4
       },
       {
         "NombreEquipo": "EL VALLE VALDEBERNARDO \"E\"",
@@ -528552,7 +528561,7 @@
         "Jugados": 1,
         "GF": 4,
         "GC": 3,
-        "Posicion": 4
+        "Posicion": 5
       },
       {
         "NombreEquipo": "SANTA ANA Y SAN RAFAEL \"A\"",
@@ -528561,7 +528570,7 @@
         "Jugados": 3,
         "GF": 15,
         "GC": 17,
-        "Posicion": 5
+        "Posicion": 6
       },
       {
         "NombreEquipo": "AGUSTINIANO \"C\"",
@@ -528570,15 +528579,6 @@
         "Jugados": 3,
         "GF": 11,
         "GC": 18,
-        "Posicion": 6
-      },
-      {
-        "NombreEquipo": "CLARET \"B\"",
-        "URLEscudo": "/static/escudos/Emblema_0048.jpg",
-        "Puntos": 1,
-        "Jugados": 1,
-        "GF": 5,
-        "GC": 5,
         "Posicion": 7
       },
       {
@@ -528594,9 +528594,9 @@
         "NombreEquipo": "SAGRADA FAMILIA JORGE JUAN",
         "URLEscudo": "/static/escudos/Emblema_0058.jpg",
         "Puntos": 1,
-        "Jugados": 2,
-        "GF": 6,
-        "GC": 10,
+        "Jugados": 3,
+        "GF": 8,
+        "GC": 22,
         "Posicion": 9
       },
       {
@@ -528611,21 +528611,21 @@
     ],
     "2_112_0_175": [
       {
+        "NombreEquipo": "FRAY LUIS DE LEÓN \"A\"",
+        "URLEscudo": "/static/escudos/Emblema_0002.jpg",
+        "Puntos": 6,
+        "Jugados": 3,
+        "GF": 22,
+        "GC": 0,
+        "Posicion": 1
+      },
+      {
         "NombreEquipo": "SAGRADOS CORAZONES \"A\"",
         "URLEscudo": "/static/escudos/Emblema_0053.jpg",
         "Puntos": 4,
         "Jugados": 2,
         "GF": 20,
         "GC": 7,
-        "Posicion": 1
-      },
-      {
-        "NombreEquipo": "FRAY LUIS DE LEÓN \"A\"",
-        "URLEscudo": "/static/escudos/Emblema_0002.jpg",
-        "Puntos": 4,
-        "Jugados": 2,
-        "GF": 12,
-        "GC": 0,
         "Posicion": 2
       },
       {
@@ -528674,21 +528674,21 @@
         "Posicion": 7
       },
       {
-        "NombreEquipo": "RAFAELA YBARRA",
-        "URLEscudo": "/static/escudos/Emblema_0049.jpg",
-        "Puntos": 0,
-        "Jugados": 1,
-        "GF": 2,
-        "GC": 11,
-        "Posicion": 8
-      },
-      {
         "NombreEquipo": "JESÚS MAESTRO FET \"BLANCO\"",
         "URLEscudo": "/static/escudos/Emblema_0072.jpg",
         "Puntos": 0,
         "Jugados": 1,
         "GF": 0,
         "GC": 10,
+        "Posicion": 8
+      },
+      {
+        "NombreEquipo": "RAFAELA YBARRA",
+        "URLEscudo": "/static/escudos/Emblema_0049.jpg",
+        "Puntos": 0,
+        "Jugados": 2,
+        "GF": 2,
+        "GC": 21,
         "Posicion": 9
       }
     ],
@@ -529920,19 +529920,19 @@
       {
         "NombreEquipo": "SAGRADA FAMILIA JORGE JUAN",
         "URLEscudo": "/static/escudos/Emblema_0058.jpg",
-        "Puntos": 4,
-        "Jugados": 2,
-        "GF": 18,
-        "GC": 3,
+        "Puntos": 6,
+        "Jugados": 3,
+        "GF": 25,
+        "GC": 6,
         "Posicion": 2
       },
       {
         "NombreEquipo": "PUREZA DE MARÍA",
         "URLEscudo": "/static/escudos/Emblema_0004.jpg",
         "Puntos": 2,
-        "Jugados": 2,
-        "GF": 5,
-        "GC": 12,
+        "Jugados": 3,
+        "GF": 8,
+        "GC": 19,
         "Posicion": 3
       },
       {
