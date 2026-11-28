@@ -20459,8 +20459,8 @@
             "IdCategoria": 209,
             "IdJornada": 2214,
             "IdGrupo": 138,
-            "IdEstadoPartido": 0,
-            "EstadoPartido": "Pendiente de Jugar",
+            "IdEstadoPartido": 11,
+            "EstadoPartido": "Disputado sin Incidencias",
             "IdCampo": 70,
             "Campo": "CALLE DE MAR CASPIO, 21 - POLIDEPORTIVO - CUBIERTO",
             "CampoJuego": {
@@ -20487,9 +20487,9 @@
             "URLEscudoEquipoVisitante": "/static/escudos/Emblema_0029.jpg",
             "IdInstitucionVisitante": 29,
             "FechaHora": "2026-11-28T09:00:00",
-            "ResultadoEquipoLocal": 0,
+            "ResultadoEquipoLocal": 40,
             "ResultadoEquipoVisitante": 0,
-            "IdEquipoGanador": 0,
+            "IdEquipoGanador": 120,
             "ResultadoParcial1": "",
             "ResultadoParcial2": "",
             "ResultadoParcial3": "",
@@ -25656,8 +25656,8 @@
             "IdCategoria": 212,
             "IdJornada": 2265,
             "IdGrupo": 142,
-            "IdEstadoPartido": 0,
-            "EstadoPartido": "Pendiente de Jugar",
+            "IdEstadoPartido": 11,
+            "EstadoPartido": "Disputado sin Incidencias",
             "IdCampo": 70,
             "Campo": "CALLE DE MAR CASPIO, 21 - POLIDEPORTIVO - CUBIERTO",
             "CampoJuego": {
@@ -25684,9 +25684,9 @@
             "URLEscudoEquipoVisitante": "/static/escudos/Emblema_0101.jpg",
             "IdInstitucionVisitante": 101,
             "FechaHora": "2026-11-28T10:30:00",
-            "ResultadoEquipoLocal": 0,
-            "ResultadoEquipoVisitante": 0,
-            "IdEquipoGanador": 0,
+            "ResultadoEquipoLocal": 41,
+            "ResultadoEquipoVisitante": 34,
+            "IdEquipoGanador": 1054,
             "ResultadoParcial1": "",
             "ResultadoParcial2": "",
             "ResultadoParcial3": "",
@@ -196349,8 +196349,8 @@
         "IdCategoria": 209,
         "IdJornada": 2214,
         "IdGrupo": 138,
-        "IdEstadoPartido": 0,
-        "EstadoPartido": "Pendiente de Jugar",
+        "IdEstadoPartido": 11,
+        "EstadoPartido": "Disputado sin Incidencias",
         "IdCampo": 70,
         "Campo": "CALLE DE MAR CASPIO, 21 - POLIDEPORTIVO - CUBIERTO",
         "CampoJuego": {
@@ -196377,9 +196377,9 @@
         "URLEscudoEquipoVisitante": "/static/escudos/Emblema_0029.jpg",
         "IdInstitucionVisitante": 29,
         "FechaHora": "2026-11-28T09:00:00",
-        "ResultadoEquipoLocal": 0,
+        "ResultadoEquipoLocal": 40,
         "ResultadoEquipoVisitante": 0,
-        "IdEquipoGanador": 0,
+        "IdEquipoGanador": 120,
         "ResultadoParcial1": "",
         "ResultadoParcial2": "",
         "ResultadoParcial3": "",
@@ -214555,8 +214555,8 @@
         "IdCategoria": 212,
         "IdJornada": 2265,
         "IdGrupo": 142,
-        "IdEstadoPartido": 0,
-        "EstadoPartido": "Pendiente de Jugar",
+        "IdEstadoPartido": 11,
+        "EstadoPartido": "Disputado sin Incidencias",
         "IdCampo": 70,
         "Campo": "CALLE DE MAR CASPIO, 21 - POLIDEPORTIVO - CUBIERTO",
         "CampoJuego": {
@@ -214583,9 +214583,9 @@
         "URLEscudoEquipoVisitante": "/static/escudos/Emblema_0101.jpg",
         "IdInstitucionVisitante": 101,
         "FechaHora": "2026-11-28T10:30:00",
-        "ResultadoEquipoLocal": 0,
-        "ResultadoEquipoVisitante": 0,
-        "IdEquipoGanador": 0,
+        "ResultadoEquipoLocal": 41,
+        "ResultadoEquipoVisitante": 34,
+        "IdEquipoGanador": 1054,
         "ResultadoParcial1": "",
         "ResultadoParcial2": "",
         "ResultadoParcial3": "",
@@ -526243,21 +526243,21 @@
     ],
     "1_102_0_138": [
       {
+        "NombreEquipo": "MIRAMADRID",
+        "URLEscudo": "/static/escudos/Emblema_0010.jpg",
+        "Puntos": 6,
+        "Jugados": 3,
+        "GF": 125,
+        "GC": 35,
+        "Posicion": 1
+      },
+      {
         "NombreEquipo": "EL VALLE VALDEBERNARDO",
         "URLEscudo": "/static/escudos/Emblema_0152.jpg",
         "Puntos": 4,
         "Jugados": 2,
         "GF": 83,
         "GC": 32,
-        "Posicion": 1
-      },
-      {
-        "NombreEquipo": "MIRAMADRID",
-        "URLEscudo": "/static/escudos/Emblema_0010.jpg",
-        "Puntos": 4,
-        "Jugados": 2,
-        "GF": 85,
-        "GC": 35,
         "Posicion": 2
       },
       {
@@ -526327,9 +526327,9 @@
         "NombreEquipo": "JESÚS MARÍA \"C\"",
         "URLEscudo": "/static/escudos/Emblema_0029.jpg",
         "Puntos": 0,
-        "Jugados": 2,
+        "Jugados": 3,
         "GF": 11,
-        "GC": 91,
+        "GC": 131,
         "Posicion": 10
       }
     ],
@@ -526566,13 +526566,22 @@
         "Posicion": 3
       },
       {
+        "NombreEquipo": "MIRAMADRID \"B\"",
+        "URLEscudo": "/static/escudos/Emblema_0010.jpg",
+        "Puntos": 2,
+        "Jugados": 2,
+        "GF": 65,
+        "GC": 98,
+        "Posicion": 4
+      },
+      {
         "NombreEquipo": "MENESIANO",
         "URLEscudo": "/static/escudos/Emblema_0101.jpg",
         "Puntos": 0,
-        "Jugados": 0,
-        "GF": 0,
-        "GC": 0,
-        "Posicion": 4
+        "Jugados": 1,
+        "GF": 34,
+        "GC": 41,
+        "Posicion": 5
       },
       {
         "NombreEquipo": "ALAMEDA INTERNATIONAL SCHOOL",
@@ -526581,15 +526590,6 @@
         "Jugados": 1,
         "GF": 24,
         "GC": 44,
-        "Posicion": 5
-      },
-      {
-        "NombreEquipo": "MIRAMADRID \"B\"",
-        "URLEscudo": "/static/escudos/Emblema_0010.jpg",
-        "Puntos": 0,
-        "Jugados": 1,
-        "GF": 24,
-        "GC": 64,
         "Posicion": 6
       },
       {
