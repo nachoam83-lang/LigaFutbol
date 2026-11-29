@@ -7659,8 +7659,8 @@
             "IdCategoria": 203,
             "IdJornada": 2015,
             "IdGrupo": 122,
-            "IdEstadoPartido": 0,
-            "EstadoPartido": "Pendiente de Jugar",
+            "IdEstadoPartido": 11,
+            "EstadoPartido": "Disputado sin Incidencias",
             "IdCampo": 7,
             "Campo": "CALLE DEL GUADALQUIVIR, 9 - PATIO MAYORES 1 - EXTERIOR",
             "CampoJuego": {
@@ -7687,9 +7687,9 @@
             "URLEscudoEquipoVisitante": "/Documentos/Instituciones/12/Emblema_0012_NUEST.JPEG",
             "IdInstitucionVisitante": 12,
             "FechaHora": "2026-11-29T11:00:00",
-            "ResultadoEquipoLocal": 0,
-            "ResultadoEquipoVisitante": 0,
-            "IdEquipoGanador": 0,
+            "ResultadoEquipoLocal": 52,
+            "ResultadoEquipoVisitante": 22,
+            "IdEquipoGanador": 634,
             "ResultadoParcial1": "",
             "ResultadoParcial2": "",
             "ResultadoParcial3": "",
@@ -11485,8 +11485,8 @@
             "IdCategoria": 206,
             "IdJornada": 2150,
             "IdGrupo": 132,
-            "IdEstadoPartido": 0,
-            "EstadoPartido": "Pendiente de Jugar",
+            "IdEstadoPartido": 11,
+            "EstadoPartido": "Disputado sin Incidencias",
             "IdCampo": 7,
             "Campo": "CALLE DEL GUADALQUIVIR, 9 - PATIO MAYORES 1 - EXTERIOR",
             "CampoJuego": {
@@ -11513,9 +11513,9 @@
             "URLEscudoEquipoVisitante": "/documentos/wallimages/imagepath/Emblema_0079.jpg",
             "IdInstitucionVisitante": 79,
             "FechaHora": "2026-11-29T12:30:00",
-            "ResultadoEquipoLocal": 0,
-            "ResultadoEquipoVisitante": 0,
-            "IdEquipoGanador": 0,
+            "ResultadoEquipoLocal": 42,
+            "ResultadoEquipoVisitante": 6,
+            "IdEquipoGanador": 645,
             "ResultadoParcial1": "",
             "ResultadoParcial2": "",
             "ResultadoParcial3": "",
@@ -155635,8 +155635,8 @@
         "IdCategoria": 203,
         "IdJornada": 2015,
         "IdGrupo": 122,
-        "IdEstadoPartido": 0,
-        "EstadoPartido": "Pendiente de Jugar",
+        "IdEstadoPartido": 11,
+        "EstadoPartido": "Disputado sin Incidencias",
         "IdCampo": 7,
         "Campo": "CALLE DEL GUADALQUIVIR, 9 - PATIO MAYORES 1 - EXTERIOR",
         "CampoJuego": {
@@ -155663,9 +155663,9 @@
         "URLEscudoEquipoVisitante": "/static/escudos/Emblema_0012_NUEST.JPEG",
         "IdInstitucionVisitante": 12,
         "FechaHora": "2026-11-29T11:00:00",
-        "ResultadoEquipoLocal": 0,
-        "ResultadoEquipoVisitante": 0,
-        "IdEquipoGanador": 0,
+        "ResultadoEquipoLocal": 52,
+        "ResultadoEquipoVisitante": 22,
+        "IdEquipoGanador": 634,
         "ResultadoParcial1": "",
         "ResultadoParcial2": "",
         "ResultadoParcial3": "",
@@ -168967,8 +168967,8 @@
         "IdCategoria": 206,
         "IdJornada": 2150,
         "IdGrupo": 132,
-        "IdEstadoPartido": 0,
-        "EstadoPartido": "Pendiente de Jugar",
+        "IdEstadoPartido": 11,
+        "EstadoPartido": "Disputado sin Incidencias",
         "IdCampo": 7,
         "Campo": "CALLE DEL GUADALQUIVIR, 9 - PATIO MAYORES 1 - EXTERIOR",
         "CampoJuego": {
@@ -168995,9 +168995,9 @@
         "URLEscudoEquipoVisitante": "/static/escudos/Emblema_0079.jpg",
         "IdInstitucionVisitante": 79,
         "FechaHora": "2026-11-29T12:30:00",
-        "ResultadoEquipoLocal": 0,
-        "ResultadoEquipoVisitante": 0,
-        "IdEquipoGanador": 0,
+        "ResultadoEquipoLocal": 42,
+        "ResultadoEquipoVisitante": 6,
+        "IdEquipoGanador": 645,
         "ResultadoParcial1": "",
         "ResultadoParcial2": "",
         "ResultadoParcial3": "",
@@ -248723,8 +248723,8 @@
         "IdCategoria": 221,
         "IdJornada": 2424,
         "IdGrupo": 157,
-        "IdEstadoPartido": 0,
-        "EstadoPartido": "Pendiente de Jugar",
+        "IdEstadoPartido": 11,
+        "EstadoPartido": "Disputado sin Incidencias",
         "IdCampo": 334,
         "Campo": "CALLE DE LEO, 4 - PISTA BASKET 1 - EXTERIOR",
         "CampoJuego": {
@@ -248751,9 +248751,9 @@
         "URLEscudoEquipoVisitante": "/static/escudos/Emblema_0107.jpg",
         "IdInstitucionVisitante": 107,
         "FechaHora": "2026-11-29T11:00:00",
-        "ResultadoEquipoLocal": null,
-        "ResultadoEquipoVisitante": null,
-        "IdEquipoGanador": 0,
+        "ResultadoEquipoLocal": 39,
+        "ResultadoEquipoVisitante": 23,
+        "IdEquipoGanador": 901,
         "ResultadoParcial1": "",
         "ResultadoParcial2": "",
         "ResultadoParcial3": "",
@@ -523839,13 +523839,22 @@
         "Posicion": 4
       },
       {
+        "NombreEquipo": "LA SALLE MARAVILLAS \"AMARILLO\"",
+        "URLEscudo": "/static/escudos/Emblema_0066_LA SA.JPG",
+        "Puntos": 2,
+        "Jugados": 2,
+        "GF": 60,
+        "GC": 59,
+        "Posicion": 5
+      },
+      {
         "NombreEquipo": "SANTA FRANCISCA JAVIER CABRINI",
         "URLEscudo": "/static/escudos/Emblema_0005.jpg",
         "Puntos": 2,
         "Jugados": 2,
         "GF": 55,
         "GC": 64,
-        "Posicion": 5
+        "Posicion": 6
       },
       {
         "NombreEquipo": "MATER IMMACULATA",
@@ -523854,7 +523863,7 @@
         "Jugados": 0,
         "GF": 0,
         "GC": 0,
-        "Posicion": 6
+        "Posicion": 7
       },
       {
         "NombreEquipo": "INTERNACIONAL J. H. NEWMAN",
@@ -523863,24 +523872,15 @@
         "Jugados": 2,
         "GF": 32,
         "GC": 57,
-        "Posicion": 7
-      },
-      {
-        "NombreEquipo": "LA SALLE MARAVILLAS \"AMARILLO\"",
-        "URLEscudo": "/static/escudos/Emblema_0066_LA SA.JPG",
-        "Puntos": 0,
-        "Jugados": 1,
-        "GF": 8,
-        "GC": 37,
         "Posicion": 8
       },
       {
         "NombreEquipo": "NUESTRA SEÑORA DEL PILAR \"B\"",
         "URLEscudo": "/static/escudos/Emblema_0012_NUEST.JPEG",
         "Puntos": 0,
-        "Jugados": 1,
-        "GF": 6,
-        "GC": 35,
+        "Jugados": 2,
+        "GF": 28,
+        "GC": 87,
         "Posicion": 9
       }
     ],
@@ -524052,13 +524052,22 @@
         "Posicion": 2
       },
       {
+        "NombreEquipo": "LA SALLE MARAVILLAS \"AMARILLO\"",
+        "URLEscudo": "/static/escudos/Emblema_0066_LA SA.JPG",
+        "Puntos": 2,
+        "Jugados": 1,
+        "GF": 42,
+        "GC": 6,
+        "Posicion": 3
+      },
+      {
         "NombreEquipo": "SAN PATRICIO SERRANO \"B\"",
         "URLEscudo": "/static/escudos/Emblema_0003_SAN P.JPG",
         "Puntos": 2,
         "Jugados": 2,
         "GF": 49,
         "GC": 23,
-        "Posicion": 3
+        "Posicion": 4
       },
       {
         "NombreEquipo": "NUESTRA SEÑORA DEL PILAR",
@@ -524067,25 +524076,7 @@
         "Jugados": 3,
         "GF": 28,
         "GC": 107,
-        "Posicion": 4
-      },
-      {
-        "NombreEquipo": "LA SALLE MARAVILLAS \"AMARILLO\"",
-        "URLEscudo": "/static/escudos/Emblema_0066_LA SA.JPG",
-        "Puntos": 0,
-        "Jugados": 0,
-        "GF": 0,
-        "GC": 0,
         "Posicion": 5
-      },
-      {
-        "NombreEquipo": "NUESTRA SEÑORA DEL LORETO FESD \"A\"",
-        "URLEscudo": "/static/escudos/Emblema_0079.jpg",
-        "Puntos": 0,
-        "Jugados": 1,
-        "GF": 13,
-        "GC": 29,
-        "Posicion": 6
       },
       {
         "NombreEquipo": "CALASANCIO",
@@ -524094,7 +524085,7 @@
         "Jugados": 2,
         "GF": 26,
         "GC": 68,
-        "Posicion": 7
+        "Posicion": 6
       },
       {
         "NombreEquipo": "JESÚS MAESTRO FET \"BLANCO\"",
@@ -524103,6 +524094,15 @@
         "Jugados": 2,
         "GF": 53,
         "GC": 104,
+        "Posicion": 7
+      },
+      {
+        "NombreEquipo": "NUESTRA SEÑORA DEL LORETO FESD \"A\"",
+        "URLEscudo": "/static/escudos/Emblema_0079.jpg",
+        "Puntos": 0,
+        "Jugados": 2,
+        "GF": 19,
+        "GC": 71,
         "Posicion": 8
       }
     ],
@@ -525469,13 +525469,22 @@
         "Posicion": 6
       },
       {
+        "NombreEquipo": "PUREZA DE MARÍA",
+        "URLEscudo": "/static/escudos/Emblema_0004.jpg",
+        "Puntos": 2,
+        "Jugados": 3,
+        "GF": 93,
+        "GC": 82,
+        "Posicion": 7
+      },
+      {
         "NombreEquipo": "NUESTRA SEÑORA DEL LORETO FESD",
         "URLEscudo": "/static/escudos/Emblema_0079.jpg",
         "Puntos": 2,
         "Jugados": 1,
         "GF": 30,
         "GC": 28,
-        "Posicion": 7
+        "Posicion": 8
       },
       {
         "NombreEquipo": "SAGRADA FAMILIA JORGE JUAN",
@@ -525484,7 +525493,7 @@
         "Jugados": 2,
         "GF": 61,
         "GC": 62,
-        "Posicion": 8
+        "Posicion": 9
       },
       {
         "NombreEquipo": "LA SALLE MARAVILLAS",
@@ -525493,7 +525502,7 @@
         "Jugados": 2,
         "GF": 59,
         "GC": 62,
-        "Posicion": 9
+        "Posicion": 10
       },
       {
         "NombreEquipo": "NUESTRA SEÑORA DEL PILAR",
@@ -525502,25 +525511,7 @@
         "Jugados": 3,
         "GF": 64,
         "GC": 133,
-        "Posicion": 10
-      },
-      {
-        "NombreEquipo": "PUREZA DE MARÍA",
-        "URLEscudo": "/static/escudos/Emblema_0004.jpg",
-        "Puntos": 0,
-        "Jugados": 2,
-        "GF": 54,
-        "GC": 59,
         "Posicion": 11
-      },
-      {
-        "NombreEquipo": "SAGRADO CORAZÓN CHAMARTÍN \"A\"",
-        "URLEscudo": "/static/escudos/Emblema_0107.jpg",
-        "Puntos": 0,
-        "Jugados": 1,
-        "GF": 13,
-        "GC": 33,
-        "Posicion": 12
       },
       {
         "NombreEquipo": "ESCUELAS PÍAS DE ALUCHE",
@@ -525529,6 +525520,15 @@
         "Jugados": 3,
         "GF": 84,
         "GC": 115,
+        "Posicion": 12
+      },
+      {
+        "NombreEquipo": "SAGRADO CORAZÓN CHAMARTÍN \"A\"",
+        "URLEscudo": "/static/escudos/Emblema_0107.jpg",
+        "Puntos": 0,
+        "Jugados": 2,
+        "GF": 36,
+        "GC": 72,
         "Posicion": 13
       },
       {
