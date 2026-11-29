@@ -92827,8 +92827,8 @@
             "IdCategoria": 400,
             "IdJornada": 2904,
             "IdGrupo": 206,
-            "IdEstadoPartido": 0,
-            "EstadoPartido": "Pendiente de Jugar",
+            "IdEstadoPartido": 11,
+            "EstadoPartido": "Disputado sin Incidencias",
             "IdCampo": 429,
             "Campo": "CALLE DE LA INFANTA MARÍA, S/N - PISTA 1 POLIDEPORTIVO - CUBIERTO",
             "CampoJuego": {
@@ -92855,11 +92855,11 @@
             "URLEscudoEquipoVisitante": "/documentos/wallimages/imagepath/Emblema_0149.jpg",
             "IdInstitucionVisitante": 149,
             "FechaHora": "2026-11-29T09:00:00",
-            "ResultadoEquipoLocal": 0,
+            "ResultadoEquipoLocal": 2,
             "ResultadoEquipoVisitante": 0,
-            "IdEquipoGanador": 0,
-            "ResultadoParcial1": "",
-            "ResultadoParcial2": "",
+            "IdEquipoGanador": 301,
+            "ResultadoParcial1": "25 - 23",
+            "ResultadoParcial2": "25 - 18",
             "ResultadoParcial3": "",
             "ResultadoParcial4": "",
             "ResultadoParcial5": "",
@@ -406845,8 +406845,8 @@
         "IdCategoria": 400,
         "IdJornada": 2904,
         "IdGrupo": 206,
-        "IdEstadoPartido": 0,
-        "EstadoPartido": "Pendiente de Jugar",
+        "IdEstadoPartido": 11,
+        "EstadoPartido": "Disputado sin Incidencias",
         "IdCampo": 429,
         "Campo": "CALLE DE LA INFANTA MARÍA, S/N - PISTA 1 POLIDEPORTIVO - CUBIERTO",
         "CampoJuego": {
@@ -406873,11 +406873,11 @@
         "URLEscudoEquipoVisitante": "/static/escudos/Emblema_0149.jpg",
         "IdInstitucionVisitante": 149,
         "FechaHora": "2026-11-29T09:00:00",
-        "ResultadoEquipoLocal": 0,
+        "ResultadoEquipoLocal": 2,
         "ResultadoEquipoVisitante": 0,
-        "IdEquipoGanador": 0,
-        "ResultadoParcial1": "",
-        "ResultadoParcial2": "",
+        "IdEquipoGanador": 301,
+        "ResultadoParcial1": "25 - 23",
+        "ResultadoParcial2": "25 - 18",
         "ResultadoParcial3": "",
         "ResultadoParcial4": "",
         "ResultadoParcial5": "",
@@ -528657,22 +528657,31 @@
         "Posicion": 2
       },
       {
-        "NombreEquipo": "RICHMOND PARK SCHOOL \"A\"",
-        "URLEscudo": "/static/escudos/Emblema_0149.jpg",
-        "Puntos": 2,
-        "Jugados": 1,
-        "GF": 2,
-        "GC": 1,
-        "Posicion": 3
-      },
-      {
         "NombreEquipo": "CRISTO REY \"A\" - CV MADRID",
         "URLEscudo": "/static/escudos/Emblema_0092.jpg",
         "Puntos": 2,
         "Jugados": 2,
         "GF": 3,
         "GC": 3,
+        "Posicion": 3
+      },
+      {
+        "NombreEquipo": "VALDEFUENTES \"B\"",
+        "URLEscudo": "/static/escudos/Emblema_0068.jpg",
+        "Puntos": 2,
+        "Jugados": 3,
+        "GF": 3,
+        "GC": 4,
         "Posicion": 4
+      },
+      {
+        "NombreEquipo": "RICHMOND PARK SCHOOL \"A\"",
+        "URLEscudo": "/static/escudos/Emblema_0149.jpg",
+        "Puntos": 2,
+        "Jugados": 2,
+        "GF": 2,
+        "GC": 3,
+        "Posicion": 5
       },
       {
         "NombreEquipo": "SAGRADO CORAZÓN CHAMARTÍN \"D\"",
@@ -528681,15 +528690,6 @@
         "Jugados": 1,
         "GF": 0,
         "GC": 2,
-        "Posicion": 5
-      },
-      {
-        "NombreEquipo": "VALDEFUENTES \"B\"",
-        "URLEscudo": "/static/escudos/Emblema_0068.jpg",
-        "Puntos": 0,
-        "Jugados": 2,
-        "GF": 1,
-        "GC": 4,
         "Posicion": 6
       }
     ],
