@@ -116616,8 +116616,8 @@
             "IdCategoria": 406,
             "IdJornada": 3083,
             "IdGrupo": 225,
-            "IdEstadoPartido": 0,
-            "EstadoPartido": "Pendiente de Jugar",
+            "IdEstadoPartido": 11,
+            "EstadoPartido": "Disputado sin Incidencias",
             "IdCampo": 70,
             "Campo": "CALLE DE MAR CASPIO, 21 - POLIDEPORTIVO - CUBIERTO",
             "CampoJuego": {
@@ -116644,12 +116644,12 @@
             "URLEscudoEquipoVisitante": "/documentos/wallimages/imagepath/Emblema_0160.jpg",
             "IdInstitucionVisitante": 160,
             "FechaHora": "2026-11-29T12:00:00",
-            "ResultadoEquipoLocal": 0,
-            "ResultadoEquipoVisitante": 0,
-            "IdEquipoGanador": 0,
-            "ResultadoParcial1": "",
-            "ResultadoParcial2": "",
-            "ResultadoParcial3": "",
+            "ResultadoEquipoLocal": 1,
+            "ResultadoEquipoVisitante": 2,
+            "IdEquipoGanador": 698,
+            "ResultadoParcial1": "25 - 16",
+            "ResultadoParcial2": "18 - 25",
+            "ResultadoParcial3": "12 - 25",
             "ResultadoParcial4": "",
             "ResultadoParcial5": "",
             "FechaJornada": "2026-11-28T00:00:00",
@@ -229063,8 +229063,8 @@
         "IdCategoria": 215,
         "IdJornada": 2365,
         "IdGrupo": 151,
-        "IdEstadoPartido": 0,
-        "EstadoPartido": "Pendiente de Jugar",
+        "IdEstadoPartido": 11,
+        "EstadoPartido": "Disputado sin Incidencias",
         "IdCampo": 407,
         "Campo": "CALLE DE LOS REYES MAGOS, 3 - PISTA AZUL - TECHADA",
         "CampoJuego": {
@@ -229091,9 +229091,9 @@
         "URLEscudoEquipoVisitante": "/static/escudos/Emblema_0058.jpg",
         "IdInstitucionVisitante": 58,
         "FechaHora": "2026-11-29T18:30:00",
-        "ResultadoEquipoLocal": null,
-        "ResultadoEquipoVisitante": null,
-        "IdEquipoGanador": 0,
+        "ResultadoEquipoLocal": 41,
+        "ResultadoEquipoVisitante": 25,
+        "IdEquipoGanador": 1021,
         "ResultadoParcial1": "",
         "ResultadoParcial2": "",
         "ResultadoParcial3": "",
@@ -451185,11 +451185,11 @@
         "URLEscudoEquipoVisitante": "/static/escudos/Emblema_0029.jpg",
         "IdInstitucionVisitante": 29,
         "FechaHora": "2026-11-27T18:15:00",
-        "ResultadoEquipoLocal": 0,
-        "ResultadoEquipoVisitante": 2,
-        "IdEquipoGanador": 83,
-        "ResultadoParcial1": "10 - 25",
-        "ResultadoParcial2": "14 - 25",
+        "ResultadoEquipoLocal": 2,
+        "ResultadoEquipoVisitante": 0,
+        "IdEquipoGanador": 1145,
+        "ResultadoParcial1": "25 - 10",
+        "ResultadoParcial2": "25 - 14",
         "ResultadoParcial3": "",
         "ResultadoParcial4": "",
         "ResultadoParcial5": "",
@@ -471823,8 +471823,8 @@
         "IdCategoria": 406,
         "IdJornada": 3083,
         "IdGrupo": 225,
-        "IdEstadoPartido": 0,
-        "EstadoPartido": "Pendiente de Jugar",
+        "IdEstadoPartido": 11,
+        "EstadoPartido": "Disputado sin Incidencias",
         "IdCampo": 70,
         "Campo": "CALLE DE MAR CASPIO, 21 - POLIDEPORTIVO - CUBIERTO",
         "CampoJuego": {
@@ -471851,12 +471851,12 @@
         "URLEscudoEquipoVisitante": "/static/escudos/Emblema_0160.jpg",
         "IdInstitucionVisitante": 160,
         "FechaHora": "2026-11-29T12:00:00",
-        "ResultadoEquipoLocal": 0,
-        "ResultadoEquipoVisitante": 0,
-        "IdEquipoGanador": 0,
-        "ResultadoParcial1": "",
-        "ResultadoParcial2": "",
-        "ResultadoParcial3": "",
+        "ResultadoEquipoLocal": 1,
+        "ResultadoEquipoVisitante": 2,
+        "IdEquipoGanador": 698,
+        "ResultadoParcial1": "25 - 16",
+        "ResultadoParcial2": "18 - 25",
+        "ResultadoParcial3": "12 - 25",
         "ResultadoParcial4": "",
         "ResultadoParcial5": "",
         "FechaJornada": "2026-11-28T00:00:00",
@@ -525052,21 +525052,21 @@
     ],
     "1_103_0_151": [
       {
+        "NombreEquipo": "SANTA MARÍA DEL PILAR \"A\"",
+        "URLEscudo": "/static/escudos/Emblema_0051.jpg",
+        "Puntos": 4,
+        "Jugados": 2,
+        "GF": 90,
+        "GC": 34,
+        "Posicion": 1
+      },
+      {
         "NombreEquipo": "LA SALLE MARAVILLAS \"AMARILLO\"",
         "URLEscudo": "/static/escudos/Emblema_0066_LA SA.JPG",
         "Puntos": 2,
         "Jugados": 1,
         "GF": 54,
         "GC": 14,
-        "Posicion": 1
-      },
-      {
-        "NombreEquipo": "SANTA MARÍA DEL PILAR \"A\"",
-        "URLEscudo": "/static/escudos/Emblema_0051.jpg",
-        "Puntos": 2,
-        "Jugados": 1,
-        "GF": 49,
-        "GC": 9,
         "Posicion": 2
       },
       {
@@ -525082,9 +525082,9 @@
         "NombreEquipo": "SAGRADA FAMILIA JORGE JUAN",
         "URLEscudo": "/static/escudos/Emblema_0058.jpg",
         "Puntos": 0,
-        "Jugados": 1,
-        "GF": 20,
-        "GC": 59,
+        "Jugados": 2,
+        "GF": 45,
+        "GC": 100,
         "Posicion": 4
       },
       {
@@ -529576,13 +529576,22 @@
         "Posicion": 1
       },
       {
+        "NombreEquipo": "SAGRADA FAMILIA JORGE JUAN",
+        "URLEscudo": "/static/escudos/Emblema_0058.jpg",
+        "Puntos": 6,
+        "Jugados": 3,
+        "GF": 6,
+        "GC": 2,
+        "Posicion": 2
+      },
+      {
         "NombreEquipo": "SAGRADOS CORAZONES \"A\"",
         "URLEscudo": "/static/escudos/Emblema_0053.jpg",
         "Puntos": 4,
         "Jugados": 2,
         "GF": 4,
         "GC": 0,
-        "Posicion": 2
+        "Posicion": 3
       },
       {
         "NombreEquipo": "SANTA MARÍA DEL PILAR \"B\"",
@@ -529591,25 +529600,7 @@
         "Jugados": 3,
         "GF": 4,
         "GC": 2,
-        "Posicion": 3
-      },
-      {
-        "NombreEquipo": "SAGRADA FAMILIA JORGE JUAN",
-        "URLEscudo": "/static/escudos/Emblema_0058.jpg",
-        "Puntos": 4,
-        "Jugados": 3,
-        "GF": 4,
-        "GC": 4,
         "Posicion": 4
-      },
-      {
-        "NombreEquipo": "JESÚS MARÍA",
-        "URLEscudo": "/static/escudos/Emblema_0029.jpg",
-        "Puntos": 2,
-        "Jugados": 2,
-        "GF": 2,
-        "GC": 2,
-        "Posicion": 5
       },
       {
         "NombreEquipo": "CALASANCIO \"A\"",
@@ -529618,7 +529609,7 @@
         "Jugados": 3,
         "GF": 3,
         "GC": 4,
-        "Posicion": 6
+        "Posicion": 5
       },
       {
         "NombreEquipo": "CLARET \"F\"",
@@ -529627,7 +529618,7 @@
         "Jugados": 2,
         "GF": 2,
         "GC": 3,
-        "Posicion": 7
+        "Posicion": 6
       },
       {
         "NombreEquipo": "SALESIANOS ATOCHA \"A\"",
@@ -529636,7 +529627,7 @@
         "Jugados": 2,
         "GF": 1,
         "GC": 4,
-        "Posicion": 8
+        "Posicion": 7
       },
       {
         "NombreEquipo": "TORREVILANO",
@@ -529645,11 +529636,20 @@
         "Jugados": 2,
         "GF": 1,
         "GC": 4,
-        "Posicion": 9
+        "Posicion": 8
       },
       {
         "NombreEquipo": "INMACULADA CONCEPCIÓN \"B\"",
         "URLEscudo": "/static/escudos/Emblema_0083_INMAC.PNG",
+        "Puntos": 0,
+        "Jugados": 2,
+        "GF": 0,
+        "GC": 4,
+        "Posicion": 9
+      },
+      {
+        "NombreEquipo": "JESÚS MARÍA",
+        "URLEscudo": "/static/escudos/Emblema_0029.jpg",
         "Puntos": 0,
         "Jugados": 2,
         "GF": 0,
@@ -530029,19 +530029,19 @@
       {
         "NombreEquipo": "RAMÓN Y CAJAL \"A\"",
         "URLEscudo": "/static/escudos/Emblema_0160.jpg",
-        "Puntos": 4,
-        "Jugados": 2,
-        "GF": 4,
-        "GC": 0,
+        "Puntos": 6,
+        "Jugados": 3,
+        "GF": 6,
+        "GC": 1,
         "Posicion": 1
       },
       {
         "NombreEquipo": "MIRAMADRID \"ROJO\"",
         "URLEscudo": "/static/escudos/Emblema_0010.jpg",
         "Puntos": 4,
-        "Jugados": 2,
-        "GF": 4,
-        "GC": 1,
+        "Jugados": 3,
+        "GF": 5,
+        "GC": 3,
         "Posicion": 2
       },
       {
