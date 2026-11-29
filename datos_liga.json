@@ -33218,8 +33218,8 @@
             "IdCategoria": 218,
             "IdJornada": 2407,
             "IdGrupo": 155,
-            "IdEstadoPartido": 0,
-            "EstadoPartido": "Pendiente de Jugar",
+            "IdEstadoPartido": 11,
+            "EstadoPartido": "Disputado sin Incidencias",
             "IdCampo": 32,
             "Campo": "CALLE DE LA COSTA BRAVA, 4 - GIMNASIO - CUBIERTO",
             "CampoJuego": {
@@ -33246,9 +33246,9 @@
             "URLEscudoEquipoVisitante": "/documentos/wallimages/imagepath/Emblema_0089.jpg",
             "IdInstitucionVisitante": 89,
             "FechaHora": "2026-11-29T11:00:00",
-            "ResultadoEquipoLocal": 0,
+            "ResultadoEquipoLocal": 40,
             "ResultadoEquipoVisitante": 0,
-            "IdEquipoGanador": 0,
+            "IdEquipoGanador": 166,
             "ResultadoParcial1": "",
             "ResultadoParcial2": "",
             "ResultadoParcial3": "",
@@ -240951,8 +240951,8 @@
         "IdCategoria": 218,
         "IdJornada": 2407,
         "IdGrupo": 155,
-        "IdEstadoPartido": 0,
-        "EstadoPartido": "Pendiente de Jugar",
+        "IdEstadoPartido": 11,
+        "EstadoPartido": "Disputado sin Incidencias",
         "IdCampo": 32,
         "Campo": "CALLE DE LA COSTA BRAVA, 4 - GIMNASIO - CUBIERTO",
         "CampoJuego": {
@@ -240979,9 +240979,9 @@
         "URLEscudoEquipoVisitante": "/static/escudos/Emblema_0089.jpg",
         "IdInstitucionVisitante": 89,
         "FechaHora": "2026-11-29T11:00:00",
-        "ResultadoEquipoLocal": 0,
+        "ResultadoEquipoLocal": 40,
         "ResultadoEquipoVisitante": 0,
-        "IdEquipoGanador": 0,
+        "IdEquipoGanador": 166,
         "ResultadoParcial1": "",
         "ResultadoParcial2": "",
         "ResultadoParcial3": "",
@@ -525269,9 +525269,9 @@
       {
         "NombreEquipo": "EL PRADO \"BLANCO\"",
         "URLEscudo": "/static/escudos/Emblema_0104_EL PR.JPG",
-        "Puntos": 2,
-        "Jugados": 2,
-        "GF": 92,
+        "Puntos": 4,
+        "Jugados": 3,
+        "GF": 132,
         "GC": 66,
         "Posicion": 3
       },
@@ -525285,22 +525285,13 @@
         "Posicion": 4
       },
       {
-        "NombreEquipo": "SAN PATRICIO SOTO",
-        "URLEscudo": "/static/escudos/Emblema_0089.jpg",
-        "Puntos": 0,
-        "Jugados": 0,
-        "GF": 0,
-        "GC": 0,
-        "Posicion": 5
-      },
-      {
         "NombreEquipo": "FEC SANTA JOAQUINA DE VEDRUNA \"B\"",
         "URLEscudo": "/static/escudos/Emblema_0061.jpg",
         "Puntos": 0,
         "Jugados": 1,
         "GF": 53,
         "GC": 63,
-        "Posicion": 6
+        "Posicion": 5
       },
       {
         "NombreEquipo": "LA SALLE MARAVILLAS",
@@ -525309,7 +525300,7 @@
         "Jugados": 1,
         "GF": 40,
         "GC": 54,
-        "Posicion": 7
+        "Posicion": 6
       },
       {
         "NombreEquipo": "TRINITY COLLEGE SS REYES",
@@ -525318,6 +525309,15 @@
         "Jugados": 1,
         "GF": 2,
         "GC": 42,
+        "Posicion": 7
+      },
+      {
+        "NombreEquipo": "SAN PATRICIO SOTO",
+        "URLEscudo": "/static/escudos/Emblema_0089.jpg",
+        "Puntos": 0,
+        "Jugados": 1,
+        "GF": 0,
+        "GC": 40,
         "Posicion": 8
       },
       {
