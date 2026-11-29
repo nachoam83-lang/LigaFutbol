@@ -79875,8 +79875,8 @@
             "IdCategoria": 312,
             "IdJornada": 2720,
             "IdGrupo": 190,
-            "IdEstadoPartido": 0,
-            "EstadoPartido": "Pendiente de Jugar",
+            "IdEstadoPartido": 11,
+            "EstadoPartido": "Disputado sin Incidencias",
             "IdCampo": 104,
             "Campo": "CALLE DE LA BASÍLICA, 14 - PISTA CENTRAL - EXTERIOR",
             "CampoJuego": {
@@ -79903,8 +79903,8 @@
             "URLEscudoEquipoVisitante": "/documentos/wallimages/imagepath/Emblema_0024.jpg",
             "IdInstitucionVisitante": 24,
             "FechaHora": "2026-11-28T18:00:00",
-            "ResultadoEquipoLocal": 0,
-            "ResultadoEquipoVisitante": 0,
+            "ResultadoEquipoLocal": 3,
+            "ResultadoEquipoVisitante": 3,
             "IdEquipoGanador": 0,
             "ResultadoParcial1": "",
             "ResultadoParcial2": "",
@@ -366230,8 +366230,8 @@
         "IdCategoria": 312,
         "IdJornada": 2720,
         "IdGrupo": 190,
-        "IdEstadoPartido": 0,
-        "EstadoPartido": "Pendiente de Jugar",
+        "IdEstadoPartido": 11,
+        "EstadoPartido": "Disputado sin Incidencias",
         "IdCampo": 104,
         "Campo": "CALLE DE LA BASÍLICA, 14 - PISTA CENTRAL - EXTERIOR",
         "CampoJuego": {
@@ -366258,8 +366258,8 @@
         "URLEscudoEquipoVisitante": "/static/escudos/Emblema_0024.jpg",
         "IdInstitucionVisitante": 24,
         "FechaHora": "2026-11-28T18:00:00",
-        "ResultadoEquipoLocal": 0,
-        "ResultadoEquipoVisitante": 0,
+        "ResultadoEquipoLocal": 3,
+        "ResultadoEquipoVisitante": 3,
         "IdEquipoGanador": 0,
         "ResultadoParcial1": "",
         "ResultadoParcial2": "",
@@ -527956,22 +527956,31 @@
     ],
     "2_115_0_190": [
       {
+        "NombreEquipo": "DECROLY \"A\"",
+        "URLEscudo": "/static/escudos/Emblema_0024.jpg",
+        "Puntos": 3,
+        "Jugados": 2,
+        "GF": 9,
+        "GC": 7,
+        "Posicion": 1
+      },
+      {
         "NombreEquipo": "JESÚS MARÍA \"B\"",
         "URLEscudo": "/static/escudos/Emblema_0029.jpg",
         "Puntos": 2,
         "Jugados": 1,
         "GF": 6,
         "GC": 4,
-        "Posicion": 1
+        "Posicion": 2
       },
       {
-        "NombreEquipo": "DECROLY \"A\"",
-        "URLEscudo": "/static/escudos/Emblema_0024.jpg",
-        "Puntos": 2,
-        "Jugados": 1,
-        "GF": 6,
-        "GC": 4,
-        "Posicion": 2
+        "NombreEquipo": "PATROCINIO SAN JOSÉ",
+        "URLEscudo": "/static/escudos/Emblema_0015_PATRO.jpeg",
+        "Puntos": 1,
+        "Jugados": 2,
+        "GF": 7,
+        "GC": 9,
+        "Posicion": 3
       },
       {
         "NombreEquipo": "SAGRADO CORAZÓN ROSALES \"ROJO\"",
@@ -527980,15 +527989,6 @@
         "Jugados": 0,
         "GF": 0,
         "GC": 0,
-        "Posicion": 3
-      },
-      {
-        "NombreEquipo": "PATROCINIO SAN JOSÉ",
-        "URLEscudo": "/static/escudos/Emblema_0015_PATRO.jpeg",
-        "Puntos": 0,
-        "Jugados": 1,
-        "GF": 4,
-        "GC": 6,
         "Posicion": 4
       },
       {
