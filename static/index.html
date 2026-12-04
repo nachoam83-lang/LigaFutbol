@@ -437,10 +437,12 @@
         .mc-ruta { margin-top: 6px; }
         .mc-comp { margin: 2px 0 0 2px; }
         .ag-dia { scroll-margin-top: 104px; }
-        .ag-filter-sheet { height: 44px; }
-        .ag-sheet-handle { height: 44px; }
-        .ag-filter-sheet .ag-controles { max-height: calc(70vh - 44px); padding: 10px 14px 12px; }
-        #lista-agenda { padding-bottom: 70px !important; }
+        /* La barra incluye el margen inferior del iPhone: antes, ese margen se comía casi toda la altura tocable. */
+        .ag-filter-sheet { height: calc(60px + env(safe-area-inset-bottom)); }
+        .ag-filter-sheet.open { height: auto; }
+        .ag-sheet-handle { height: 60px; }
+        .ag-filter-sheet .ag-controles { max-height: calc(70vh - 60px); padding: 10px 14px 12px; }
+        #lista-agenda { padding-bottom: calc(88px + env(safe-area-inset-bottom)) !important; }
         .ag-seg button { min-height: 38px; }
         .ag-fila { margin-top: 8px; }
         .ag-chip, .ag-chip-deporte { min-height: 38px !important; font-size: 13px !important; }
