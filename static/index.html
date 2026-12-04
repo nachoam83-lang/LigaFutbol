@@ -188,7 +188,7 @@
         .mc-btn.ruta { background: #68737D; color: #fff; }
         .mc-btn.wa { background: #25D366; color: #fff; font-size: 18px; }
         .ag-vacio { text-align: center; color: var(--text-sec); margin-top: 48px; padding: 0 16px; }
-        .ag-vacio button { margin-top: 14px; min-height: 40px; padding: 0 18px; border-radius: 10px; background: var(--primary-color); color: #fff; font-weight: 800; font-size: 13px; }
+        .ag-vacio button { margin-top: 14px; min-height: 40px; padding: 0 18px; border-radius: 10px; background: #68737D; color: #fff; font-weight: 800; font-size: 13px; }
         /* ficha de partido */
         #modal-ficha { position: fixed; inset: 0; z-index: 75; display: flex; align-items: flex-end; justify-content: center; background: rgba(20,32,43,.55); }
         #modal-ficha .fi-hoja { width: 100%; max-width: 448px; max-height: 92vh; overflow-y: auto; background: var(--bg-color); border-radius: 20px 20px 0 0; padding-bottom: 20px; }
@@ -510,6 +510,12 @@
         html[data-theme="dark"] .fi-nav button i, html[data-theme="dark"] .fi-acc i, html[data-theme="dark"] .mc-comp .t i { color: #9AA8B3; }
         html[data-theme="dark"] .fi-nav button { color: #B7C3CC !important; }
         html[data-theme="dark"] .ag-chip[aria-pressed="true"], html[data-theme="dark"] .ag-chip-deporte[aria-pressed="true"] { color: #fff !important; }
+        /* Modo noche: el filtro seleccionado (hijos, "Todos", deportes) debe verse distinto del resto */
+        html[data-theme="dark"] .ag-chip[aria-pressed="true"] { background: #68737D !important; border-color: #9AA8B3 !important; }
+        html[data-theme="dark"] .ag-chip[aria-pressed="true"]:not(.todos):not(.ag-dep) { background: var(--c, #68737D) !important; border-color: #fff !important; }
+        html[data-theme="dark"] .ag-chip.ag-dep { background: var(--c) !important; border-color: var(--c) !important; color: #fff !important; }
+        html[data-theme="dark"] .ag-chip.ag-dep[aria-pressed="true"] { border-color: #fff !important; }
+        html[data-theme="dark"] .ag-chip:not([aria-pressed="true"]) span { color: var(--text-main); }
         html[data-theme="dark"] .fi-actions-sticky { background: rgba(15,21,27,.96); border-top-color: var(--line); }
         html[data-theme="dark"] .fi-acc .prim { background: var(--primary-color) !important; color: #fff !important; }
         html[data-theme="dark"] .fi-acc .wa, html[data-theme="dark"] .fi-grupo { color: #fff !important; }
