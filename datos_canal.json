@@ -542,7 +542,7 @@
       "URLEscudoEquipoVisitante": "/static/escudo_canal.png",
       "ResultadoEquipoLocal": 4,
       "ResultadoEquipoVisitante": 0,
-      "Cambio": true
+      "Cambio": false
     },
     {
       "NumeroJornada": 0,
@@ -554,7 +554,7 @@
       "URLEscudoEquipoVisitante": "/static/escudo_canal.png",
       "ResultadoEquipoLocal": 3,
       "ResultadoEquipoVisitante": 0,
-      "Cambio": true
+      "Cambio": false
     },
     {
       "NumeroJornada": 0,
@@ -566,7 +566,7 @@
       "URLEscudoEquipoVisitante": "/static/escudo_canal.png",
       "ResultadoEquipoLocal": 2,
       "ResultadoEquipoVisitante": 2,
-      "Cambio": true
+      "Cambio": false
     },
     {
       "NumeroJornada": 0,
@@ -578,7 +578,7 @@
       "URLEscudoEquipoVisitante": "/static/escudo_canal.png",
       "ResultadoEquipoLocal": 1,
       "ResultadoEquipoVisitante": 3,
-      "Cambio": true
+      "Cambio": false
     },
     {
       "NumeroJornada": 0,
@@ -2606,7 +2606,7 @@
       "URLEscudoEquipoVisitante": "/static/escudo_canal.png",
       "ResultadoEquipoLocal": 1,
       "ResultadoEquipoVisitante": 3,
-      "Cambio": true
+      "Cambio": false
     },
     {
       "NumeroJornada": 6,
@@ -2630,7 +2630,7 @@
       "URLEscudoEquipoVisitante": "/static/escudo_canal.png",
       "ResultadoEquipoLocal": 6,
       "ResultadoEquipoVisitante": 0,
-      "Cambio": true
+      "Cambio": false
     },
     {
       "NumeroJornada": 7,
@@ -2870,7 +2870,7 @@
       "URLEscudoEquipoVisitante": "/static/escudo_canal.png",
       "ResultadoEquipoLocal": 5,
       "ResultadoEquipoVisitante": 5,
-      "Cambio": true
+      "Cambio": false
     },
     {
       "NumeroJornada": 7,
@@ -2882,7 +2882,7 @@
       "URLEscudoEquipoVisitante": "/static/escudo_canal.png",
       "ResultadoEquipoLocal": 2,
       "ResultadoEquipoVisitante": 1,
-      "Cambio": true
+      "Cambio": false
     },
     {
       "NumeroJornada": 7,
@@ -2894,7 +2894,7 @@
       "URLEscudoEquipoVisitante": "/static/escudo_canal.png",
       "ResultadoEquipoLocal": 3,
       "ResultadoEquipoVisitante": 2,
-      "Cambio": true
+      "Cambio": false
     },
     {
       "NumeroJornada": 7,
@@ -2906,7 +2906,7 @@
       "URLEscudoEquipoVisitante": "/static/escudo_canal.png",
       "ResultadoEquipoLocal": 6,
       "ResultadoEquipoVisitante": 2,
-      "Cambio": true
+      "Cambio": false
     },
     {
       "NumeroJornada": 7,
@@ -2918,7 +2918,7 @@
       "URLEscudoEquipoVisitante": "/static/escudo_canal.png",
       "ResultadoEquipoLocal": 0,
       "ResultadoEquipoVisitante": 0,
-      "Cambio": true
+      "Cambio": false
     },
     {
       "NumeroJornada": 7,
@@ -3026,7 +3026,7 @@
       "URLEscudoEquipoVisitante": "/static/escudo_canal.png",
       "ResultadoEquipoLocal": 3,
       "ResultadoEquipoVisitante": 0,
-      "Cambio": true
+      "Cambio": false
     },
     {
       "NumeroJornada": 8,
@@ -3038,7 +3038,7 @@
       "URLEscudoEquipoVisitante": "/static/escudo_canal.png",
       "ResultadoEquipoLocal": 3,
       "ResultadoEquipoVisitante": 0,
-      "Cambio": true
+      "Cambio": false
     },
     {
       "NumeroJornada": 8,
@@ -3050,7 +3050,7 @@
       "URLEscudoEquipoVisitante": "/static/escudo_canal.png",
       "ResultadoEquipoLocal": 2,
       "ResultadoEquipoVisitante": 5,
-      "Cambio": true
+      "Cambio": false
     },
     {
       "NumeroJornada": 8,
@@ -3062,7 +3062,7 @@
       "URLEscudoEquipoVisitante": "/static/escudo_canal.png",
       "ResultadoEquipoLocal": 6,
       "ResultadoEquipoVisitante": 7,
-      "Cambio": true
+      "Cambio": false
     },
     {
       "NumeroJornada": 8,
@@ -3074,7 +3074,7 @@
       "URLEscudoEquipoVisitante": "/static/escudo_canal.png",
       "ResultadoEquipoLocal": 6,
       "ResultadoEquipoVisitante": 12,
-      "Cambio": true
+      "Cambio": false
     },
     {
       "NumeroJornada": 8,
@@ -3086,7 +3086,7 @@
       "URLEscudoEquipoVisitante": "/static/escudo_canal.png",
       "ResultadoEquipoLocal": 3,
       "ResultadoEquipoVisitante": 5,
-      "Cambio": true
+      "Cambio": false
     },
     {
       "NumeroJornada": 8,
@@ -3266,7 +3266,7 @@
       "URLEscudoEquipoVisitante": "/static/escudo_canal.png",
       "ResultadoEquipoLocal": 1,
       "ResultadoEquipoVisitante": 5,
-      "Cambio": true
+      "Cambio": false
     },
     {
       "NumeroJornada": 9,
@@ -3278,7 +3278,7 @@
       "URLEscudoEquipoVisitante": "/static/escudo_canal.png",
       "ResultadoEquipoLocal": 3,
       "ResultadoEquipoVisitante": 1,
-      "Cambio": true
+      "Cambio": false
     },
     {
       "NumeroJornada": 9,
