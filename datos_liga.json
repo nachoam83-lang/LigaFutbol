@@ -25190,8 +25190,8 @@
             "IdCategoria": 212,
             "IdJornada": 2265,
             "IdGrupo": 142,
-            "IdEstadoPartido": 0,
-            "EstadoPartido": "Pendiente de Jugar",
+            "IdEstadoPartido": 11,
+            "EstadoPartido": "Disputado sin Incidencias",
             "IdCampo": 316,
             "Campo": "CALLE DE LA VIRGEN DEL SAGRARIO, 22 - MINI 1 - EXTERIOR",
             "CampoJuego": {
@@ -25218,9 +25218,9 @@
             "URLEscudoEquipoVisitante": "/Documentos/Instituciones/165/Emblema_0165_ALAME.JPG",
             "IdInstitucionVisitante": 165,
             "FechaHora": "2026-12-10T18:00:00",
-            "ResultadoEquipoLocal": null,
-            "ResultadoEquipoVisitante": null,
-            "IdEquipoGanador": 0,
+            "ResultadoEquipoLocal": 45,
+            "ResultadoEquipoVisitante": 65,
+            "IdEquipoGanador": 1171,
             "ResultadoParcial1": "",
             "ResultadoParcial2": "",
             "ResultadoParcial3": "",
@@ -86357,8 +86357,8 @@
             "IdCategoria": 324,
             "IdJornada": 2824,
             "IdGrupo": 198,
-            "IdEstadoPartido": 0,
-            "EstadoPartido": "Pendiente de Jugar",
+            "IdEstadoPartido": 11,
+            "EstadoPartido": "Disputado sin Incidencias",
             "IdCampo": 275,
             "Campo": "CALLE DE NÚÑEZ DE BALBOA, 87 - CAMPO FÚTBOL SALA - EXTERIOR",
             "CampoJuego": {
@@ -86385,9 +86385,9 @@
             "URLEscudoEquipoVisitante": "/documentos/wallimages/imagepath/Emblema_0023.jpg",
             "IdInstitucionVisitante": 23,
             "FechaHora": "2026-12-10T19:45:00",
-            "ResultadoEquipoLocal": null,
-            "ResultadoEquipoVisitante": null,
-            "IdEquipoGanador": 0,
+            "ResultadoEquipoLocal": 10,
+            "ResultadoEquipoVisitante": 0,
+            "IdEquipoGanador": 81,
             "ResultadoParcial1": "",
             "ResultadoParcial2": "",
             "ResultadoParcial3": "",
@@ -152751,8 +152751,8 @@
         "IdCategoria": 203,
         "IdJornada": 2005,
         "IdGrupo": 121,
-        "IdEstadoPartido": 0,
-        "EstadoPartido": "Pendiente de Jugar",
+        "IdEstadoPartido": 11,
+        "EstadoPartido": "Disputado sin Incidencias",
         "IdCampo": 483,
         "Campo": "CALLE DE JORGE JUAN, 165 - PATIO PRIMARIA MINI 2 - EXTERIOR",
         "CampoJuego": {
@@ -152779,9 +152779,9 @@
         "URLEscudoEquipoVisitante": "/static/escudos/Emblema_0072.jpg",
         "IdInstitucionVisitante": 72,
         "FechaHora": "2026-12-10T17:45:00",
-        "ResultadoEquipoLocal": null,
-        "ResultadoEquipoVisitante": null,
-        "IdEquipoGanador": 0,
+        "ResultadoEquipoLocal": 20,
+        "ResultadoEquipoVisitante": 36,
+        "IdEquipoGanador": 340,
         "ResultadoParcial1": "",
         "ResultadoParcial2": "",
         "ResultadoParcial3": "",
@@ -217179,8 +217179,8 @@
         "IdCategoria": 212,
         "IdJornada": 2265,
         "IdGrupo": 142,
-        "IdEstadoPartido": 0,
-        "EstadoPartido": "Pendiente de Jugar",
+        "IdEstadoPartido": 11,
+        "EstadoPartido": "Disputado sin Incidencias",
         "IdCampo": 316,
         "Campo": "CALLE DE LA VIRGEN DEL SAGRARIO, 22 - MINI 1 - EXTERIOR",
         "CampoJuego": {
@@ -217207,9 +217207,9 @@
         "URLEscudoEquipoVisitante": "/static/escudos/Emblema_0165_ALAME.JPG",
         "IdInstitucionVisitante": 165,
         "FechaHora": "2026-12-10T18:00:00",
-        "ResultadoEquipoLocal": null,
-        "ResultadoEquipoVisitante": null,
-        "IdEquipoGanador": 0,
+        "ResultadoEquipoLocal": 45,
+        "ResultadoEquipoVisitante": 65,
+        "IdEquipoGanador": 1171,
         "ResultadoParcial1": "",
         "ResultadoParcial2": "",
         "ResultadoParcial3": "",
@@ -325395,8 +325395,8 @@
         "IdCategoria": 303,
         "IdJornada": 2587,
         "IdGrupo": 176,
-        "IdEstadoPartido": 0,
-        "EstadoPartido": "Pendiente de Jugar",
+        "IdEstadoPartido": 11,
+        "EstadoPartido": "Disputado sin Incidencias",
         "IdCampo": 268,
         "Campo": "CALLE DE MELQUÍADES ÁLVAREZ, 8 - CAMPO PATIO VERDE - EXTERIOR",
         "CampoJuego": {
@@ -325423,9 +325423,9 @@
         "URLEscudoEquipoVisitante": "/static/escudos/Emblema_0002.jpg",
         "IdInstitucionVisitante": 2,
         "FechaHora": "2026-12-10T18:30:00",
-        "ResultadoEquipoLocal": null,
-        "ResultadoEquipoVisitante": null,
-        "IdEquipoGanador": 0,
+        "ResultadoEquipoLocal": 10,
+        "ResultadoEquipoVisitante": 0,
+        "IdEquipoGanador": 350,
         "ResultadoParcial1": "",
         "ResultadoParcial2": "",
         "ResultadoParcial3": "",
@@ -350809,8 +350809,8 @@
         "IdCategoria": 306,
         "IdJornada": 2642,
         "IdGrupo": 182,
-        "IdEstadoPartido": 0,
-        "EstadoPartido": "Pendiente de Jugar",
+        "IdEstadoPartido": 11,
+        "EstadoPartido": "Disputado sin Incidencias",
         "IdCampo": 275,
         "Campo": "CALLE DE NÚÑEZ DE BALBOA, 87 - CAMPO FÚTBOL SALA - EXTERIOR",
         "CampoJuego": {
@@ -350837,9 +350837,9 @@
         "URLEscudoEquipoVisitante": "/static/escudos/Emblema_0029.jpg",
         "IdInstitucionVisitante": 29,
         "FechaHora": "2026-12-10T18:30:00",
-        "ResultadoEquipoLocal": null,
-        "ResultadoEquipoVisitante": null,
-        "IdEquipoGanador": 0,
+        "ResultadoEquipoLocal": 2,
+        "ResultadoEquipoVisitante": 5,
+        "IdEquipoGanador": 72,
         "ResultadoParcial1": "",
         "ResultadoParcial2": "",
         "ResultadoParcial3": "",
@@ -376589,8 +376589,8 @@
         "IdCategoria": 312,
         "IdJornada": 2719,
         "IdGrupo": 190,
-        "IdEstadoPartido": 0,
-        "EstadoPartido": "Pendiente de Jugar",
+        "IdEstadoPartido": 11,
+        "EstadoPartido": "Disputado sin Incidencias",
         "IdCampo": 356,
         "Campo": "PASEO DEL PINTOR ROSALES, 62 - CAMPO FÚTBOL SALA - EXTERIOR",
         "CampoJuego": {
@@ -376617,8 +376617,8 @@
         "URLEscudoEquipoVisitante": "/static/escudos/Emblema_0015_PATRO.jpeg",
         "IdInstitucionVisitante": 15,
         "FechaHora": "2026-12-10T19:15:00",
-        "ResultadoEquipoLocal": null,
-        "ResultadoEquipoVisitante": null,
+        "ResultadoEquipoLocal": 3,
+        "ResultadoEquipoVisitante": 3,
         "IdEquipoGanador": 0,
         "ResultadoParcial1": "",
         "ResultadoParcial2": "",
@@ -397197,8 +397197,8 @@
         "IdCategoria": 324,
         "IdJornada": 2824,
         "IdGrupo": 198,
-        "IdEstadoPartido": 0,
-        "EstadoPartido": "Pendiente de Jugar",
+        "IdEstadoPartido": 11,
+        "EstadoPartido": "Disputado sin Incidencias",
         "IdCampo": 275,
         "Campo": "CALLE DE NÚÑEZ DE BALBOA, 87 - CAMPO FÚTBOL SALA - EXTERIOR",
         "CampoJuego": {
@@ -397225,9 +397225,9 @@
         "URLEscudoEquipoVisitante": "/static/escudos/Emblema_0023.jpg",
         "IdInstitucionVisitante": 23,
         "FechaHora": "2026-12-10T19:45:00",
-        "ResultadoEquipoLocal": null,
-        "ResultadoEquipoVisitante": null,
-        "IdEquipoGanador": 0,
+        "ResultadoEquipoLocal": 10,
+        "ResultadoEquipoVisitante": 0,
+        "IdEquipoGanador": 81,
         "ResultadoParcial1": "",
         "ResultadoParcial2": "",
         "ResultadoParcial3": "",
@@ -540833,31 +540833,22 @@
     ],
     "1_101_0_121": [
       {
+        "NombreEquipo": "JESÚS MAESTRO FET",
+        "URLEscudo": "/static/escudos/Emblema_0072.jpg",
+        "Puntos": 6,
+        "Jugados": 3,
+        "GF": 118,
+        "GC": 65,
+        "Posicion": 1
+      },
+      {
         "NombreEquipo": "SANTA MARÍA DEL PILAR",
         "URLEscudo": "/static/escudos/Emblema_0051.jpg",
         "Puntos": 6,
         "Jugados": 3,
         "GF": 100,
         "GC": 59,
-        "Posicion": 1
-      },
-      {
-        "NombreEquipo": "SAGRADA FAMILIA JORGE JUAN",
-        "URLEscudo": "/static/escudos/Emblema_0058.jpg",
-        "Puntos": 4,
-        "Jugados": 2,
-        "GF": 67,
-        "GC": 25,
         "Posicion": 2
-      },
-      {
-        "NombreEquipo": "JESÚS MAESTRO FET",
-        "URLEscudo": "/static/escudos/Emblema_0072.jpg",
-        "Puntos": 4,
-        "Jugados": 2,
-        "GF": 82,
-        "GC": 45,
-        "Posicion": 3
       },
       {
         "NombreEquipo": "LA SALLE MARAVILLAS \"AZUL\"",
@@ -540866,6 +540857,15 @@
         "Jugados": 3,
         "GF": 75,
         "GC": 42,
+        "Posicion": 3
+      },
+      {
+        "NombreEquipo": "SAGRADA FAMILIA JORGE JUAN",
+        "URLEscudo": "/static/escudos/Emblema_0058.jpg",
+        "Puntos": 4,
+        "Jugados": 3,
+        "GF": 87,
+        "GC": 61,
         "Posicion": 4
       },
       {
@@ -541932,21 +541932,21 @@
         "Posicion": 1
       },
       {
+        "NombreEquipo": "ALAMEDA INTERNATIONAL SCHOOL",
+        "URLEscudo": "/static/escudos/Emblema_0165_ALAME.JPG",
+        "Puntos": 4,
+        "Jugados": 3,
+        "GF": 138,
+        "GC": 133,
+        "Posicion": 2
+      },
+      {
         "NombreEquipo": "MATER IMMACULATA",
         "URLEscudo": "/static/escudos/Emblema_0025.jpg",
         "Puntos": 2,
         "Jugados": 1,
         "GF": 44,
         "GC": 24,
-        "Posicion": 2
-      },
-      {
-        "NombreEquipo": "ALAMEDA INTERNATIONAL SCHOOL",
-        "URLEscudo": "/static/escudos/Emblema_0165_ALAME.JPG",
-        "Puntos": 2,
-        "Jugados": 2,
-        "GF": 73,
-        "GC": 88,
         "Posicion": 3
       },
       {
@@ -541980,9 +541980,9 @@
         "NombreEquipo": "OBISPO PERELLÓ",
         "URLEscudo": "/static/escudos/Emblema_0026_OBISP.PNG",
         "Puntos": 0,
-        "Jugados": 2,
-        "GF": 42,
-        "GC": 85,
+        "Jugados": 3,
+        "GF": 87,
+        "GC": 150,
         "Posicion": 7
       }
     ],
@@ -544089,9 +544089,9 @@
       {
         "NombreEquipo": "JESÚS MAESTRO FET \"AZUL\"",
         "URLEscudo": "/static/escudos/Emblema_0072.jpg",
-        "Puntos": 4,
-        "Jugados": 2,
-        "GF": 19,
+        "Puntos": 6,
+        "Jugados": 3,
+        "GF": 29,
         "GC": 6,
         "Posicion": 2
       },
@@ -544141,21 +544141,21 @@
         "Posicion": 7
       },
       {
-        "NombreEquipo": "FRAY LUIS DE LEÓN \"B\"",
-        "URLEscudo": "/static/escudos/Emblema_0002.jpg",
-        "Puntos": 0,
-        "Jugados": 2,
-        "GF": 4,
-        "GC": 18,
-        "Posicion": 8
-      },
-      {
         "NombreEquipo": "CONCEPCIONISTAS PRINCESA",
         "URLEscudo": "/static/escudos/Emblema_0136.jpg",
         "Puntos": 0,
         "Jugados": 2,
         "GF": 7,
         "GC": 23,
+        "Posicion": 8
+      },
+      {
+        "NombreEquipo": "FRAY LUIS DE LEÓN \"B\"",
+        "URLEscudo": "/static/escudos/Emblema_0002.jpg",
+        "Puntos": 0,
+        "Jugados": 3,
+        "GF": 4,
+        "GC": 28,
         "Posicion": 9
       }
     ],
@@ -544594,13 +544594,22 @@
         "Posicion": 1
       },
       {
+        "NombreEquipo": "JESÚS MARÍA \"B\"",
+        "URLEscudo": "/static/escudos/Emblema_0029.jpg",
+        "Puntos": 4,
+        "Jugados": 2,
+        "GF": 9,
+        "GC": 3,
+        "Posicion": 2
+      },
+      {
         "NombreEquipo": "MARISTAS CHAMBERÍ \"C\"",
         "URLEscudo": "/static/escudos/Emblema_0031.jpg",
         "Puntos": 4,
         "Jugados": 2,
         "GF": 10,
         "GC": 5,
-        "Posicion": 2
+        "Posicion": 3
       },
       {
         "NombreEquipo": "JESÚS MAESTRO FET \"BLANCO\"",
@@ -544609,15 +544618,6 @@
         "Jugados": 3,
         "GF": 8,
         "GC": 9,
-        "Posicion": 3
-      },
-      {
-        "NombreEquipo": "JESÚS MARÍA \"B\"",
-        "URLEscudo": "/static/escudos/Emblema_0029.jpg",
-        "Puntos": 2,
-        "Jugados": 1,
-        "GF": 4,
-        "GC": 1,
         "Posicion": 4
       },
       {
@@ -544633,9 +544633,9 @@
         "NombreEquipo": "CONCEPCIONISTAS PRINCESA",
         "URLEscudo": "/static/escudos/Emblema_0136.jpg",
         "Puntos": 2,
-        "Jugados": 2,
-        "GF": 5,
-        "GC": 8,
+        "Jugados": 3,
+        "GF": 7,
+        "GC": 13,
         "Posicion": 6
       },
       {
@@ -545069,21 +545069,21 @@
     ],
     "2_115_0_190": [
       {
+        "NombreEquipo": "SAGRADO CORAZÓN ROSALES \"ROJO\"",
+        "URLEscudo": "/static/escudos/Emblema_0075.jpg",
+        "Puntos": 3,
+        "Jugados": 2,
+        "GF": 8,
+        "GC": 5,
+        "Posicion": 1
+      },
+      {
         "NombreEquipo": "DECROLY \"A\"",
         "URLEscudo": "/static/escudos/Emblema_0024.jpg",
         "Puntos": 3,
         "Jugados": 2,
         "GF": 9,
         "GC": 7,
-        "Posicion": 1
-      },
-      {
-        "NombreEquipo": "SAGRADO CORAZÓN ROSALES \"ROJO\"",
-        "URLEscudo": "/static/escudos/Emblema_0075.jpg",
-        "Puntos": 2,
-        "Jugados": 1,
-        "GF": 5,
-        "GC": 2,
         "Posicion": 2
       },
       {
@@ -545098,10 +545098,10 @@
       {
         "NombreEquipo": "PATROCINIO SAN JOSÉ",
         "URLEscudo": "/static/escudos/Emblema_0015_PATRO.jpeg",
-        "Puntos": 1,
-        "Jugados": 2,
-        "GF": 7,
-        "GC": 9,
+        "Puntos": 2,
+        "Jugados": 3,
+        "GF": 10,
+        "GC": 12,
         "Posicion": 4
       },
       {
@@ -545360,9 +545360,9 @@
       {
         "NombreEquipo": "JESÚS MARÍA \"A\"",
         "URLEscudo": "/static/escudos/Emblema_0029.jpg",
-        "Puntos": 4,
-        "Jugados": 2,
-        "GF": 20,
+        "Puntos": 6,
+        "Jugados": 3,
+        "GF": 30,
         "GC": 2,
         "Posicion": 1
       },
@@ -545388,9 +545388,9 @@
         "NombreEquipo": "CALASANCIO",
         "URLEscudo": "/static/escudos/Emblema_0023.jpg",
         "Puntos": 0,
-        "Jugados": 1,
+        "Jugados": 2,
         "GF": 0,
-        "GC": 2,
+        "GC": 12,
         "Posicion": 4
       },
       {
