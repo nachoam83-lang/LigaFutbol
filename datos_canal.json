@@ -3494,7 +3494,7 @@
       "URLEscudoEquipoVisitante": "/static/escudo_canal.png",
       "ResultadoEquipoLocal": 0,
       "ResultadoEquipoVisitante": 0,
-      "Cambio": true
+      "Cambio": false
     },
     {
       "NumeroJornada": 9,
@@ -3506,7 +3506,7 @@
       "URLEscudoEquipoVisitante": "/static/escudo_canal.png",
       "ResultadoEquipoLocal": 0,
       "ResultadoEquipoVisitante": 0,
-      "Cambio": true
+      "Cambio": false
     },
     {
       "NumeroJornada": 9,
