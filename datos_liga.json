@@ -541186,21 +541186,21 @@
         "Posicion": 5
       },
       {
-        "NombreEquipo": "SANTA ANA Y SAN RAFAEL \"A\"",
-        "URLEscudo": "/static/escudos/Emblema_0001.jpg",
-        "Puntos": 0,
-        "Jugados": 2,
-        "GF": 26,
-        "GC": 98,
+        "NombreEquipo": "OBISPO PERELLÓ",
+        "URLEscudo": "/static/escudos/Emblema_0026_OBISP.PNG",
+        "Puntos": 2,
+        "Jugados": 3,
+        "GF": 43,
+        "GC": 83,
         "Posicion": 6
       },
       {
-        "NombreEquipo": "OBISPO PERELLÓ",
-        "URLEscudo": "/static/escudos/Emblema_0026_OBISP.PNG",
+        "NombreEquipo": "SANTA ANA Y SAN RAFAEL \"A\"",
+        "URLEscudo": "/static/escudos/Emblema_0001.jpg",
         "Puntos": 0,
-        "Jugados": 2,
-        "GF": 3,
-        "GC": 83,
+        "Jugados": 3,
+        "GF": 26,
+        "GC": 138,
         "Posicion": 7
       },
       {
@@ -543491,13 +543491,22 @@
         "Posicion": 4
       },
       {
+        "NombreEquipo": "FEC SANTA JOAQUINA DE VEDRUNA \"C\"",
+        "URLEscudo": "/static/escudos/Emblema_0061.jpg",
+        "Puntos": 2,
+        "Jugados": 2,
+        "GF": 10,
+        "GC": 10,
+        "Posicion": 5
+      },
+      {
         "NombreEquipo": "VALDEFUENTES \"B\"",
         "URLEscudo": "/static/escudos/Emblema_0068.jpg",
         "Puntos": 2,
-        "Jugados": 2,
+        "Jugados": 3,
         "GF": 11,
-        "GC": 8,
-        "Posicion": 5
+        "GC": 18,
+        "Posicion": 6
       },
       {
         "NombreEquipo": "CORAZONISTAS",
@@ -543506,15 +543515,6 @@
         "Jugados": 1,
         "GF": 0,
         "GC": 3,
-        "Posicion": 6
-      },
-      {
-        "NombreEquipo": "FEC SANTA JOAQUINA DE VEDRUNA \"C\"",
-        "URLEscudo": "/static/escudos/Emblema_0061.jpg",
-        "Puntos": 0,
-        "Jugados": 1,
-        "GF": 0,
-        "GC": 10,
         "Posicion": 7
       },
       {
@@ -544323,9 +544323,9 @@
       {
         "NombreEquipo": "NUESTRA SEÑORA DE LA CONSOLACIÓN \"B\"",
         "URLEscudo": "/static/escudos/Emblema_0076_NUEST.PNG",
-        "Puntos": 4,
-        "Jugados": 2,
-        "GF": 14,
+        "Puntos": 6,
+        "Jugados": 3,
+        "GF": 24,
         "GC": 2,
         "Posicion": 1
       },
@@ -544366,21 +544366,21 @@
         "Posicion": 5
       },
       {
-        "NombreEquipo": "COLEGIO ALEMÁN DE MADRID \"A\"",
-        "URLEscudo": "/static/escudos/Emblema_0128.jpg",
-        "Puntos": 2,
-        "Jugados": 2,
-        "GF": 6,
-        "GC": 6,
-        "Posicion": 6
-      },
-      {
         "NombreEquipo": "VALDEFUENTES \"B\"",
         "URLEscudo": "/static/escudos/Emblema_0068.jpg",
         "Puntos": 2,
         "Jugados": 2,
         "GF": 8,
         "GC": 13,
+        "Posicion": 6
+      },
+      {
+        "NombreEquipo": "COLEGIO ALEMÁN DE MADRID \"A\"",
+        "URLEscudo": "/static/escudos/Emblema_0128.jpg",
+        "Puntos": 2,
+        "Jugados": 3,
+        "GF": 6,
+        "GC": 16,
         "Posicion": 7
       },
       {
@@ -545569,9 +545569,9 @@
       {
         "NombreEquipo": "AMOR DE DIOS MADRID",
         "URLEscudo": "/static/escudos/Emblema_0011.jpg",
-        "Puntos": 4,
-        "Jugados": 2,
-        "GF": 12,
+        "Puntos": 6,
+        "Jugados": 3,
+        "GF": 22,
         "GC": 6,
         "Posicion": 1
       },
@@ -545594,21 +545594,21 @@
         "Posicion": 3
       },
       {
-        "NombreEquipo": "SANTA FRANCISCA JAVIER CABRINI",
-        "URLEscudo": "/static/escudos/Emblema_0005.jpg",
-        "Puntos": 2,
-        "Jugados": 2,
-        "GF": 9,
-        "GC": 6,
-        "Posicion": 4
-      },
-      {
         "NombreEquipo": "OBISPO PERELLÓ",
         "URLEscudo": "/static/escudos/Emblema_0026_OBISP.PNG",
         "Puntos": 2,
         "Jugados": 3,
         "GF": 9,
         "GC": 13,
+        "Posicion": 4
+      },
+      {
+        "NombreEquipo": "SANTA FRANCISCA JAVIER CABRINI",
+        "URLEscudo": "/static/escudos/Emblema_0005.jpg",
+        "Puntos": 2,
+        "Jugados": 3,
+        "GF": 9,
+        "GC": 16,
         "Posicion": 5
       },
       {
@@ -545925,38 +545925,29 @@
       {
         "NombreEquipo": "FEC SANTA JOAQUINA DE VEDRUNA \"B\"",
         "URLEscudo": "/static/escudos/Emblema_0061.jpg",
-        "Puntos": 4,
-        "Jugados": 2,
-        "GF": 4,
+        "Puntos": 6,
+        "Jugados": 3,
+        "GF": 6,
         "GC": 1,
         "Posicion": 1
       },
       {
-        "NombreEquipo": "CRISTO REY \"B\" - CV MADRID",
-        "URLEscudo": "/static/escudos/Emblema_0092.jpg",
-        "Puntos": 0,
-        "Jugados": 0,
-        "GF": 0,
+        "NombreEquipo": "NUESTRA SEÑORA DE LA MERCED CHAMARTÍN \"B\"",
+        "URLEscudo": "/static/escudos/Emblema_0021.jpg",
+        "Puntos": 2,
+        "Jugados": 1,
+        "GF": 2,
         "GC": 0,
         "Posicion": 2
       },
       {
-        "NombreEquipo": "NUESTRA SEÑORA DE LA MERCED CHAMARTÍN \"B\"",
-        "URLEscudo": "/static/escudos/Emblema_0021.jpg",
-        "Puntos": 0,
-        "Jugados": 0,
-        "GF": 0,
-        "GC": 0,
-        "Posicion": 3
-      },
-      {
         "NombreEquipo": "SAGRADO CORAZÓN CHAMARTÍN \"C\"",
         "URLEscudo": "/static/escudos/Emblema_0107.jpg",
-        "Puntos": 0,
-        "Jugados": 1,
-        "GF": 1,
+        "Puntos": 2,
+        "Jugados": 2,
+        "GF": 3,
         "GC": 2,
-        "Posicion": 4
+        "Posicion": 3
       },
       {
         "NombreEquipo": "VALDEFUENTES \"A\"",
@@ -545965,6 +545956,15 @@
         "Jugados": 1,
         "GF": 0,
         "GC": 2,
+        "Posicion": 4
+      },
+      {
+        "NombreEquipo": "CRISTO REY \"B\" - CV MADRID",
+        "URLEscudo": "/static/escudos/Emblema_0092.jpg",
+        "Puntos": 0,
+        "Jugados": 3,
+        "GF": 0,
+        "GC": 6,
         "Posicion": 5
       }
     ],
@@ -546784,13 +546784,22 @@
         "Posicion": 4
       },
       {
+        "NombreEquipo": "CALASANCIO \"A\"",
+        "URLEscudo": "/static/escudos/Emblema_0023.jpg",
+        "Puntos": 2,
+        "Jugados": 3,
+        "GF": 3,
+        "GC": 4,
+        "Posicion": 5
+      },
+      {
         "NombreEquipo": "CLARET \"F\"",
         "URLEscudo": "/static/escudos/Emblema_0048.jpg",
         "Puntos": 2,
         "Jugados": 2,
         "GF": 2,
         "GC": 3,
-        "Posicion": 5
+        "Posicion": 6
       },
       {
         "NombreEquipo": "JESÚS MARÍA",
@@ -546799,25 +546808,7 @@
         "Jugados": 3,
         "GF": 2,
         "GC": 4,
-        "Posicion": 6
-      },
-      {
-        "NombreEquipo": "CALASANCIO \"A\"",
-        "URLEscudo": "/static/escudos/Emblema_0023.jpg",
-        "Puntos": 0,
-        "Jugados": 2,
-        "GF": 1,
-        "GC": 4,
         "Posicion": 7
-      },
-      {
-        "NombreEquipo": "SALESIANOS ATOCHA \"A\"",
-        "URLEscudo": "/static/escudos/Emblema_0050.jpg",
-        "Puntos": 0,
-        "Jugados": 2,
-        "GF": 1,
-        "GC": 4,
-        "Posicion": 8
       },
       {
         "NombreEquipo": "INMACULADA CONCEPCIÓN \"B\"",
@@ -546826,6 +546817,15 @@
         "Jugados": 2,
         "GF": 0,
         "GC": 4,
+        "Posicion": 8
+      },
+      {
+        "NombreEquipo": "SALESIANOS ATOCHA \"A\"",
+        "URLEscudo": "/static/escudos/Emblema_0050.jpg",
+        "Puntos": 0,
+        "Jugados": 3,
+        "GF": 1,
+        "GC": 6,
         "Posicion": 9
       },
       {
@@ -547208,21 +547208,21 @@
     ],
     "3_121_0_225": [
       {
+        "NombreEquipo": "OBISPO PERELLÓ",
+        "URLEscudo": "/static/escudos/Emblema_0026_OBISP.PNG",
+        "Puntos": 6,
+        "Jugados": 3,
+        "GF": 6,
+        "GC": 0,
+        "Posicion": 1
+      },
+      {
         "NombreEquipo": "RAMÓN Y CAJAL \"A\"",
         "URLEscudo": "/static/escudos/Emblema_0160.jpg",
         "Puntos": 6,
         "Jugados": 3,
         "GF": 6,
         "GC": 1,
-        "Posicion": 1
-      },
-      {
-        "NombreEquipo": "OBISPO PERELLÓ",
-        "URLEscudo": "/static/escudos/Emblema_0026_OBISP.PNG",
-        "Puntos": 4,
-        "Jugados": 2,
-        "GF": 4,
-        "GC": 0,
         "Posicion": 2
       },
       {
@@ -547244,22 +547244,13 @@
         "Posicion": 4
       },
       {
-        "NombreEquipo": "FEC SANTA JOAQUINA DE VEDRUNA \"F\"",
-        "URLEscudo": "/static/escudos/Emblema_0061.jpg",
-        "Puntos": 2,
-        "Jugados": 2,
-        "GF": 3,
-        "GC": 3,
-        "Posicion": 5
-      },
-      {
         "NombreEquipo": "SAGRADA FAMILIA OBERÓN \"B\"",
         "URLEscudo": "/static/escudos/Emblema_0057_SAGRA.PNG",
         "Puntos": 2,
         "Jugados": 3,
         "GF": 3,
         "GC": 4,
-        "Posicion": 6
+        "Posicion": 5
       },
       {
         "NombreEquipo": "AMOR DE DIOS MADRID",
@@ -547268,6 +547259,15 @@
         "Jugados": 3,
         "GF": 3,
         "GC": 4,
+        "Posicion": 6
+      },
+      {
+        "NombreEquipo": "FEC SANTA JOAQUINA DE VEDRUNA \"F\"",
+        "URLEscudo": "/static/escudos/Emblema_0061.jpg",
+        "Puntos": 2,
+        "Jugados": 3,
+        "GF": 3,
+        "GC": 5,
         "Posicion": 7
       },
       {
@@ -547659,13 +547659,22 @@
         "Posicion": 1
       },
       {
+        "NombreEquipo": "MIRAMADRID \"ROJO\"",
+        "URLEscudo": "/static/escudos/Emblema_0010.jpg",
+        "Puntos": 6,
+        "Jugados": 3,
+        "GF": 6,
+        "GC": 2,
+        "Posicion": 2
+      },
+      {
         "NombreEquipo": "NUESTRA SEÑORA DE LA MERCED TRES CANTOS \"A\"",
         "URLEscudo": "/static/escudos/Emblema_0056.jpg",
         "Puntos": 4,
         "Jugados": 3,
         "GF": 5,
         "GC": 2,
-        "Posicion": 2
+        "Posicion": 3
       },
       {
         "NombreEquipo": "ASUNCIÓN CUESTABLANCA \"B\"",
@@ -547674,15 +547683,6 @@
         "Jugados": 3,
         "GF": 5,
         "GC": 3,
-        "Posicion": 3
-      },
-      {
-        "NombreEquipo": "MIRAMADRID \"ROJO\"",
-        "URLEscudo": "/static/escudos/Emblema_0010.jpg",
-        "Puntos": 4,
-        "Jugados": 2,
-        "GF": 4,
-        "GC": 2,
         "Posicion": 4
       },
       {
@@ -547722,17 +547722,17 @@
         "Posicion": 8
       },
       {
-        "NombreEquipo": "IRLANDESAS EL SOTO \"B\"",
-        "URLEscudo": "/static/escudos/Emblema_0039.jpg",
+        "NombreEquipo": "VIRGEN DE MIRASIERRA \"B\"",
+        "URLEscudo": "/static/escudos/Emblema_0055_VIRGE.PNG",
         "Puntos": 0,
-        "Jugados": 2,
+        "Jugados": 3,
         "GF": 0,
-        "GC": 4,
+        "GC": 6,
         "Posicion": 9
       },
       {
-        "NombreEquipo": "VIRGEN DE MIRASIERRA \"B\"",
-        "URLEscudo": "/static/escudos/Emblema_0055_VIRGE.PNG",
+        "NombreEquipo": "IRLANDESAS EL SOTO \"B\"",
+        "URLEscudo": "/static/escudos/Emblema_0039.jpg",
         "Puntos": 0,
         "Jugados": 3,
         "GF": 0,
@@ -548054,30 +548054,30 @@
         "Posicion": 6
       },
       {
+        "NombreEquipo": "INMACULADA CONCEPCIÓN",
+        "URLEscudo": "/static/escudos/Emblema_0083_INMAC.PNG",
+        "Puntos": 2,
+        "Jugados": 3,
+        "GF": 2,
+        "GC": 4,
+        "Posicion": 7
+      },
+      {
         "NombreEquipo": "SAGRADO CORAZÓN ROSALES",
         "URLEscudo": "/static/escudos/Emblema_0075.jpg",
         "Puntos": 2,
         "Jugados": 3,
         "GF": 2,
         "GC": 5,
-        "Posicion": 7
+        "Posicion": 8
       },
       {
         "NombreEquipo": "LA SALLE MARAVILLAS \"AMARILLO\"",
         "URLEscudo": "/static/escudos/Emblema_0066_LA SA.JPG",
         "Puntos": 0,
-        "Jugados": 2,
+        "Jugados": 3,
         "GF": 1,
-        "GC": 4,
-        "Posicion": 8
-      },
-      {
-        "NombreEquipo": "INMACULADA CONCEPCIÓN",
-        "URLEscudo": "/static/escudos/Emblema_0083_INMAC.PNG",
-        "Puntos": 0,
-        "Jugados": 2,
-        "GF": 0,
-        "GC": 4,
+        "GC": 6,
         "Posicion": 9
       },
       {
