@@ -1677,6 +1677,8 @@
                 const f = new Date(p.FechaHora);
                 if (!isNaN(f) && f.getTime() > Date.now()) return 'pendiente';
             }
+            // ECM da un marcador por defecto (p. ej. 10-0) a los partidos "Desprogramado": la web lo muestra como resultado y puntúa.
+            if (/desprogram/.test(est) && (p.ResultadoEquipoLocal > 0 || p.ResultadoEquipoVisitante > 0)) return 'jugado';
             if (/aplaz|suspend|cancel|anulad|retirad|desprogram|no celebra|no disp|no se jug/.test(est)) return 'aplazado';
             if (/jugad|finaliz|cerrad|disputad|celebrad|acab|conclu|termin/.test(est)) return 'jugado';
             if (/pendiente|por jugar|programad|previst/.test(est)) return 'pendiente';

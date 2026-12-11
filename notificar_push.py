@@ -66,7 +66,8 @@ def cambios_partido(ant, nue):
     ea, en = ant.get("EstadoPartido"), nue.get("EstadoPartido")
     if ea != en:
         reprogramado = "no celebra" in (en or "").lower() and fn and fn > datetime.now()
-        if es_aplazado(en) and not es_aplazado(ea) and not reprogramado:
+        con_marcador = (nue.get("ResultadoEquipoLocal") or 0) > 0 or (nue.get("ResultadoEquipoVisitante") or 0) > 0
+        if es_aplazado(en) and not es_aplazado(ea) and not reprogramado and not con_marcador:
             out.append(("aplazado", "Partido aplazado o desprogramado"))
         elif es_jugado(en) and not es_jugado(ea):
             out.append(("resultado", f"Resultado: {nue.get('ResultadoEquipoLocal')}-{nue.get('ResultadoEquipoVisitante')}"))
