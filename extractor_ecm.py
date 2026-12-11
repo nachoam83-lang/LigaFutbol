@@ -180,7 +180,11 @@ def extraer_ecm():
                                 rl = p.get("ResultadoEquipoLocal") or 0
                                 rv = p.get("ResultadoEquipoVisitante") or 0
                                 
-                                if "Jugado" in estado or "Finalizado" in estado or rl > 0 or rv > 0:
+                                # ECM guarda un marcador por defecto (p. ej. 10-0) en partidos "Desprogramado": no cuentan.
+                                est_l = estado.lower()
+                                excluido = any(x in est_l for x in ("desprogram", "pendiente", "sin puntos", "no celebr", "pte", "aplaz", "suspend", "no jug"))
+                                jugado = any(x in est_l for x in ("disputado", "jugado", "finalizado")) or ((rl > 0 or rv > 0) and not excluido)
+                                if jugado and not excluido:
                                     tabla[local]["Jugados"] += 1
                                     tabla[visitante]["Jugados"] += 1
                                     tabla[local]["GF"] += rl
