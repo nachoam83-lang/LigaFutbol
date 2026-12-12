@@ -63477,8 +63477,8 @@
             "IdCategoria": 303,
             "IdJornada": 2590,
             "IdGrupo": 176,
-            "IdEstadoPartido": 0,
-            "EstadoPartido": "Pendiente de Jugar",
+            "IdEstadoPartido": 11,
+            "EstadoPartido": "Disputado sin Incidencias",
             "IdCampo": 268,
             "Campo": "CALLE DE MELQUÍADES ÁLVAREZ, 8 - CAMPO PATIO VERDE - EXTERIOR",
             "CampoJuego": {
@@ -63505,9 +63505,9 @@
             "URLEscudoEquipoVisitante": "/static/escudos/Emblema_0072.jpg",
             "IdInstitucionVisitante": 72,
             "FechaHora": "2026-12-12T12:50:00",
-            "ResultadoEquipoLocal": 0,
-            "ResultadoEquipoVisitante": 0,
-            "IdEquipoGanador": 0,
+            "ResultadoEquipoLocal": 2,
+            "ResultadoEquipoVisitante": 10,
+            "IdEquipoGanador": 350,
             "ResultadoParcial1": "",
             "ResultadoParcial2": "",
             "ResultadoParcial3": "",
@@ -327071,8 +327071,8 @@
         "IdCategoria": 303,
         "IdJornada": 2590,
         "IdGrupo": 176,
-        "IdEstadoPartido": 0,
-        "EstadoPartido": "Pendiente de Jugar",
+        "IdEstadoPartido": 11,
+        "EstadoPartido": "Disputado sin Incidencias",
         "IdCampo": 268,
         "Campo": "CALLE DE MELQUÍADES ÁLVAREZ, 8 - CAMPO PATIO VERDE - EXTERIOR",
         "CampoJuego": {
@@ -327099,9 +327099,9 @@
         "URLEscudoEquipoVisitante": "/static/escudos/Emblema_0072.jpg",
         "IdInstitucionVisitante": 72,
         "FechaHora": "2026-12-12T12:50:00",
-        "ResultadoEquipoLocal": 0,
-        "ResultadoEquipoVisitante": 0,
-        "IdEquipoGanador": 0,
+        "ResultadoEquipoLocal": 2,
+        "ResultadoEquipoVisitante": 10,
+        "IdEquipoGanador": 350,
         "ResultadoParcial1": "",
         "ResultadoParcial2": "",
         "ResultadoParcial3": "",
@@ -544350,21 +544350,21 @@
     ],
     "2_112_0_176": [
       {
+        "NombreEquipo": "JESÚS MAESTRO FET \"AZUL\"",
+        "URLEscudo": "/static/escudos/Emblema_0072.jpg",
+        "Puntos": 8,
+        "Jugados": 4,
+        "GF": 39,
+        "GC": 8,
+        "Posicion": 1
+      },
+      {
         "NombreEquipo": "SAGRADO CORAZÓN ROSALES \"ROJO\"",
         "URLEscudo": "/static/escudos/Emblema_0075.jpg",
         "Puntos": 6,
         "Jugados": 3,
         "GF": 29,
         "GC": 2,
-        "Posicion": 1
-      },
-      {
-        "NombreEquipo": "JESÚS MAESTRO FET \"AZUL\"",
-        "URLEscudo": "/static/escudos/Emblema_0072.jpg",
-        "Puntos": 6,
-        "Jugados": 3,
-        "GF": 29,
-        "GC": 6,
         "Posicion": 2
       },
       {
@@ -544416,9 +544416,9 @@
         "NombreEquipo": "CONCEPCIONISTAS PRINCESA",
         "URLEscudo": "/static/escudos/Emblema_0136.jpg",
         "Puntos": 0,
-        "Jugados": 2,
-        "GF": 7,
-        "GC": 23,
+        "Jugados": 3,
+        "GF": 9,
+        "GC": 33,
         "Posicion": 8
       },
       {
