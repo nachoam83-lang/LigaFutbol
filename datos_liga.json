@@ -109102,8 +109102,8 @@
             "IdCategoria": 403,
             "IdJornada": 3030,
             "IdGrupo": 219,
-            "IdEstadoPartido": 0,
-            "EstadoPartido": "Pendiente de Jugar",
+            "IdEstadoPartido": 11,
+            "EstadoPartido": "Disputado sin Incidencias",
             "IdCampo": 480,
             "Campo": "CALLE DE GUZMÁN EL BUENO, 60 - CAMPO 2 - EXTERIOR",
             "CampoJuego": {
@@ -109130,11 +109130,11 @@
             "URLEscudoEquipoVisitante": "/static/escudos/Emblema_0051.jpg",
             "IdInstitucionVisitante": 51,
             "FechaHora": "2026-12-11T18:00:00",
-            "ResultadoEquipoLocal": 0,
+            "ResultadoEquipoLocal": 2,
             "ResultadoEquipoVisitante": 0,
-            "IdEquipoGanador": 0,
-            "ResultadoParcial1": "",
-            "ResultadoParcial2": "",
+            "IdEquipoGanador": 399,
+            "ResultadoParcial1": "25 - 23",
+            "ResultadoParcial2": "25 - 22",
             "ResultadoParcial3": "",
             "ResultadoParcial4": "",
             "ResultadoParcial5": "",
@@ -462293,8 +462293,8 @@
         "IdCategoria": 403,
         "IdJornada": 3030,
         "IdGrupo": 219,
-        "IdEstadoPartido": 0,
-        "EstadoPartido": "Pendiente de Jugar",
+        "IdEstadoPartido": 11,
+        "EstadoPartido": "Disputado sin Incidencias",
         "IdCampo": 480,
         "Campo": "CALLE DE GUZMÁN EL BUENO, 60 - CAMPO 2 - EXTERIOR",
         "CampoJuego": {
@@ -462321,11 +462321,11 @@
         "URLEscudoEquipoVisitante": "/static/escudos/Emblema_0051.jpg",
         "IdInstitucionVisitante": 51,
         "FechaHora": "2026-12-11T18:00:00",
-        "ResultadoEquipoLocal": 0,
+        "ResultadoEquipoLocal": 2,
         "ResultadoEquipoVisitante": 0,
-        "IdEquipoGanador": 0,
-        "ResultadoParcial1": "",
-        "ResultadoParcial2": "",
+        "IdEquipoGanador": 399,
+        "ResultadoParcial1": "25 - 23",
+        "ResultadoParcial2": "25 - 22",
         "ResultadoParcial3": "",
         "ResultadoParcial4": "",
         "ResultadoParcial5": "",
@@ -546860,22 +546860,13 @@
     ],
     "3_120_0_219": [
       {
-        "NombreEquipo": "SANTA MARÍA DEL PILAR \"A\"",
-        "URLEscudo": "/static/escudos/Emblema_0051.jpg",
-        "Puntos": 6,
-        "Jugados": 3,
-        "GF": 6,
-        "GC": 0,
-        "Posicion": 1
-      },
-      {
         "NombreEquipo": "LA SALLE SAN RAFAEL \"B\"",
         "URLEscudo": "/static/escudos/Emblema_0041.jpg",
         "Puntos": 6,
         "Jugados": 3,
         "GF": 6,
         "GC": 0,
-        "Posicion": 2
+        "Posicion": 1
       },
       {
         "NombreEquipo": "PATROCINIO SAN JOSÉ \"VERDE\"",
@@ -546884,7 +546875,25 @@
         "Jugados": 3,
         "GF": 6,
         "GC": 1,
+        "Posicion": 2
+      },
+      {
+        "NombreEquipo": "DECROLY \"A\"",
+        "URLEscudo": "/static/escudos/Emblema_0024.jpg",
+        "Puntos": 6,
+        "Jugados": 4,
+        "GF": 7,
+        "GC": 3,
         "Posicion": 3
+      },
+      {
+        "NombreEquipo": "SANTA MARÍA DEL PILAR \"A\"",
+        "URLEscudo": "/static/escudos/Emblema_0051.jpg",
+        "Puntos": 6,
+        "Jugados": 4,
+        "GF": 6,
+        "GC": 2,
+        "Posicion": 4
       },
       {
         "NombreEquipo": "SAGRADOS CORAZONES \"B\"",
@@ -546893,15 +546902,6 @@
         "Jugados": 3,
         "GF": 5,
         "GC": 2,
-        "Posicion": 4
-      },
-      {
-        "NombreEquipo": "DECROLY \"A\"",
-        "URLEscudo": "/static/escudos/Emblema_0024.jpg",
-        "Puntos": 4,
-        "Jugados": 3,
-        "GF": 5,
-        "GC": 3,
         "Posicion": 5
       },
       {
