@@ -2323,7 +2323,7 @@
                 <div class="mc-top">
                     <div class="mc-hijo" style="--c:${colorDeporte}"><img src="${escHtml(eq.escudoFavorito || '/static/logo.png')}" alt="" decoding="async" ${(eq.escudoFavorito||'').startsWith('data:') ? 'style="object-fit:cover;padding:0"' : ''}><span>${escHtml(eq.nombre)}</span></div>
                     <span class="mc-ico" title="${NOMBRES_DEPORTE[eq.idDeporte] || ''}">${getDeporteIcon(eq.idDeporte).replace('text-white text-xl', '')}</span>
-                    <span class="mc-ico" title="${esPartidoEnCasa ? 'En casa' : 'Fuera'}"><i class="fas ${esPartidoEnCasa ? 'fa-home' : 'fa-plane'}"></i></span>
+                    ${(p.EquipoLocal === eq.equipoFavorito || p.EquipoVisitante === eq.equipoFavorito || esCanal) ? `<span class="mc-ico" title="${esPartidoEnCasa ? 'En casa' : 'Fuera'}"><i class="fas ${esPartidoEnCasa ? 'fa-home' : 'fa-plane'}"></i></span>` : ''}
                     <div class="mc-cuando">
                         <div class="mc-fecha">${escHtml(fechaCorta)}</div>
                         ${sinHora ? '<span class="mc-sinhora">Hora por confirmar</span>' : (!descansa ? `<div class="mc-hora ${aplazado ? 'tachada' : ''} ${(aviso && aviso.antes.f !== aviso.ahora.f) ? 'cambio' : ''}">${(aviso && aviso.antes.f !== aviso.ahora.f) ? '<i class="fas fa-clock" aria-hidden="true"></i>' : ''}${horaStr}</div>` : '')}
@@ -2796,7 +2796,7 @@
                     <div style="display:flex;gap:7px;align-items:center;margin-bottom:12px">
                         <div class="mc-hijo" style="--c:${colorEquipoAgenda(eq)}"><img src="${escHtml(eq.escudoFavorito || '/static/logo.png')}" alt="" decoding="async" ${(eq.escudoFavorito||'').startsWith('data:') ? 'style="object-fit:cover;padding:0"' : ''}><span>${escHtml(eq.nombre)}</span></div>
                         <span class="mc-ico" title="${NOMBRES_DEPORTE[eq.idDeporte] || ''}">${getDeporteIcon(eq.idDeporte).replace('text-white text-xl', '')}</span>
-                        <span class="mc-lugar ${enCasa ? 'casa' : 'fuera'}"><i class="fas ${enCasa ? 'fa-house' : 'fa-plane'}" aria-hidden="true"></i>${enCasa ? 'Casa' : 'Fuera'}</span>
+                        ${(esFavorito || esCanal) ? `<span class="mc-lugar ${enCasa ? 'casa' : 'fuera'}"><i class="fas ${enCasa ? 'fa-house' : 'fa-plane'}" aria-hidden="true"></i>${enCasa ? 'Casa' : 'Fuera'}</span>` : ''}
                     </div>
                     <div class="fi-equipos">
                         <div>${imgEsc(escL, 'local')}<div class="fi-nom ${esLocalFav ? 'fav' : ''}">${escHtml(acortarNombre(p.EquipoLocal))}</div></div>
