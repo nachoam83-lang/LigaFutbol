@@ -110690,8 +110690,8 @@
             "IdCategoria": 403,
             "IdJornada": 3039,
             "IdGrupo": 220,
-            "IdEstadoPartido": 0,
-            "EstadoPartido": "Pendiente de Jugar",
+            "IdEstadoPartido": 11,
+            "EstadoPartido": "Disputado sin Incidencias",
             "IdCampo": 270,
             "Campo": "CALLE DE NÚÑEZ DE BALBOA, 87 - PISTA 3 POLIDEPORTIVO - CUBIERTO",
             "CampoJuego": {
@@ -110719,10 +110719,10 @@
             "IdInstitucionVisitante": 83,
             "FechaHora": "2026-12-12T09:00:00",
             "ResultadoEquipoLocal": 0,
-            "ResultadoEquipoVisitante": 0,
-            "IdEquipoGanador": 0,
-            "ResultadoParcial1": "",
-            "ResultadoParcial2": "",
+            "ResultadoEquipoVisitante": 2,
+            "IdEquipoGanador": 1174,
+            "ResultadoParcial1": "14 - 25",
+            "ResultadoParcial2": "7 - 25",
             "ResultadoParcial3": "",
             "ResultadoParcial4": "",
             "ResultadoParcial5": "",
@@ -466506,8 +466506,8 @@
         "IdCategoria": 403,
         "IdJornada": 3039,
         "IdGrupo": 220,
-        "IdEstadoPartido": 0,
-        "EstadoPartido": "Pendiente de Jugar",
+        "IdEstadoPartido": 11,
+        "EstadoPartido": "Disputado sin Incidencias",
         "IdCampo": 270,
         "Campo": "CALLE DE NÚÑEZ DE BALBOA, 87 - PISTA 3 POLIDEPORTIVO - CUBIERTO",
         "CampoJuego": {
@@ -466535,10 +466535,10 @@
         "IdInstitucionVisitante": 83,
         "FechaHora": "2026-12-12T09:00:00",
         "ResultadoEquipoLocal": 0,
-        "ResultadoEquipoVisitante": 0,
-        "IdEquipoGanador": 0,
-        "ResultadoParcial1": "",
-        "ResultadoParcial2": "",
+        "ResultadoEquipoVisitante": 2,
+        "IdEquipoGanador": 1174,
+        "ResultadoParcial1": "14 - 25",
+        "ResultadoParcial2": "7 - 25",
         "ResultadoParcial3": "",
         "ResultadoParcial4": "",
         "ResultadoParcial5": "",
@@ -546988,31 +546988,22 @@
         "Posicion": 4
       },
       {
+        "NombreEquipo": "INMACULADA CONCEPCIÓN \"B\"",
+        "URLEscudo": "/static/escudos/Emblema_0083_INMAC.PNG",
+        "Puntos": 4,
+        "Jugados": 4,
+        "GF": 4,
+        "GC": 4,
+        "Posicion": 5
+      },
+      {
         "NombreEquipo": "CALASANCIO \"A\"",
         "URLEscudo": "/static/escudos/Emblema_0023.jpg",
         "Puntos": 2,
         "Jugados": 3,
         "GF": 3,
         "GC": 4,
-        "Posicion": 5
-      },
-      {
-        "NombreEquipo": "INMACULADA CONCEPCIÓN \"B\"",
-        "URLEscudo": "/static/escudos/Emblema_0083_INMAC.PNG",
-        "Puntos": 2,
-        "Jugados": 3,
-        "GF": 2,
-        "GC": 4,
         "Posicion": 6
-      },
-      {
-        "NombreEquipo": "JESÚS MARÍA",
-        "URLEscudo": "/static/escudos/Emblema_0029.jpg",
-        "Puntos": 2,
-        "Jugados": 3,
-        "GF": 2,
-        "GC": 4,
-        "Posicion": 7
       },
       {
         "NombreEquipo": "CLARET \"F\"",
@@ -547021,6 +547012,15 @@
         "Jugados": 3,
         "GF": 2,
         "GC": 5,
+        "Posicion": 7
+      },
+      {
+        "NombreEquipo": "JESÚS MARÍA",
+        "URLEscudo": "/static/escudos/Emblema_0029.jpg",
+        "Puntos": 2,
+        "Jugados": 4,
+        "GF": 2,
+        "GC": 6,
         "Posicion": 8
       },
       {
