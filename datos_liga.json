@@ -330146,8 +330146,8 @@
         "IdCategoria": 306,
         "IdJornada": 2597,
         "IdGrupo": 177,
-        "IdEstadoPartido": 0,
-        "EstadoPartido": "Pendiente de Jugar",
+        "IdEstadoPartido": 11,
+        "EstadoPartido": "Disputado sin Incidencias",
         "IdCampo": 248,
         "Campo": "CALLE DE ANA DE AUSTRIA, 60 - CAMPO FÚTBOL SALA LATERAL - EXTERIOR",
         "CampoJuego": {
@@ -330174,9 +330174,9 @@
         "URLEscudoEquipoVisitante": "/static/escudos/Emblema_0061.jpg",
         "IdInstitucionVisitante": 61,
         "FechaHora": "2026-12-11T19:45:00",
-        "ResultadoEquipoLocal": null,
-        "ResultadoEquipoVisitante": null,
-        "IdEquipoGanador": 0,
+        "ResultadoEquipoLocal": 2,
+        "ResultadoEquipoVisitante": 3,
+        "IdEquipoGanador": 1194,
         "ResultadoParcial1": "",
         "ResultadoParcial2": "",
         "ResultadoParcial3": "",
@@ -544433,13 +544433,22 @@
     ],
     "2_113_0_177": [
       {
+        "NombreEquipo": "FEC SANTA JOAQUINA DE VEDRUNA",
+        "URLEscudo": "/static/escudos/Emblema_0061.jpg",
+        "Puntos": 5,
+        "Jugados": 3,
+        "GF": 16,
+        "GC": 5,
+        "Posicion": 1
+      },
+      {
         "NombreEquipo": "IRLANDESAS EL SOTO",
         "URLEscudo": "/static/escudos/Emblema_0039.jpg",
         "Puntos": 5,
         "Jugados": 3,
         "GF": 10,
         "GC": 4,
-        "Posicion": 1
+        "Posicion": 2
       },
       {
         "NombreEquipo": "CORAZONISTAS \"A\"",
@@ -544448,7 +544457,7 @@
         "Jugados": 2,
         "GF": 16,
         "GC": 0,
-        "Posicion": 2
+        "Posicion": 3
       },
       {
         "NombreEquipo": "SANTA MARÍA LA BLANCA",
@@ -544457,25 +544466,7 @@
         "Jugados": 3,
         "GF": 16,
         "GC": 6,
-        "Posicion": 3
-      },
-      {
-        "NombreEquipo": "FEC SANTA JOAQUINA DE VEDRUNA",
-        "URLEscudo": "/static/escudos/Emblema_0061.jpg",
-        "Puntos": 3,
-        "Jugados": 2,
-        "GF": 13,
-        "GC": 3,
         "Posicion": 4
-      },
-      {
-        "NombreEquipo": "EL VALLE SANCHINARRO \"D\"",
-        "URLEscudo": "/static/escudos/Emblema_0151.jpg",
-        "Puntos": 2,
-        "Jugados": 1,
-        "GF": 4,
-        "GC": 3,
-        "Posicion": 5
       },
       {
         "NombreEquipo": "ASUNCIÓN CUESTABLANCA",
@@ -544484,6 +544475,15 @@
         "Jugados": 1,
         "GF": 3,
         "GC": 2,
+        "Posicion": 5
+      },
+      {
+        "NombreEquipo": "EL VALLE SANCHINARRO \"D\"",
+        "URLEscudo": "/static/escudos/Emblema_0151.jpg",
+        "Puntos": 2,
+        "Jugados": 2,
+        "GF": 6,
+        "GC": 6,
         "Posicion": 6
       },
       {
