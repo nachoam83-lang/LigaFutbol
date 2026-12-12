@@ -2297,7 +2297,7 @@
 
             const claveF = registrarFicha(p, eq);
             const iconoRuta = iconoModo(modoViaje(p, eq));
-            const filaRuta = userSettings.showRoute === true
+            const filaRuta = (userSettings.showRoute === true && esPartidoPropio(p, eq))
                 ? `<div class="mc-ruta"><button type="button" class="mc-modo" onclick="event.stopPropagation(); cambiarModoPartido('${escHtml(claveF)}')" title="Cambiar transporte: a pie, coche o público" aria-label="Cambiar transporte"><i class="fas ${iconoRuta}"></i></button><span id="ruta-agenda-${index}">Calculando...</span></div>` : '';
 
             const urlGrupo = getGrupoEquipo(eq);
@@ -2820,7 +2820,7 @@
             modal.querySelector('.fi-hoja').scrollTop = 0;
 
             if (futuro) {
-                if (userSettings.showRoute === true && modo !== 'transit') {
+                if (userSettings.showRoute === true && modo !== 'transit' && (esFavorito || esCanal)) {
                     const filaSalida = document.getElementById('fi-salida-fila');
                     const destino = document.getElementById('fi-salida-txt');
                     if (!userSettings.homeLat || !userSettings.homeLon) {
@@ -2897,7 +2897,10 @@
             return Number.isFinite(seg) ? Math.ceil(seg / 60) : null;
         }
         // Viaje desde casa para un partido (ficha y calendario del equipo). null si no aplica o faltan datos.
+        // El trayecto desde casa solo tiene sentido para partidos del equipo seguido (o de Canal), no para otros equipos del grupo.
+        function esPartidoPropio(p, eq) { return eq.idDeporte === '4' || p.EquipoLocal === eq.equipoFavorito || p.EquipoVisitante === eq.equipoFavorito; }
         async function calcularViaje(p, eq) {
+            if (!esPartidoPropio(p, eq)) return null;
             if (userSettings.showRoute !== true || !userSettings.homeLat || !userSettings.homeLon || !p.FechaHora || esSinHora(p)) return null;
             const esCanal = eq.idDeporte === '4';
             const dir = esCanal ? 'El Parque Santander (Avenida de Filipinas, 11)' : construirDireccion(p);
@@ -3069,7 +3072,7 @@
                                 }
                             }
 
-                            if (userSettings.showRoute === true && userSettings.homeLat && userSettings.homeLon) {
+                            if (userSettings.showRoute === true && userSettings.homeLat && userSettings.homeLon && esPartidoPropio(p, eq)) {
                                 const elRuta = document.getElementById(`ruta-agenda-${i}`);
                                 if (navigator.onLine === false) {
                                     if (elRuta) elRuta.innerHTML = `<span class="text-gray-400 text-[11px]">Sin conexión</span>`;
