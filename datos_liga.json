@@ -7796,8 +7796,8 @@
             "IdCategoria": 203,
             "IdJornada": 2016,
             "IdGrupo": 122,
-            "IdEstadoPartido": 0,
-            "EstadoPartido": "Pendiente de Jugar",
+            "IdEstadoPartido": 11,
+            "EstadoPartido": "Disputado sin Incidencias",
             "IdCampo": 84,
             "Campo": "PLAZA DE BASILEA, 6 - GIMNASIO - CUBIERTO",
             "CampoJuego": {
@@ -7824,9 +7824,9 @@
             "URLEscudoEquipoVisitante": "/static/escudos/Emblema_0099.jpg",
             "IdInstitucionVisitante": 99,
             "FechaHora": "2026-12-11T18:30:00",
-            "ResultadoEquipoLocal": 0,
-            "ResultadoEquipoVisitante": 0,
-            "IdEquipoGanador": 0,
+            "ResultadoEquipoLocal": 12,
+            "ResultadoEquipoVisitante": 52,
+            "IdEquipoGanador": 1080,
             "ResultadoParcial1": "",
             "ResultadoParcial2": "",
             "ResultadoParcial3": "",
@@ -10503,8 +10503,8 @@
             "IdCategoria": 206,
             "IdJornada": 2137,
             "IdGrupo": 131,
-            "IdEstadoPartido": 0,
-            "EstadoPartido": "Pendiente de Jugar",
+            "IdEstadoPartido": 11,
+            "EstadoPartido": "Disputado sin Incidencias",
             "IdCampo": 305,
             "Campo": "CALLE DE ESPARTA, 1 - PISTA AZUL - EXTERIOR",
             "CampoJuego": {
@@ -10531,9 +10531,9 @@
             "URLEscudoEquipoVisitante": "/static/escudos/Emblema_0001.jpg",
             "IdInstitucionVisitante": 1,
             "FechaHora": "2026-12-12T10:15:00",
-            "ResultadoEquipoLocal": 0,
-            "ResultadoEquipoVisitante": 0,
-            "IdEquipoGanador": 0,
+            "ResultadoEquipoLocal": 42,
+            "ResultadoEquipoVisitante": 2,
+            "IdEquipoGanador": 1136,
             "ResultadoParcial1": "",
             "ResultadoParcial2": "",
             "ResultadoParcial3": "",
@@ -17574,8 +17574,8 @@
             "IdCategoria": 209,
             "IdJornada": 2197,
             "IdGrupo": 136,
-            "IdEstadoPartido": 0,
-            "EstadoPartido": "Pendiente de Jugar",
+            "IdEstadoPartido": 11,
+            "EstadoPartido": "Disputado sin Incidencias",
             "IdCampo": 448,
             "Campo": "CALLE DEL PINTOR FRANCISCO LLORENS, 2 - PISTA FUENTES - EXTERIOR",
             "CampoJuego": {
@@ -17602,9 +17602,9 @@
             "URLEscudoEquipoVisitante": "/static/escudos/Emblema_0003_SAN P.JPG",
             "IdInstitucionVisitante": 3,
             "FechaHora": "2026-12-12T12:00:00",
-            "ResultadoEquipoLocal": 0,
-            "ResultadoEquipoVisitante": 0,
-            "IdEquipoGanador": 0,
+            "ResultadoEquipoLocal": 11,
+            "ResultadoEquipoVisitante": 51,
+            "IdEquipoGanador": 484,
             "ResultadoParcial1": "",
             "ResultadoParcial2": "",
             "ResultadoParcial3": "",
@@ -35627,8 +35627,8 @@
             "IdCategoria": 218,
             "IdJornada": 2417,
             "IdGrupo": 156,
-            "IdEstadoPartido": 0,
-            "EstadoPartido": "Pendiente de Jugar",
+            "IdEstadoPartido": 11,
+            "EstadoPartido": "Disputado sin Incidencias",
             "IdCampo": 305,
             "Campo": "CALLE DE ESPARTA, 1 - PISTA AZUL - EXTERIOR",
             "CampoJuego": {
@@ -35656,8 +35656,8 @@
             "IdInstitucionVisitante": 79,
             "FechaHora": "2026-12-12T11:30:00",
             "ResultadoEquipoLocal": 0,
-            "ResultadoEquipoVisitante": 0,
-            "IdEquipoGanador": 0,
+            "ResultadoEquipoVisitante": 41,
+            "IdEquipoGanador": 608,
             "ResultadoParcial1": "",
             "ResultadoParcial2": "",
             "ResultadoParcial3": "",
@@ -37224,8 +37224,8 @@
             "IdCategoria": 221,
             "IdJornada": 2426,
             "IdGrupo": 157,
-            "IdEstadoPartido": 0,
-            "EstadoPartido": "Pendiente de Jugar",
+            "IdEstadoPartido": 11,
+            "EstadoPartido": "Disputado sin Incidencias",
             "IdCampo": 447,
             "Campo": "CALLE DEL PINTOR FRANCISCO LLORENS, 2 - PISTA CUBIERTA - TECHADA",
             "CampoJuego": {
@@ -37252,9 +37252,9 @@
             "URLEscudoEquipoVisitante": "/static/escudos/Emblema_0079.jpg",
             "IdInstitucionVisitante": 79,
             "FechaHora": "2026-12-12T09:30:00",
-            "ResultadoEquipoLocal": 0,
-            "ResultadoEquipoVisitante": 0,
-            "IdEquipoGanador": 0,
+            "ResultadoEquipoLocal": 44,
+            "ResultadoEquipoVisitante": 4,
+            "IdEquipoGanador": 918,
             "ResultadoParcial1": "",
             "ResultadoParcial2": "",
             "ResultadoParcial3": "",
@@ -42715,8 +42715,8 @@
             "IdCategoria": 300,
             "IdJornada": 2467,
             "IdGrupo": 161,
-            "IdEstadoPartido": 0,
-            "EstadoPartido": "Pendiente de Jugar",
+            "IdEstadoPartido": 11,
+            "EstadoPartido": "Disputado sin Incidencias",
             "IdCampo": 104,
             "Campo": "CALLE DE LA BASÍLICA, 14 - PISTA CENTRAL - EXTERIOR",
             "CampoJuego": {
@@ -42743,9 +42743,9 @@
             "URLEscudoEquipoVisitante": "/static/escudos/Emblema_0026_OBISP.PNG",
             "IdInstitucionVisitante": 26,
             "FechaHora": "2026-12-12T09:00:00",
-            "ResultadoEquipoLocal": 0,
-            "ResultadoEquipoVisitante": 0,
-            "IdEquipoGanador": 0,
+            "ResultadoEquipoLocal": 4,
+            "ResultadoEquipoVisitante": 12,
+            "IdEquipoGanador": 410,
             "ResultadoParcial1": "",
             "ResultadoParcial2": "",
             "ResultadoParcial3": "",
@@ -42807,8 +42807,8 @@
             "IdCategoria": 300,
             "IdJornada": 2467,
             "IdGrupo": 161,
-            "IdEstadoPartido": 0,
-            "EstadoPartido": "Pendiente de Jugar",
+            "IdEstadoPartido": 11,
+            "EstadoPartido": "Disputado sin Incidencias",
             "IdCampo": 410,
             "Campo": "CALLE DE LOS REYES MAGOS, 3 - SETOS CAMPO 1 - EXTERIOR",
             "CampoJuego": {
@@ -42835,9 +42835,9 @@
             "URLEscudoEquipoVisitante": "/static/escudos/Emblema_0099.jpg",
             "IdInstitucionVisitante": 99,
             "FechaHora": "2026-12-12T10:30:00",
-            "ResultadoEquipoLocal": 0,
-            "ResultadoEquipoVisitante": 0,
-            "IdEquipoGanador": 0,
+            "ResultadoEquipoLocal": 6,
+            "ResultadoEquipoVisitante": 3,
+            "IdEquipoGanador": 248,
             "ResultadoParcial1": "",
             "ResultadoParcial2": "",
             "ResultadoParcial3": "",
@@ -43707,8 +43707,8 @@
             "IdCategoria": 300,
             "IdJornada": 2474,
             "IdGrupo": 162,
-            "IdEstadoPartido": 0,
-            "EstadoPartido": "Pendiente de Jugar",
+            "IdEstadoPartido": 11,
+            "EstadoPartido": "Disputado sin Incidencias",
             "IdCampo": 275,
             "Campo": "CALLE DE NÚÑEZ DE BALBOA, 87 - CAMPO FÚTBOL SALA - EXTERIOR",
             "CampoJuego": {
@@ -43735,8 +43735,8 @@
             "URLEscudoEquipoVisitante": "/static/escudos/Emblema_0015_PATRO.jpeg",
             "IdInstitucionVisitante": 15,
             "FechaHora": "2026-12-12T11:45:00",
-            "ResultadoEquipoLocal": 0,
-            "ResultadoEquipoVisitante": 0,
+            "ResultadoEquipoLocal": 2,
+            "ResultadoEquipoVisitante": 2,
             "IdEquipoGanador": 0,
             "ResultadoParcial1": "",
             "ResultadoParcial2": "",
@@ -44883,8 +44883,8 @@
             "IdCategoria": 300,
             "IdJornada": 2481,
             "IdGrupo": 163,
-            "IdEstadoPartido": 0,
-            "EstadoPartido": "Pendiente de Jugar",
+            "IdEstadoPartido": 11,
+            "EstadoPartido": "Disputado sin Incidencias",
             "IdCampo": 410,
             "Campo": "CALLE DE LOS REYES MAGOS, 3 - SETOS CAMPO 1 - EXTERIOR",
             "CampoJuego": {
@@ -44911,8 +44911,8 @@
             "URLEscudoEquipoVisitante": "/static/escudos/Emblema_0048.jpg",
             "IdInstitucionVisitante": 48,
             "FechaHora": "2026-12-12T09:20:00",
-            "ResultadoEquipoLocal": 0,
-            "ResultadoEquipoVisitante": 0,
+            "ResultadoEquipoLocal": 2,
+            "ResultadoEquipoVisitante": 2,
             "IdEquipoGanador": 0,
             "ResultadoParcial1": "",
             "ResultadoParcial2": "",
@@ -46151,8 +46151,8 @@
             "IdCategoria": 300,
             "IdJornada": 2488,
             "IdGrupo": 164,
-            "IdEstadoPartido": 0,
-            "EstadoPartido": "Pendiente de Jugar",
+            "IdEstadoPartido": 11,
+            "EstadoPartido": "Disputado sin Incidencias",
             "IdCampo": 450,
             "Campo": "CALLE DE ÁNGEL MUÑOZ, 5 - CAMPO FÚTBOL SALA - EXTERIOR",
             "CampoJuego": {
@@ -46179,9 +46179,9 @@
             "URLEscudoEquipoVisitante": "/static/escudos/Emblema_0025.jpg",
             "IdInstitucionVisitante": 25,
             "FechaHora": "2026-12-12T11:15:00",
-            "ResultadoEquipoLocal": 0,
-            "ResultadoEquipoVisitante": 0,
-            "IdEquipoGanador": 0,
+            "ResultadoEquipoLocal": 5,
+            "ResultadoEquipoVisitante": 3,
+            "IdEquipoGanador": 338,
             "ResultadoParcial1": "",
             "ResultadoParcial2": "",
             "ResultadoParcial3": "",
@@ -57377,8 +57377,8 @@
             "IdCategoria": 303,
             "IdJornada": 2554,
             "IdGrupo": 172,
-            "IdEstadoPartido": 0,
-            "EstadoPartido": "Pendiente de Jugar",
+            "IdEstadoPartido": 11,
+            "EstadoPartido": "Disputado sin Incidencias",
             "IdCampo": 95,
             "Campo": "CALLE DE LOS CONDES DE TORREANAZ, 2 - CAMPO FÚTBOL SALA - EXTERIOR",
             "CampoJuego": {
@@ -57405,9 +57405,9 @@
             "URLEscudoEquipoVisitante": "/static/escudos/Emblema_0011.jpg",
             "IdInstitucionVisitante": 11,
             "FechaHora": "2026-12-12T09:15:00",
-            "ResultadoEquipoLocal": 0,
-            "ResultadoEquipoVisitante": 0,
-            "IdEquipoGanador": 0,
+            "ResultadoEquipoLocal": 7,
+            "ResultadoEquipoVisitante": 4,
+            "IdEquipoGanador": 100,
             "ResultadoParcial1": "",
             "ResultadoParcial2": "",
             "ResultadoParcial3": "",
@@ -64915,8 +64915,8 @@
             "IdCategoria": 306,
             "IdJornada": 2599,
             "IdGrupo": 177,
-            "IdEstadoPartido": 0,
-            "EstadoPartido": "Pendiente de Jugar",
+            "IdEstadoPartido": 11,
+            "EstadoPartido": "Disputado sin Incidencias",
             "IdCampo": 428,
             "Campo": "CALLE DE LA INFANTA MARÍA, S/N - CAMPO PARKING - EXTERIOR",
             "CampoJuego": {
@@ -64943,9 +64943,9 @@
             "URLEscudoEquipoVisitante": "/static/escudos/Emblema_0151.jpg",
             "IdInstitucionVisitante": 151,
             "FechaHora": "2026-12-12T11:30:00",
-            "ResultadoEquipoLocal": 0,
-            "ResultadoEquipoVisitante": 0,
-            "IdEquipoGanador": 0,
+            "ResultadoEquipoLocal": 4,
+            "ResultadoEquipoVisitante": 14,
+            "IdEquipoGanador": 1070,
             "ResultadoParcial1": "",
             "ResultadoParcial2": "",
             "ResultadoParcial3": "",
@@ -76539,8 +76539,8 @@
             "IdCategoria": 312,
             "IdJornada": 2671,
             "IdGrupo": 185,
-            "IdEstadoPartido": 0,
-            "EstadoPartido": "Pendiente de Jugar",
+            "IdEstadoPartido": 11,
+            "EstadoPartido": "Disputado sin Incidencias",
             "IdCampo": 244,
             "Campo": "CALLE DE PALAS DEL REY, 4 - JAULA - EXTERIOR",
             "CampoJuego": {
@@ -76567,9 +76567,9 @@
             "URLEscudoEquipoVisitante": "/static/escudos/Emblema_0118_ASUNC.PNG",
             "IdInstitucionVisitante": 118,
             "FechaHora": "2026-12-12T11:45:00",
-            "ResultadoEquipoLocal": 0,
-            "ResultadoEquipoVisitante": 0,
-            "IdEquipoGanador": 0,
+            "ResultadoEquipoLocal": 2,
+            "ResultadoEquipoVisitante": 12,
+            "IdEquipoGanador": 13,
             "ResultadoParcial1": "",
             "ResultadoParcial2": "",
             "ResultadoParcial3": "",
@@ -80266,8 +80266,8 @@
             "IdCategoria": 312,
             "IdJornada": 2711,
             "IdGrupo": 189,
-            "IdEstadoPartido": 0,
-            "EstadoPartido": "Pendiente de Jugar",
+            "IdEstadoPartido": 11,
+            "EstadoPartido": "Disputado sin Incidencias",
             "IdCampo": 95,
             "Campo": "CALLE DE LOS CONDES DE TORREANAZ, 2 - CAMPO FÚTBOL SALA - EXTERIOR",
             "CampoJuego": {
@@ -80294,9 +80294,9 @@
             "URLEscudoEquipoVisitante": "/static/escudos/Emblema_0004.jpg",
             "IdInstitucionVisitante": 4,
             "FechaHora": "2026-12-12T10:30:00",
-            "ResultadoEquipoLocal": 0,
-            "ResultadoEquipoVisitante": 0,
-            "IdEquipoGanador": 0,
+            "ResultadoEquipoLocal": 1,
+            "ResultadoEquipoVisitante": 9,
+            "IdEquipoGanador": 35,
             "ResultadoParcial1": "",
             "ResultadoParcial2": "",
             "ResultadoParcial3": "",
@@ -83263,8 +83263,8 @@
             "IdCategoria": 318,
             "IdJornada": 2783,
             "IdGrupo": 195,
-            "IdEstadoPartido": 0,
-            "EstadoPartido": "Pendiente de Jugar",
+            "IdEstadoPartido": 11,
+            "EstadoPartido": "Disputado sin Incidencias",
             "IdCampo": 95,
             "Campo": "CALLE DE LOS CONDES DE TORREANAZ, 2 - CAMPO FÚTBOL SALA - EXTERIOR",
             "CampoJuego": {
@@ -83291,9 +83291,9 @@
             "URLEscudoEquipoVisitante": "/static/escudos/Emblema_0023.jpg",
             "IdInstitucionVisitante": 23,
             "FechaHora": "2026-12-12T11:45:00",
-            "ResultadoEquipoLocal": 0,
+            "ResultadoEquipoLocal": 10,
             "ResultadoEquipoVisitante": 0,
-            "IdEquipoGanador": 0,
+            "IdEquipoGanador": 105,
             "ResultadoParcial1": "",
             "ResultadoParcial2": "",
             "ResultadoParcial3": "",
@@ -109194,8 +109194,8 @@
             "IdCategoria": 403,
             "IdJornada": 3030,
             "IdGrupo": 219,
-            "IdEstadoPartido": 0,
-            "EstadoPartido": "Pendiente de Jugar",
+            "IdEstadoPartido": 11,
+            "EstadoPartido": "Disputado sin Incidencias",
             "IdCampo": 339,
             "Campo": "AVENIDA DE RAFAELA YBARRA, 73 - GIMNASIO - CUBIERTO",
             "CampoJuego": {
@@ -109223,10 +109223,10 @@
             "IdInstitucionVisitante": 48,
             "FechaHora": "2026-12-12T09:30:00",
             "ResultadoEquipoLocal": 0,
-            "ResultadoEquipoVisitante": 0,
-            "IdEquipoGanador": 0,
-            "ResultadoParcial1": "",
-            "ResultadoParcial2": "",
+            "ResultadoEquipoVisitante": 2,
+            "IdEquipoGanador": 1124,
+            "ResultadoParcial1": "17 - 25",
+            "ResultadoParcial2": "19 - 25",
             "ResultadoParcial3": "",
             "ResultadoParcial4": "",
             "ResultadoParcial5": "",
@@ -130127,8 +130127,8 @@
             "IdCategoria": 412,
             "IdJornada": 3201,
             "IdGrupo": 238,
-            "IdEstadoPartido": 0,
-            "EstadoPartido": "Pendiente de Jugar",
+            "IdEstadoPartido": 11,
+            "EstadoPartido": "Disputado sin Incidencias",
             "IdCampo": 410,
             "Campo": "CALLE DE LOS REYES MAGOS, 3 - SETOS CAMPO 1 - EXTERIOR",
             "CampoJuego": {
@@ -130155,11 +130155,11 @@
             "URLEscudoEquipoVisitante": "/static/escudos/Emblema_0025.jpg",
             "IdInstitucionVisitante": 25,
             "FechaHora": "2026-12-12T09:30:00",
-            "ResultadoEquipoLocal": 0,
+            "ResultadoEquipoLocal": 2,
             "ResultadoEquipoVisitante": 0,
-            "IdEquipoGanador": 0,
-            "ResultadoParcial1": "",
-            "ResultadoParcial2": "",
+            "IdEquipoGanador": 267,
+            "ResultadoParcial1": "25 - 19",
+            "ResultadoParcial2": "25 - 12",
             "ResultadoParcial3": "",
             "ResultadoParcial4": "",
             "ResultadoParcial5": "",
@@ -131681,8 +131681,8 @@
             "IdCategoria": 412,
             "IdJornada": 3210,
             "IdGrupo": 239,
-            "IdEstadoPartido": 0,
-            "EstadoPartido": "Pendiente de Jugar",
+            "IdEstadoPartido": 11,
+            "EstadoPartido": "Disputado sin Incidencias",
             "IdCampo": 390,
             "Campo": "CALLE DE LOS CONDES DE TORREANAZ, 2 - CAMPO CÚPULA - TECHADO",
             "CampoJuego": {
@@ -131709,11 +131709,11 @@
             "URLEscudoEquipoVisitante": "/static/escudos/Emblema_0066_LA SA.JPG",
             "IdInstitucionVisitante": 66,
             "FechaHora": "2026-12-12T12:00:00",
-            "ResultadoEquipoLocal": 0,
+            "ResultadoEquipoLocal": 2,
             "ResultadoEquipoVisitante": 0,
-            "IdEquipoGanador": 0,
-            "ResultadoParcial1": "",
-            "ResultadoParcial2": "",
+            "IdEquipoGanador": 115,
+            "ResultadoParcial1": "25 - 6",
+            "ResultadoParcial2": "25 - 8",
             "ResultadoParcial3": "",
             "ResultadoParcial4": "",
             "ResultadoParcial5": "",
@@ -157880,8 +157880,8 @@
         "IdCategoria": 203,
         "IdJornada": 2016,
         "IdGrupo": 122,
-        "IdEstadoPartido": 0,
-        "EstadoPartido": "Pendiente de Jugar",
+        "IdEstadoPartido": 11,
+        "EstadoPartido": "Disputado sin Incidencias",
         "IdCampo": 84,
         "Campo": "PLAZA DE BASILEA, 6 - GIMNASIO - CUBIERTO",
         "CampoJuego": {
@@ -157908,9 +157908,9 @@
         "URLEscudoEquipoVisitante": "/static/escudos/Emblema_0099.jpg",
         "IdInstitucionVisitante": 99,
         "FechaHora": "2026-12-11T18:30:00",
-        "ResultadoEquipoLocal": 0,
-        "ResultadoEquipoVisitante": 0,
-        "IdEquipoGanador": 0,
+        "ResultadoEquipoLocal": 12,
+        "ResultadoEquipoVisitante": 52,
+        "IdEquipoGanador": 1080,
         "ResultadoParcial1": "",
         "ResultadoParcial2": "",
         "ResultadoParcial3": "",
@@ -166741,8 +166741,8 @@
         "IdCategoria": 206,
         "IdJornada": 2137,
         "IdGrupo": 131,
-        "IdEstadoPartido": 0,
-        "EstadoPartido": "Pendiente de Jugar",
+        "IdEstadoPartido": 11,
+        "EstadoPartido": "Disputado sin Incidencias",
         "IdCampo": 305,
         "Campo": "CALLE DE ESPARTA, 1 - PISTA AZUL - EXTERIOR",
         "CampoJuego": {
@@ -166769,9 +166769,9 @@
         "URLEscudoEquipoVisitante": "/static/escudos/Emblema_0001.jpg",
         "IdInstitucionVisitante": 1,
         "FechaHora": "2026-12-12T10:15:00",
-        "ResultadoEquipoLocal": 0,
-        "ResultadoEquipoVisitante": 0,
-        "IdEquipoGanador": 0,
+        "ResultadoEquipoLocal": 42,
+        "ResultadoEquipoVisitante": 2,
+        "IdEquipoGanador": 1136,
         "ResultadoParcial1": "",
         "ResultadoParcial2": "",
         "ResultadoParcial3": "",
@@ -190824,8 +190824,8 @@
         "IdCategoria": 209,
         "IdJornada": 2197,
         "IdGrupo": 136,
-        "IdEstadoPartido": 0,
-        "EstadoPartido": "Pendiente de Jugar",
+        "IdEstadoPartido": 11,
+        "EstadoPartido": "Disputado sin Incidencias",
         "IdCampo": 448,
         "Campo": "CALLE DEL PINTOR FRANCISCO LLORENS, 2 - PISTA FUENTES - EXTERIOR",
         "CampoJuego": {
@@ -190852,9 +190852,9 @@
         "URLEscudoEquipoVisitante": "/static/escudos/Emblema_0003_SAN P.JPG",
         "IdInstitucionVisitante": 3,
         "FechaHora": "2026-12-12T12:00:00",
-        "ResultadoEquipoLocal": 0,
-        "ResultadoEquipoVisitante": 0,
-        "IdEquipoGanador": 0,
+        "ResultadoEquipoLocal": 11,
+        "ResultadoEquipoVisitante": 51,
+        "IdEquipoGanador": 484,
         "ResultadoParcial1": "",
         "ResultadoParcial2": "",
         "ResultadoParcial3": "",
@@ -251000,8 +251000,8 @@
         "IdCategoria": 218,
         "IdJornada": 2417,
         "IdGrupo": 156,
-        "IdEstadoPartido": 0,
-        "EstadoPartido": "Pendiente de Jugar",
+        "IdEstadoPartido": 11,
+        "EstadoPartido": "Disputado sin Incidencias",
         "IdCampo": 305,
         "Campo": "CALLE DE ESPARTA, 1 - PISTA AZUL - EXTERIOR",
         "CampoJuego": {
@@ -251029,8 +251029,8 @@
         "IdInstitucionVisitante": 79,
         "FechaHora": "2026-12-12T11:30:00",
         "ResultadoEquipoLocal": 0,
-        "ResultadoEquipoVisitante": 0,
-        "IdEquipoGanador": 0,
+        "ResultadoEquipoVisitante": 41,
+        "IdEquipoGanador": 608,
         "ResultadoParcial1": "",
         "ResultadoParcial2": "",
         "ResultadoParcial3": "",
@@ -255726,8 +255726,8 @@
         "IdCategoria": 221,
         "IdJornada": 2426,
         "IdGrupo": 157,
-        "IdEstadoPartido": 0,
-        "EstadoPartido": "Pendiente de Jugar",
+        "IdEstadoPartido": 11,
+        "EstadoPartido": "Disputado sin Incidencias",
         "IdCampo": 447,
         "Campo": "CALLE DEL PINTOR FRANCISCO LLORENS, 2 - PISTA CUBIERTA - TECHADA",
         "CampoJuego": {
@@ -255754,9 +255754,9 @@
         "URLEscudoEquipoVisitante": "/static/escudos/Emblema_0079.jpg",
         "IdInstitucionVisitante": 79,
         "FechaHora": "2026-12-12T09:30:00",
-        "ResultadoEquipoLocal": 0,
-        "ResultadoEquipoVisitante": 0,
-        "IdEquipoGanador": 0,
+        "ResultadoEquipoLocal": 44,
+        "ResultadoEquipoVisitante": 4,
+        "IdEquipoGanador": 918,
         "ResultadoParcial1": "",
         "ResultadoParcial2": "",
         "ResultadoParcial3": "",
@@ -273239,8 +273239,8 @@
         "IdCategoria": 300,
         "IdJornada": 2467,
         "IdGrupo": 161,
-        "IdEstadoPartido": 0,
-        "EstadoPartido": "Pendiente de Jugar",
+        "IdEstadoPartido": 11,
+        "EstadoPartido": "Disputado sin Incidencias",
         "IdCampo": 104,
         "Campo": "CALLE DE LA BASÍLICA, 14 - PISTA CENTRAL - EXTERIOR",
         "CampoJuego": {
@@ -273267,9 +273267,9 @@
         "URLEscudoEquipoVisitante": "/static/escudos/Emblema_0026_OBISP.PNG",
         "IdInstitucionVisitante": 26,
         "FechaHora": "2026-12-12T09:00:00",
-        "ResultadoEquipoLocal": 0,
-        "ResultadoEquipoVisitante": 0,
-        "IdEquipoGanador": 0,
+        "ResultadoEquipoLocal": 4,
+        "ResultadoEquipoVisitante": 12,
+        "IdEquipoGanador": 410,
         "ResultadoParcial1": "",
         "ResultadoParcial2": "",
         "ResultadoParcial3": "",
@@ -273331,8 +273331,8 @@
         "IdCategoria": 300,
         "IdJornada": 2467,
         "IdGrupo": 161,
-        "IdEstadoPartido": 0,
-        "EstadoPartido": "Pendiente de Jugar",
+        "IdEstadoPartido": 11,
+        "EstadoPartido": "Disputado sin Incidencias",
         "IdCampo": 410,
         "Campo": "CALLE DE LOS REYES MAGOS, 3 - SETOS CAMPO 1 - EXTERIOR",
         "CampoJuego": {
@@ -273359,9 +273359,9 @@
         "URLEscudoEquipoVisitante": "/static/escudos/Emblema_0099.jpg",
         "IdInstitucionVisitante": 99,
         "FechaHora": "2026-12-12T10:30:00",
-        "ResultadoEquipoLocal": 0,
-        "ResultadoEquipoVisitante": 0,
-        "IdEquipoGanador": 0,
+        "ResultadoEquipoLocal": 6,
+        "ResultadoEquipoVisitante": 3,
+        "IdEquipoGanador": 248,
         "ResultadoParcial1": "",
         "ResultadoParcial2": "",
         "ResultadoParcial3": "",
@@ -275667,8 +275667,8 @@
         "IdCategoria": 300,
         "IdJornada": 2474,
         "IdGrupo": 162,
-        "IdEstadoPartido": 0,
-        "EstadoPartido": "Pendiente de Jugar",
+        "IdEstadoPartido": 11,
+        "EstadoPartido": "Disputado sin Incidencias",
         "IdCampo": 275,
         "Campo": "CALLE DE NÚÑEZ DE BALBOA, 87 - CAMPO FÚTBOL SALA - EXTERIOR",
         "CampoJuego": {
@@ -275695,8 +275695,8 @@
         "URLEscudoEquipoVisitante": "/static/escudos/Emblema_0015_PATRO.jpeg",
         "IdInstitucionVisitante": 15,
         "FechaHora": "2026-12-12T11:45:00",
-        "ResultadoEquipoLocal": 0,
-        "ResultadoEquipoVisitante": 0,
+        "ResultadoEquipoLocal": 2,
+        "ResultadoEquipoVisitante": 2,
         "IdEquipoGanador": 0,
         "ResultadoParcial1": "",
         "ResultadoParcial2": "",
@@ -278245,8 +278245,8 @@
         "IdCategoria": 300,
         "IdJornada": 2481,
         "IdGrupo": 163,
-        "IdEstadoPartido": 0,
-        "EstadoPartido": "Pendiente de Jugar",
+        "IdEstadoPartido": 11,
+        "EstadoPartido": "Disputado sin Incidencias",
         "IdCampo": 410,
         "Campo": "CALLE DE LOS REYES MAGOS, 3 - SETOS CAMPO 1 - EXTERIOR",
         "CampoJuego": {
@@ -278273,8 +278273,8 @@
         "URLEscudoEquipoVisitante": "/static/escudos/Emblema_0048.jpg",
         "IdInstitucionVisitante": 48,
         "FechaHora": "2026-12-12T09:20:00",
-        "ResultadoEquipoLocal": 0,
-        "ResultadoEquipoVisitante": 0,
+        "ResultadoEquipoLocal": 2,
+        "ResultadoEquipoVisitante": 2,
         "IdEquipoGanador": 0,
         "ResultadoParcial1": "",
         "ResultadoParcial2": "",
@@ -280915,8 +280915,8 @@
         "IdCategoria": 300,
         "IdJornada": 2488,
         "IdGrupo": 164,
-        "IdEstadoPartido": 0,
-        "EstadoPartido": "Pendiente de Jugar",
+        "IdEstadoPartido": 11,
+        "EstadoPartido": "Disputado sin Incidencias",
         "IdCampo": 450,
         "Campo": "CALLE DE ÁNGEL MUÑOZ, 5 - CAMPO FÚTBOL SALA - EXTERIOR",
         "CampoJuego": {
@@ -280943,9 +280943,9 @@
         "URLEscudoEquipoVisitante": "/static/escudos/Emblema_0025.jpg",
         "IdInstitucionVisitante": 25,
         "FechaHora": "2026-12-12T11:15:00",
-        "ResultadoEquipoLocal": 0,
-        "ResultadoEquipoVisitante": 0,
-        "IdEquipoGanador": 0,
+        "ResultadoEquipoLocal": 5,
+        "ResultadoEquipoVisitante": 3,
+        "IdEquipoGanador": 338,
         "ResultadoParcial1": "",
         "ResultadoParcial2": "",
         "ResultadoParcial3": "",
@@ -310267,8 +310267,8 @@
         "IdCategoria": 303,
         "IdJornada": 2554,
         "IdGrupo": 172,
-        "IdEstadoPartido": 0,
-        "EstadoPartido": "Pendiente de Jugar",
+        "IdEstadoPartido": 11,
+        "EstadoPartido": "Disputado sin Incidencias",
         "IdCampo": 95,
         "Campo": "CALLE DE LOS CONDES DE TORREANAZ, 2 - CAMPO FÚTBOL SALA - EXTERIOR",
         "CampoJuego": {
@@ -310295,9 +310295,9 @@
         "URLEscudoEquipoVisitante": "/static/escudos/Emblema_0011.jpg",
         "IdInstitucionVisitante": 11,
         "FechaHora": "2026-12-12T09:15:00",
-        "ResultadoEquipoLocal": 0,
-        "ResultadoEquipoVisitante": 0,
-        "IdEquipoGanador": 0,
+        "ResultadoEquipoLocal": 7,
+        "ResultadoEquipoVisitante": 4,
+        "IdEquipoGanador": 100,
         "ResultadoParcial1": "",
         "ResultadoParcial2": "",
         "ResultadoParcial3": "",
@@ -331134,8 +331134,8 @@
         "IdCategoria": 306,
         "IdJornada": 2599,
         "IdGrupo": 177,
-        "IdEstadoPartido": 0,
-        "EstadoPartido": "Pendiente de Jugar",
+        "IdEstadoPartido": 11,
+        "EstadoPartido": "Disputado sin Incidencias",
         "IdCampo": 428,
         "Campo": "CALLE DE LA INFANTA MARÍA, S/N - CAMPO PARKING - EXTERIOR",
         "CampoJuego": {
@@ -331162,9 +331162,9 @@
         "URLEscudoEquipoVisitante": "/static/escudos/Emblema_0151.jpg",
         "IdInstitucionVisitante": 151,
         "FechaHora": "2026-12-12T11:30:00",
-        "ResultadoEquipoLocal": 0,
-        "ResultadoEquipoVisitante": 0,
-        "IdEquipoGanador": 0,
+        "ResultadoEquipoLocal": 4,
+        "ResultadoEquipoVisitante": 14,
+        "IdEquipoGanador": 1070,
         "ResultadoParcial1": "",
         "ResultadoParcial2": "",
         "ResultadoParcial3": "",
@@ -363662,8 +363662,8 @@
         "IdCategoria": 312,
         "IdJornada": 2671,
         "IdGrupo": 185,
-        "IdEstadoPartido": 0,
-        "EstadoPartido": "Pendiente de Jugar",
+        "IdEstadoPartido": 11,
+        "EstadoPartido": "Disputado sin Incidencias",
         "IdCampo": 244,
         "Campo": "CALLE DE PALAS DEL REY, 4 - JAULA - EXTERIOR",
         "CampoJuego": {
@@ -363690,9 +363690,9 @@
         "URLEscudoEquipoVisitante": "/static/escudos/Emblema_0118_ASUNC.PNG",
         "IdInstitucionVisitante": 118,
         "FechaHora": "2026-12-12T11:45:00",
-        "ResultadoEquipoLocal": 0,
-        "ResultadoEquipoVisitante": 0,
-        "IdEquipoGanador": 0,
+        "ResultadoEquipoLocal": 2,
+        "ResultadoEquipoVisitante": 12,
+        "IdEquipoGanador": 13,
         "ResultadoParcial1": "",
         "ResultadoParcial2": "",
         "ResultadoParcial3": "",
@@ -374615,8 +374615,8 @@
         "IdCategoria": 312,
         "IdJornada": 2711,
         "IdGrupo": 189,
-        "IdEstadoPartido": 0,
-        "EstadoPartido": "Pendiente de Jugar",
+        "IdEstadoPartido": 11,
+        "EstadoPartido": "Disputado sin Incidencias",
         "IdCampo": 95,
         "Campo": "CALLE DE LOS CONDES DE TORREANAZ, 2 - CAMPO FÚTBOL SALA - EXTERIOR",
         "CampoJuego": {
@@ -374643,9 +374643,9 @@
         "URLEscudoEquipoVisitante": "/static/escudos/Emblema_0004.jpg",
         "IdInstitucionVisitante": 4,
         "FechaHora": "2026-12-12T10:30:00",
-        "ResultadoEquipoLocal": 0,
-        "ResultadoEquipoVisitante": 0,
-        "IdEquipoGanador": 0,
+        "ResultadoEquipoLocal": 1,
+        "ResultadoEquipoVisitante": 9,
+        "IdEquipoGanador": 35,
         "ResultadoParcial1": "",
         "ResultadoParcial2": "",
         "ResultadoParcial3": "",
@@ -383241,8 +383241,8 @@
         "IdCategoria": 318,
         "IdJornada": 2783,
         "IdGrupo": 195,
-        "IdEstadoPartido": 0,
-        "EstadoPartido": "Pendiente de Jugar",
+        "IdEstadoPartido": 11,
+        "EstadoPartido": "Disputado sin Incidencias",
         "IdCampo": 95,
         "Campo": "CALLE DE LOS CONDES DE TORREANAZ, 2 - CAMPO FÚTBOL SALA - EXTERIOR",
         "CampoJuego": {
@@ -383269,9 +383269,9 @@
         "URLEscudoEquipoVisitante": "/static/escudos/Emblema_0023.jpg",
         "IdInstitucionVisitante": 23,
         "FechaHora": "2026-12-12T11:45:00",
-        "ResultadoEquipoLocal": 0,
+        "ResultadoEquipoLocal": 10,
         "ResultadoEquipoVisitante": 0,
-        "IdEquipoGanador": 0,
+        "IdEquipoGanador": 105,
         "ResultadoParcial1": "",
         "ResultadoParcial2": "",
         "ResultadoParcial3": "",
@@ -462385,8 +462385,8 @@
         "IdCategoria": 403,
         "IdJornada": 3030,
         "IdGrupo": 219,
-        "IdEstadoPartido": 0,
-        "EstadoPartido": "Pendiente de Jugar",
+        "IdEstadoPartido": 11,
+        "EstadoPartido": "Disputado sin Incidencias",
         "IdCampo": 339,
         "Campo": "AVENIDA DE RAFAELA YBARRA, 73 - GIMNASIO - CUBIERTO",
         "CampoJuego": {
@@ -462414,10 +462414,10 @@
         "IdInstitucionVisitante": 48,
         "FechaHora": "2026-12-12T09:30:00",
         "ResultadoEquipoLocal": 0,
-        "ResultadoEquipoVisitante": 0,
-        "IdEquipoGanador": 0,
-        "ResultadoParcial1": "",
-        "ResultadoParcial2": "",
+        "ResultadoEquipoVisitante": 2,
+        "IdEquipoGanador": 1124,
+        "ResultadoParcial1": "17 - 25",
+        "ResultadoParcial2": "19 - 25",
         "ResultadoParcial3": "",
         "ResultadoParcial4": "",
         "ResultadoParcial5": "",
@@ -520576,8 +520576,8 @@
         "IdCategoria": 412,
         "IdJornada": 3201,
         "IdGrupo": 238,
-        "IdEstadoPartido": 0,
-        "EstadoPartido": "Pendiente de Jugar",
+        "IdEstadoPartido": 11,
+        "EstadoPartido": "Disputado sin Incidencias",
         "IdCampo": 410,
         "Campo": "CALLE DE LOS REYES MAGOS, 3 - SETOS CAMPO 1 - EXTERIOR",
         "CampoJuego": {
@@ -520604,11 +520604,11 @@
         "URLEscudoEquipoVisitante": "/static/escudos/Emblema_0025.jpg",
         "IdInstitucionVisitante": 25,
         "FechaHora": "2026-12-12T09:30:00",
-        "ResultadoEquipoLocal": 0,
+        "ResultadoEquipoLocal": 2,
         "ResultadoEquipoVisitante": 0,
-        "IdEquipoGanador": 0,
-        "ResultadoParcial1": "",
-        "ResultadoParcial2": "",
+        "IdEquipoGanador": 267,
+        "ResultadoParcial1": "25 - 19",
+        "ResultadoParcial2": "25 - 12",
         "ResultadoParcial3": "",
         "ResultadoParcial4": "",
         "ResultadoParcial5": "",
@@ -524789,8 +524789,8 @@
         "IdCategoria": 412,
         "IdJornada": 3210,
         "IdGrupo": 239,
-        "IdEstadoPartido": 0,
-        "EstadoPartido": "Pendiente de Jugar",
+        "IdEstadoPartido": 11,
+        "EstadoPartido": "Disputado sin Incidencias",
         "IdCampo": 390,
         "Campo": "CALLE DE LOS CONDES DE TORREANAZ, 2 - CAMPO CÚPULA - TECHADO",
         "CampoJuego": {
@@ -524817,11 +524817,11 @@
         "URLEscudoEquipoVisitante": "/static/escudos/Emblema_0066_LA SA.JPG",
         "IdInstitucionVisitante": 66,
         "FechaHora": "2026-12-12T12:00:00",
-        "ResultadoEquipoLocal": 0,
+        "ResultadoEquipoLocal": 2,
         "ResultadoEquipoVisitante": 0,
-        "IdEquipoGanador": 0,
-        "ResultadoParcial1": "",
-        "ResultadoParcial2": "",
+        "IdEquipoGanador": 115,
+        "ResultadoParcial1": "25 - 6",
+        "ResultadoParcial2": "25 - 8",
         "ResultadoParcial3": "",
         "ResultadoParcial4": "",
         "ResultadoParcial5": "",
@@ -541190,10 +541190,10 @@
       {
         "NombreEquipo": "CORAZONISTAS \"B\"",
         "URLEscudo": "/static/escudos/Emblema_0099.jpg",
-        "Puntos": 6,
-        "Jugados": 3,
-        "GF": 134,
-        "GC": 30,
+        "Puntos": 8,
+        "Jugados": 4,
+        "GF": 186,
+        "GC": 42,
         "Posicion": 1
       },
       {
@@ -541224,21 +541224,21 @@
         "Posicion": 4
       },
       {
-        "NombreEquipo": "MENESIANO",
-        "URLEscudo": "/static/escudos/Emblema_0101.jpg",
-        "Puntos": 2,
-        "Jugados": 2,
-        "GF": 50,
-        "GC": 40,
-        "Posicion": 5
-      },
-      {
         "NombreEquipo": "LA SALLE MARAVILLAS \"AMARILLO\"",
         "URLEscudo": "/static/escudos/Emblema_0066_LA SA.JPG",
         "Puntos": 2,
         "Jugados": 2,
         "GF": 60,
         "GC": 59,
+        "Posicion": 5
+      },
+      {
+        "NombreEquipo": "MENESIANO",
+        "URLEscudo": "/static/escudos/Emblema_0101.jpg",
+        "Puntos": 2,
+        "Jugados": 3,
+        "GF": 62,
+        "GC": 92,
         "Posicion": 6
       },
       {
@@ -541345,21 +541345,21 @@
     ],
     "1_106_0_131": [
       {
+        "NombreEquipo": "NUESTRA SEÑORA DE LAS NIEVES",
+        "URLEscudo": "/static/escudos/Emblema_0022_NUEST.PNG",
+        "Puntos": 6,
+        "Jugados": 4,
+        "GF": 142,
+        "GC": 31,
+        "Posicion": 1
+      },
+      {
         "NombreEquipo": "MIRAMADRID",
         "URLEscudo": "/static/escudos/Emblema_0010.jpg",
         "Puntos": 6,
         "Jugados": 4,
         "GF": 141,
         "GC": 59,
-        "Posicion": 1
-      },
-      {
-        "NombreEquipo": "NUESTRA SEÑORA DE LAS NIEVES",
-        "URLEscudo": "/static/escudos/Emblema_0022_NUEST.PNG",
-        "Puntos": 4,
-        "Jugados": 3,
-        "GF": 100,
-        "GC": 29,
         "Posicion": 2
       },
       {
@@ -541399,21 +541399,21 @@
         "Posicion": 6
       },
       {
-        "NombreEquipo": "SANTA ANA Y SAN RAFAEL \"A\"",
-        "URLEscudo": "/static/escudos/Emblema_0001.jpg",
-        "Puntos": 0,
-        "Jugados": 3,
-        "GF": 26,
-        "GC": 138,
-        "Posicion": 7
-      },
-      {
         "NombreEquipo": "SAGRADA FAMILIA OBERÓN",
         "URLEscudo": "/static/escudos/Emblema_0057_SAGRA.PNG",
         "Puntos": 0,
         "Jugados": 3,
         "GF": 17,
         "GC": 137,
+        "Posicion": 7
+      },
+      {
+        "NombreEquipo": "SANTA ANA Y SAN RAFAEL \"A\"",
+        "URLEscudo": "/static/escudos/Emblema_0001.jpg",
+        "Puntos": 0,
+        "Jugados": 4,
+        "GF": 28,
+        "GC": 180,
         "Posicion": 8
       }
     ],
@@ -541760,13 +541760,22 @@
         "Posicion": 3
       },
       {
+        "NombreEquipo": "SAN PATRICIO SERRANO \"C\"",
+        "URLEscudo": "/static/escudos/Emblema_0003_SAN P.JPG",
+        "Puntos": 4,
+        "Jugados": 4,
+        "GF": 117,
+        "GC": 106,
+        "Posicion": 4
+      },
+      {
         "NombreEquipo": "SANTA FRANCISCA JAVIER CABRINI \"B\"",
         "URLEscudo": "/static/escudos/Emblema_0005.jpg",
         "Puntos": 4,
         "Jugados": 3,
         "GF": 115,
         "GC": 104,
-        "Posicion": 4
+        "Posicion": 5
       },
       {
         "NombreEquipo": "CORAZÓN INMACULADO FEYE",
@@ -541775,15 +541784,6 @@
         "Jugados": 4,
         "GF": 110,
         "GC": 131,
-        "Posicion": 5
-      },
-      {
-        "NombreEquipo": "SAN PATRICIO SERRANO \"C\"",
-        "URLEscudo": "/static/escudos/Emblema_0003_SAN P.JPG",
-        "Puntos": 2,
-        "Jugados": 3,
-        "GF": 66,
-        "GC": 95,
         "Posicion": 6
       },
       {
@@ -541808,9 +541808,9 @@
         "NombreEquipo": "VALDELUZ \"B\"",
         "URLEscudo": "/static/escudos/Emblema_0080.jpg",
         "Puntos": 0,
-        "Jugados": 3,
-        "GF": 17,
-        "GC": 118,
+        "Jugados": 4,
+        "GF": 28,
+        "GC": 169,
         "Posicion": 9
       }
     ],
@@ -542726,21 +542726,21 @@
         "Posicion": 1
       },
       {
+        "NombreEquipo": "NUESTRA SEÑORA DEL LORETO FESD",
+        "URLEscudo": "/static/escudos/Emblema_0079.jpg",
+        "Puntos": 6,
+        "Jugados": 3,
+        "GF": 127,
+        "GC": 49,
+        "Posicion": 2
+      },
+      {
         "NombreEquipo": "PUREZA DE MARÍA",
         "URLEscudo": "/static/escudos/Emblema_0004.jpg",
         "Puntos": 4,
         "Jugados": 2,
         "GF": 91,
         "GC": 10,
-        "Posicion": 2
-      },
-      {
-        "NombreEquipo": "NUESTRA SEÑORA DEL LORETO FESD",
-        "URLEscudo": "/static/escudos/Emblema_0079.jpg",
-        "Puntos": 4,
-        "Jugados": 2,
-        "GF": 86,
-        "GC": 49,
         "Posicion": 3
       },
       {
@@ -542780,25 +542780,34 @@
         "Posicion": 7
       },
       {
-        "NombreEquipo": "NUESTRA SEÑORA DE LAS NIEVES",
-        "URLEscudo": "/static/escudos/Emblema_0022_NUEST.PNG",
-        "Puntos": 0,
-        "Jugados": 2,
-        "GF": 28,
-        "GC": 85,
-        "Posicion": 8
-      },
-      {
         "NombreEquipo": "MATER IMMACULATA",
         "URLEscudo": "/static/escudos/Emblema_0025.jpg",
         "Puntos": 0,
         "Jugados": 3,
         "GF": 51,
         "GC": 140,
+        "Posicion": 8
+      },
+      {
+        "NombreEquipo": "NUESTRA SEÑORA DE LAS NIEVES",
+        "URLEscudo": "/static/escudos/Emblema_0022_NUEST.PNG",
+        "Puntos": 0,
+        "Jugados": 3,
+        "GF": 28,
+        "GC": 126,
         "Posicion": 9
       }
     ],
     "1_104_0_157": [
+      {
+        "NombreEquipo": "VALDELUZ",
+        "URLEscudo": "/static/escudos/Emblema_0080.jpg",
+        "Puntos": 6,
+        "Jugados": 3,
+        "GF": 133,
+        "GC": 27,
+        "Posicion": 1
+      },
       {
         "NombreEquipo": "MARISTAS CHAMBERÍ",
         "URLEscudo": "/static/escudos/Emblema_0031.jpg",
@@ -542806,7 +542815,7 @@
         "Jugados": 3,
         "GF": 115,
         "GC": 43,
-        "Posicion": 1
+        "Posicion": 2
       },
       {
         "NombreEquipo": "SAN PATRICIO SOTO",
@@ -542815,15 +542824,6 @@
         "Jugados": 4,
         "GF": 182,
         "GC": 122,
-        "Posicion": 2
-      },
-      {
-        "NombreEquipo": "VALDELUZ",
-        "URLEscudo": "/static/escudos/Emblema_0080.jpg",
-        "Puntos": 4,
-        "Jugados": 2,
-        "GF": 89,
-        "GC": 23,
         "Posicion": 3
       },
       {
@@ -542845,22 +542845,13 @@
         "Posicion": 5
       },
       {
-        "NombreEquipo": "NUESTRA SEÑORA DEL LORETO FESD",
-        "URLEscudo": "/static/escudos/Emblema_0079.jpg",
-        "Puntos": 4,
-        "Jugados": 2,
-        "GF": 55,
-        "GC": 48,
-        "Posicion": 6
-      },
-      {
         "NombreEquipo": "SANTA MARÍA DE YERMO FESD",
         "URLEscudo": "/static/escudos/Emblema_0086.jpg",
         "Puntos": 4,
         "Jugados": 3,
         "GF": 120,
         "GC": 124,
-        "Posicion": 7
+        "Posicion": 6
       },
       {
         "NombreEquipo": "JESÚS MARÍA",
@@ -542869,6 +542860,15 @@
         "Jugados": 3,
         "GF": 88,
         "GC": 118,
+        "Posicion": 7
+      },
+      {
+        "NombreEquipo": "NUESTRA SEÑORA DEL LORETO FESD",
+        "URLEscudo": "/static/escudos/Emblema_0079.jpg",
+        "Puntos": 4,
+        "Jugados": 3,
+        "GF": 59,
+        "GC": 92,
         "Posicion": 8
       },
       {
@@ -543152,11 +543152,20 @@
       {
         "NombreEquipo": "SANTA MARÍA DEL PILAR \"A\"",
         "URLEscudo": "/static/escudos/Emblema_0051.jpg",
-        "Puntos": 4,
-        "Jugados": 2,
-        "GF": 20,
-        "GC": 3,
+        "Puntos": 6,
+        "Jugados": 3,
+        "GF": 26,
+        "GC": 6,
         "Posicion": 1
+      },
+      {
+        "NombreEquipo": "OBISPO PERELLÓ \"A\"",
+        "URLEscudo": "/static/escudos/Emblema_0026_OBISP.PNG",
+        "Puntos": 4,
+        "Jugados": 3,
+        "GF": 23,
+        "GC": 11,
+        "Posicion": 2
       },
       {
         "NombreEquipo": "SANTA ANA Y SAN RAFAEL \"A\"",
@@ -543165,7 +543174,7 @@
         "Jugados": 3,
         "GF": 16,
         "GC": 13,
-        "Posicion": 2
+        "Posicion": 3
       },
       {
         "NombreEquipo": "NUESTRA SEÑORA DEL LORETO FESD \"E\"",
@@ -543174,33 +543183,24 @@
         "Jugados": 3,
         "GF": 14,
         "GC": 18,
-        "Posicion": 3
-      },
-      {
-        "NombreEquipo": "OBISPO PERELLÓ \"A\"",
-        "URLEscudo": "/static/escudos/Emblema_0026_OBISP.PNG",
-        "Puntos": 2,
-        "Jugados": 2,
-        "GF": 11,
-        "GC": 7,
         "Posicion": 4
-      },
-      {
-        "NombreEquipo": "PATROCINIO SAN JOSÉ \"VERDE\"",
-        "URLEscudo": "/static/escudos/Emblema_0015_PATRO.jpeg",
-        "Puntos": 2,
-        "Jugados": 2,
-        "GF": 10,
-        "GC": 10,
-        "Posicion": 5
       },
       {
         "NombreEquipo": "CORAZONISTAS \"B\"",
         "URLEscudo": "/static/escudos/Emblema_0099.jpg",
         "Puntos": 2,
-        "Jugados": 2,
-        "GF": 9,
-        "GC": 9,
+        "Jugados": 3,
+        "GF": 12,
+        "GC": 15,
+        "Posicion": 5
+      },
+      {
+        "NombreEquipo": "PATROCINIO SAN JOSÉ \"VERDE\"",
+        "URLEscudo": "/static/escudos/Emblema_0015_PATRO.jpeg",
+        "Puntos": 2,
+        "Jugados": 3,
+        "GF": 14,
+        "GC": 22,
         "Posicion": 6
       },
       {
@@ -543262,10 +543262,10 @@
       {
         "NombreEquipo": "JESÚS MARÍA \"B\"",
         "URLEscudo": "/static/escudos/Emblema_0029.jpg",
-        "Puntos": 1,
-        "Jugados": 3,
-        "GF": 3,
-        "GC": 21,
+        "Puntos": 2,
+        "Jugados": 4,
+        "GF": 5,
+        "GC": 23,
         "Posicion": 6
       },
       {
@@ -543280,10 +543280,10 @@
       {
         "NombreEquipo": "PATROCINIO SAN JOSÉ \"BLANCO\"",
         "URLEscudo": "/static/escudos/Emblema_0015_PATRO.jpeg",
-        "Puntos": 0,
-        "Jugados": 3,
-        "GF": 6,
-        "GC": 27,
+        "Puntos": 1,
+        "Jugados": 4,
+        "GF": 8,
+        "GC": 29,
         "Posicion": 8
       }
     ],
@@ -543345,19 +543345,19 @@
       {
         "NombreEquipo": "SANTA MARÍA DEL PILAR \"C\"",
         "URLEscudo": "/static/escudos/Emblema_0051.jpg",
-        "Puntos": 0,
-        "Jugados": 2,
-        "GF": 1,
-        "GC": 20,
+        "Puntos": 1,
+        "Jugados": 3,
+        "GF": 3,
+        "GC": 22,
         "Posicion": 7
       },
       {
         "NombreEquipo": "CLARET \"D\"",
         "URLEscudo": "/static/escudos/Emblema_0048.jpg",
-        "Puntos": 0,
-        "Jugados": 3,
-        "GF": 5,
-        "GC": 32,
+        "Puntos": 1,
+        "Jugados": 4,
+        "GF": 7,
+        "GC": 34,
         "Posicion": 8
       }
     ],
@@ -543392,26 +543392,26 @@
       {
         "NombreEquipo": "MADRE DE DIOS",
         "URLEscudo": "/static/escudos/Emblema_0081.jpg",
-        "Puntos": 2,
-        "Jugados": 2,
-        "GF": 10,
-        "GC": 5,
-        "Posicion": 4
-      },
-      {
-        "NombreEquipo": "MATER IMMACULATA",
-        "URLEscudo": "/static/escudos/Emblema_0025.jpg",
-        "Puntos": 2,
+        "Puntos": 4,
         "Jugados": 3,
-        "GF": 10,
-        "GC": 14,
-        "Posicion": 5
+        "GF": 15,
+        "GC": 8,
+        "Posicion": 4
       },
       {
         "NombreEquipo": "EL VALLE VALDEBERNARDO \"A\"",
         "URLEscudo": "/static/escudos/Emblema_0152.jpg",
         "Puntos": 2,
         "Jugados": 3,
+        "GF": 13,
+        "GC": 19,
+        "Posicion": 5
+      },
+      {
+        "NombreEquipo": "MATER IMMACULATA",
+        "URLEscudo": "/static/escudos/Emblema_0025.jpg",
+        "Puntos": 2,
+        "Jugados": 4,
         "GF": 13,
         "GC": 19,
         "Posicion": 6
@@ -544009,13 +544009,22 @@
         "Posicion": 1
       },
       {
+        "NombreEquipo": "SANTA ANA Y SAN RAFAEL \"B\"",
+        "URLEscudo": "/static/escudos/Emblema_0001.jpg",
+        "Puntos": 4,
+        "Jugados": 3,
+        "GF": 21,
+        "GC": 21,
+        "Posicion": 2
+      },
+      {
         "NombreEquipo": "AMOR DE DIOS MADRID \"B\"",
         "URLEscudo": "/static/escudos/Emblema_0011.jpg",
         "Puntos": 4,
-        "Jugados": 3,
-        "GF": 10,
-        "GC": 8,
-        "Posicion": 2
+        "Jugados": 4,
+        "GF": 14,
+        "GC": 15,
+        "Posicion": 3
       },
       {
         "NombreEquipo": "JESÚS MARÍA \"A\"",
@@ -544024,7 +544033,7 @@
         "Jugados": 4,
         "GF": 24,
         "GC": 26,
-        "Posicion": 3
+        "Posicion": 4
       },
       {
         "NombreEquipo": "CALASANCIO \"B\"",
@@ -544033,7 +544042,7 @@
         "Jugados": 2,
         "GF": 18,
         "GC": 12,
-        "Posicion": 4
+        "Posicion": 5
       },
       {
         "NombreEquipo": "NUESTRA SEÑORA DEL LORETO FESD \"B\"",
@@ -544042,7 +544051,7 @@
         "Jugados": 2,
         "GF": 11,
         "GC": 8,
-        "Posicion": 5
+        "Posicion": 6
       },
       {
         "NombreEquipo": "SANTA FRANCISCA JAVIER CABRINI \"B\"",
@@ -544051,15 +544060,6 @@
         "Jugados": 2,
         "GF": 9,
         "GC": 7,
-        "Posicion": 6
-      },
-      {
-        "NombreEquipo": "SANTA ANA Y SAN RAFAEL \"B\"",
-        "URLEscudo": "/static/escudos/Emblema_0001.jpg",
-        "Puntos": 2,
-        "Jugados": 2,
-        "GF": 14,
-        "GC": 17,
         "Posicion": 7
       },
       {
@@ -544469,13 +544469,22 @@
         "Posicion": 4
       },
       {
+        "NombreEquipo": "EL VALLE SANCHINARRO \"D\"",
+        "URLEscudo": "/static/escudos/Emblema_0151.jpg",
+        "Puntos": 4,
+        "Jugados": 3,
+        "GF": 20,
+        "GC": 10,
+        "Posicion": 5
+      },
+      {
         "NombreEquipo": "SANTA MARÍA LA BLANCA",
         "URLEscudo": "/static/escudos/Emblema_0143.jpg",
         "Puntos": 4,
         "Jugados": 3,
         "GF": 16,
         "GC": 6,
-        "Posicion": 5
+        "Posicion": 6
       },
       {
         "NombreEquipo": "COLEGIO ALEMÁN DE MADRID \"B\"",
@@ -544484,15 +544493,6 @@
         "Jugados": 4,
         "GF": 11,
         "GC": 17,
-        "Posicion": 6
-      },
-      {
-        "NombreEquipo": "EL VALLE SANCHINARRO \"D\"",
-        "URLEscudo": "/static/escudos/Emblema_0151.jpg",
-        "Puntos": 2,
-        "Jugados": 2,
-        "GF": 6,
-        "GC": 6,
         "Posicion": 7
       },
       {
@@ -544517,9 +544517,9 @@
         "NombreEquipo": "VALDEFUENTES \"A\"",
         "URLEscudo": "/static/escudos/Emblema_0068.jpg",
         "Puntos": 0,
-        "Jugados": 3,
-        "GF": 3,
-        "GC": 23,
+        "Jugados": 4,
+        "GF": 7,
+        "GC": 37,
         "Posicion": 10
       }
     ],
@@ -545126,10 +545126,10 @@
       {
         "NombreEquipo": "ASUNCIÓN CUESTABLANCA \"B\"",
         "URLEscudo": "/static/escudos/Emblema_0118_ASUNC.PNG",
-        "Puntos": 2,
-        "Jugados": 2,
-        "GF": 9,
-        "GC": 11,
+        "Puntos": 4,
+        "Jugados": 3,
+        "GF": 21,
+        "GC": 13,
         "Posicion": 3
       },
       {
@@ -545145,9 +545145,9 @@
         "NombreEquipo": "EL VALLE LAS TABLAS \"E\"",
         "URLEscudo": "/static/escudos/Emblema_0150.jpg",
         "Puntos": 0,
-        "Jugados": 2,
-        "GF": 0,
-        "GC": 20,
+        "Jugados": 3,
+        "GF": 2,
+        "GC": 32,
         "Posicion": 5
       }
     ],
@@ -545296,19 +545296,19 @@
       {
         "NombreEquipo": "PUREZA DE MARÍA",
         "URLEscudo": "/static/escudos/Emblema_0004.jpg",
-        "Puntos": 6,
-        "Jugados": 3,
-        "GF": 17,
-        "GC": 1,
+        "Puntos": 8,
+        "Jugados": 4,
+        "GF": 26,
+        "GC": 2,
         "Posicion": 1
       },
       {
         "NombreEquipo": "SANTA ANA Y SAN RAFAEL \"A\"",
         "URLEscudo": "/static/escudos/Emblema_0001.jpg",
         "Puntos": 4,
-        "Jugados": 2,
-        "GF": 15,
-        "GC": 2,
+        "Jugados": 3,
+        "GF": 16,
+        "GC": 11,
         "Posicion": 2
       },
       {
@@ -545435,13 +545435,22 @@
     ],
     "2_116_0_195": [
       {
+        "NombreEquipo": "SANTA ANA Y SAN RAFAEL",
+        "URLEscudo": "/static/escudos/Emblema_0001.jpg",
+        "Puntos": 6,
+        "Jugados": 3,
+        "GF": 26,
+        "GC": 3,
+        "Posicion": 1
+      },
+      {
         "NombreEquipo": "FEC SANTA JOAQUINA DE VEDRUNA",
         "URLEscudo": "/static/escudos/Emblema_0061.jpg",
         "Puntos": 6,
         "Jugados": 4,
         "GF": 19,
         "GC": 10,
-        "Posicion": 1
+        "Posicion": 2
       },
       {
         "NombreEquipo": "IRLANDESAS EL SOTO",
@@ -545450,15 +545459,6 @@
         "Jugados": 3,
         "GF": 21,
         "GC": 4,
-        "Posicion": 2
-      },
-      {
-        "NombreEquipo": "SANTA ANA Y SAN RAFAEL",
-        "URLEscudo": "/static/escudos/Emblema_0001.jpg",
-        "Puntos": 4,
-        "Jugados": 2,
-        "GF": 16,
-        "GC": 3,
         "Posicion": 3
       },
       {
@@ -545483,9 +545483,9 @@
         "NombreEquipo": "CALASANCIO \"A\"",
         "URLEscudo": "/static/escudos/Emblema_0023.jpg",
         "Puntos": 0,
-        "Jugados": 2,
+        "Jugados": 3,
         "GF": 1,
-        "GC": 13,
+        "GC": 23,
         "Posicion": 6
       },
       {
@@ -546905,21 +546905,21 @@
         "Posicion": 5
       },
       {
-        "NombreEquipo": "RAFAELA YBARRA \"B\"",
-        "URLEscudo": "/static/escudos/Emblema_0049.jpg",
-        "Puntos": 2,
-        "Jugados": 3,
-        "GF": 2,
+        "NombreEquipo": "CLARET \"G\"",
+        "URLEscudo": "/static/escudos/Emblema_0048.jpg",
+        "Puntos": 4,
+        "Jugados": 4,
+        "GF": 4,
         "GC": 5,
         "Posicion": 6
       },
       {
-        "NombreEquipo": "CLARET \"G\"",
-        "URLEscudo": "/static/escudos/Emblema_0048.jpg",
+        "NombreEquipo": "RAFAELA YBARRA \"B\"",
+        "URLEscudo": "/static/escudos/Emblema_0049.jpg",
         "Puntos": 2,
-        "Jugados": 3,
+        "Jugados": 4,
         "GF": 2,
-        "GC": 5,
+        "GC": 7,
         "Posicion": 7
       },
       {
@@ -548121,13 +548121,22 @@
     ],
     "3_122_0_238": [
       {
+        "NombreEquipo": "SANTA MARÍA DEL PILAR \"A\"",
+        "URLEscudo": "/static/escudos/Emblema_0051.jpg",
+        "Puntos": 4,
+        "Jugados": 2,
+        "GF": 4,
+        "GC": 0,
+        "Posicion": 1
+      },
+      {
         "NombreEquipo": "OBISPO PERELLÓ \"B\"",
         "URLEscudo": "/static/escudos/Emblema_0026_OBISP.PNG",
         "Puntos": 4,
         "Jugados": 3,
         "GF": 5,
         "GC": 2,
-        "Posicion": 1
+        "Posicion": 2
       },
       {
         "NombreEquipo": "SANTA ANA Y SAN RAFAEL \"B\"",
@@ -548136,7 +548145,7 @@
         "Jugados": 2,
         "GF": 4,
         "GC": 1,
-        "Posicion": 2
+        "Posicion": 3
       },
       {
         "NombreEquipo": "CLARET",
@@ -548145,7 +548154,7 @@
         "Jugados": 3,
         "GF": 4,
         "GC": 4,
-        "Posicion": 3
+        "Posicion": 4
       },
       {
         "NombreEquipo": "MIRAMADRID \"AZUL\"",
@@ -548154,25 +548163,7 @@
         "Jugados": 1,
         "GF": 2,
         "GC": 0,
-        "Posicion": 4
-      },
-      {
-        "NombreEquipo": "SANTA MARÍA DEL PILAR \"A\"",
-        "URLEscudo": "/static/escudos/Emblema_0051.jpg",
-        "Puntos": 2,
-        "Jugados": 1,
-        "GF": 2,
-        "GC": 0,
         "Posicion": 5
-      },
-      {
-        "NombreEquipo": "MATER IMMACULATA \"A\"",
-        "URLEscudo": "/static/escudos/Emblema_0025.jpg",
-        "Puntos": 2,
-        "Jugados": 3,
-        "GF": 3,
-        "GC": 4,
-        "Posicion": 6
       },
       {
         "NombreEquipo": "LA SALLE MARAVILLAS \"AZUL\"",
@@ -548181,6 +548172,15 @@
         "Jugados": 3,
         "GF": 2,
         "GC": 4,
+        "Posicion": 6
+      },
+      {
+        "NombreEquipo": "MATER IMMACULATA \"A\"",
+        "URLEscudo": "/static/escudos/Emblema_0025.jpg",
+        "Puntos": 2,
+        "Jugados": 4,
+        "GF": 3,
+        "GC": 6,
         "Posicion": 7
       },
       {
@@ -548206,9 +548206,9 @@
       {
         "NombreEquipo": "SANTA ANA Y SAN RAFAEL \"A\"",
         "URLEscudo": "/static/escudos/Emblema_0001.jpg",
-        "Puntos": 6,
-        "Jugados": 3,
-        "GF": 6,
+        "Puntos": 8,
+        "Jugados": 4,
+        "GF": 8,
         "GC": 0,
         "Posicion": 1
       },
@@ -548276,21 +548276,21 @@
         "Posicion": 8
       },
       {
-        "NombreEquipo": "LA SALLE MARAVILLAS \"AMARILLO\"",
-        "URLEscudo": "/static/escudos/Emblema_0066_LA SA.JPG",
-        "Puntos": 0,
-        "Jugados": 3,
-        "GF": 1,
-        "GC": 6,
-        "Posicion": 9
-      },
-      {
         "NombreEquipo": "SANTA MARÍA DEL PILAR \"B\"",
         "URLEscudo": "/static/escudos/Emblema_0051.jpg",
         "Puntos": 0,
         "Jugados": 3,
         "GF": 0,
         "GC": 6,
+        "Posicion": 9
+      },
+      {
+        "NombreEquipo": "LA SALLE MARAVILLAS \"AMARILLO\"",
+        "URLEscudo": "/static/escudos/Emblema_0066_LA SA.JPG",
+        "Puntos": 0,
+        "Jugados": 4,
+        "GF": 1,
+        "GC": 8,
         "Posicion": 10
       }
     ],
