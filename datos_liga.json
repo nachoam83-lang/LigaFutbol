@@ -30527,8 +30527,8 @@
             "IdCategoria": 215,
             "IdJornada": 2378,
             "IdGrupo": 152,
-            "IdEstadoPartido": 0,
-            "EstadoPartido": "Pendiente de Jugar",
+            "IdEstadoPartido": 11,
+            "EstadoPartido": "Disputado sin Incidencias",
             "IdCampo": 7,
             "Campo": "CALLE DEL GUADALQUIVIR, 9 - PATIO MAYORES 1 - EXTERIOR",
             "CampoJuego": {
@@ -30555,9 +30555,9 @@
             "URLEscudoEquipoVisitante": "/documentos/wallimages/imagepath/Emblema_0023.jpg",
             "IdInstitucionVisitante": 23,
             "FechaHora": "2026-12-13T11:00:00",
-            "ResultadoEquipoLocal": 0,
-            "ResultadoEquipoVisitante": 0,
-            "IdEquipoGanador": 0,
+            "ResultadoEquipoLocal": 12,
+            "ResultadoEquipoVisitante": 52,
+            "IdEquipoGanador": 492,
             "ResultadoParcial1": "",
             "ResultadoParcial2": "",
             "ResultadoParcial3": "",
@@ -33490,8 +33490,8 @@
             "IdCategoria": 218,
             "IdJornada": 2408,
             "IdGrupo": 155,
-            "IdEstadoPartido": 0,
-            "EstadoPartido": "Pendiente de Jugar",
+            "IdEstadoPartido": 11,
+            "EstadoPartido": "Disputado sin Incidencias",
             "IdCampo": 7,
             "Campo": "CALLE DEL GUADALQUIVIR, 9 - PATIO MAYORES 1 - EXTERIOR",
             "CampoJuego": {
@@ -33518,9 +33518,9 @@
             "URLEscudoEquipoVisitante": "/Documentos/Instituciones/104/Emblema_0104_EL PR.JPG",
             "IdInstitucionVisitante": 104,
             "FechaHora": "2026-12-13T12:30:00",
-            "ResultadoEquipoLocal": 0,
-            "ResultadoEquipoVisitante": 0,
-            "IdEquipoGanador": 0,
+            "ResultadoEquipoLocal": 40,
+            "ResultadoEquipoVisitante": 44,
+            "IdEquipoGanador": 166,
             "ResultadoParcial1": "",
             "ResultadoParcial2": "",
             "ResultadoParcial3": "",
@@ -236462,8 +236462,8 @@
         "IdCategoria": 215,
         "IdJornada": 2378,
         "IdGrupo": 152,
-        "IdEstadoPartido": 0,
-        "EstadoPartido": "Pendiente de Jugar",
+        "IdEstadoPartido": 11,
+        "EstadoPartido": "Disputado sin Incidencias",
         "IdCampo": 7,
         "Campo": "CALLE DEL GUADALQUIVIR, 9 - PATIO MAYORES 1 - EXTERIOR",
         "CampoJuego": {
@@ -236490,9 +236490,9 @@
         "URLEscudoEquipoVisitante": "/static/escudos/Emblema_0023.jpg",
         "IdInstitucionVisitante": 23,
         "FechaHora": "2026-12-13T11:00:00",
-        "ResultadoEquipoLocal": 0,
-        "ResultadoEquipoVisitante": 0,
-        "IdEquipoGanador": 0,
+        "ResultadoEquipoLocal": 12,
+        "ResultadoEquipoVisitante": 52,
+        "IdEquipoGanador": 492,
         "ResultadoParcial1": "",
         "ResultadoParcial2": "",
         "ResultadoParcial3": "",
@@ -245490,8 +245490,8 @@
         "IdCategoria": 218,
         "IdJornada": 2408,
         "IdGrupo": 155,
-        "IdEstadoPartido": 0,
-        "EstadoPartido": "Pendiente de Jugar",
+        "IdEstadoPartido": 11,
+        "EstadoPartido": "Disputado sin Incidencias",
         "IdCampo": 7,
         "Campo": "CALLE DEL GUADALQUIVIR, 9 - PATIO MAYORES 1 - EXTERIOR",
         "CampoJuego": {
@@ -245518,9 +245518,9 @@
         "URLEscudoEquipoVisitante": "/static/escudos/Emblema_0104_EL PR.JPG",
         "IdInstitucionVisitante": 104,
         "FechaHora": "2026-12-13T12:30:00",
-        "ResultadoEquipoLocal": 0,
-        "ResultadoEquipoVisitante": 0,
-        "IdEquipoGanador": 0,
+        "ResultadoEquipoLocal": 40,
+        "ResultadoEquipoVisitante": 44,
+        "IdEquipoGanador": 166,
         "ResultadoParcial1": "",
         "ResultadoParcial2": "",
         "ResultadoParcial3": "",
@@ -541174,10 +541174,10 @@
       {
         "NombreEquipo": "CALASANCIO \"B\"",
         "URLEscudo": "/static/escudos/Emblema_0023.jpg",
-        "Puntos": 2,
-        "Jugados": 2,
-        "GF": 68,
-        "GC": 55,
+        "Puntos": 4,
+        "Jugados": 3,
+        "GF": 120,
+        "GC": 67,
         "Posicion": 2
       },
       {
@@ -541202,9 +541202,9 @@
         "NombreEquipo": "LA SALLE MARAVILLAS \"AZUL\"",
         "URLEscudo": "/static/escudos/Emblema_0066_LA SA.JPG",
         "Puntos": 0,
-        "Jugados": 2,
-        "GF": 46,
-        "GC": 49,
+        "Jugados": 3,
+        "GF": 58,
+        "GC": 101,
         "Posicion": 5
       }
     ],
@@ -541322,13 +541322,22 @@
         "Posicion": 1
       },
       {
+        "NombreEquipo": "EL PRADO \"BLANCO\"",
+        "URLEscudo": "/static/escudos/Emblema_0104_EL PR.JPG",
+        "Puntos": 6,
+        "Jugados": 4,
+        "GF": 176,
+        "GC": 106,
+        "Posicion": 2
+      },
+      {
         "NombreEquipo": "MARISTAS CHAMBERÍ",
         "URLEscudo": "/static/escudos/Emblema_0031.jpg",
         "Puntos": 6,
         "Jugados": 4,
         "GF": 188,
         "GC": 128,
-        "Posicion": 2
+        "Posicion": 3
       },
       {
         "NombreEquipo": "FEC SANTA JOAQUINA DE VEDRUNA \"B\"",
@@ -541337,15 +541346,6 @@
         "Jugados": 3,
         "GF": 152,
         "GC": 81,
-        "Posicion": 3
-      },
-      {
-        "NombreEquipo": "EL PRADO \"BLANCO\"",
-        "URLEscudo": "/static/escudos/Emblema_0104_EL PR.JPG",
-        "Puntos": 4,
-        "Jugados": 3,
-        "GF": 132,
-        "GC": 66,
         "Posicion": 4
       },
       {
@@ -541361,9 +541361,9 @@
         "NombreEquipo": "LA SALLE MARAVILLAS",
         "URLEscudo": "/static/escudos/Emblema_0066_LA SA.JPG",
         "Puntos": 2,
-        "Jugados": 2,
-        "GF": 74,
-        "GC": 75,
+        "Jugados": 3,
+        "GF": 114,
+        "GC": 119,
         "Posicion": 6
       },
       {
