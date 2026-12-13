@@ -248265,8 +248265,8 @@
         "IdCategoria": 218,
         "IdJornada": 2414,
         "IdGrupo": 156,
-        "IdEstadoPartido": 0,
-        "EstadoPartido": "Pendiente de Jugar",
+        "IdEstadoPartido": 2,
+        "EstadoPartido": "Equipo no presentado",
         "IdCampo": 167,
         "Campo": "TRAVESÍA DE COSTA BRAVA, 3 - POLIDEPORTIVO - CUBIERTO",
         "CampoJuego": {
