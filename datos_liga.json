@@ -56649,8 +56649,8 @@
             "IdCategoria": 303,
             "IdJornada": 2554,
             "IdGrupo": 172,
-            "IdEstadoPartido": 0,
-            "EstadoPartido": "Pendiente de Jugar",
+            "IdEstadoPartido": 11,
+            "EstadoPartido": "Disputado sin Incidencias",
             "IdCampo": 148,
             "Campo": "CALLE DE LAS SICÉLIDAS, S/N - CAMPO ROJO - TECHADO",
             "CampoJuego": {
@@ -56677,9 +56677,9 @@
             "URLEscudoEquipoVisitante": "/documentos/wallimages/imagepath/Emblema_0023.jpg",
             "IdInstitucionVisitante": 23,
             "FechaHora": "2026-12-13T10:15:00",
-            "ResultadoEquipoLocal": 0,
-            "ResultadoEquipoVisitante": 0,
-            "IdEquipoGanador": 0,
+            "ResultadoEquipoLocal": 1,
+            "ResultadoEquipoVisitante": 8,
+            "IdEquipoGanador": 502,
             "ResultadoParcial1": "",
             "ResultadoParcial2": "",
             "ResultadoParcial3": "",
@@ -66917,8 +66917,8 @@
             "IdCategoria": 306,
             "IdJornada": 2617,
             "IdGrupo": 179,
-            "IdEstadoPartido": 0,
-            "EstadoPartido": "Pendiente de Jugar",
+            "IdEstadoPartido": 11,
+            "EstadoPartido": "Disputado sin Incidencias",
             "IdCampo": 148,
             "Campo": "CALLE DE LAS SICÉLIDAS, S/N - CAMPO ROJO - TECHADO",
             "CampoJuego": {
@@ -66945,9 +66945,9 @@
             "URLEscudoEquipoVisitante": "/Documentos/Instituciones/6/Emblema_0006_AGUST.jpg",
             "IdInstitucionVisitante": 6,
             "FechaHora": "2026-12-13T09:00:00",
-            "ResultadoEquipoLocal": 0,
-            "ResultadoEquipoVisitante": 0,
-            "IdEquipoGanador": 0,
+            "ResultadoEquipoLocal": 8,
+            "ResultadoEquipoVisitante": 6,
+            "IdEquipoGanador": 1159,
             "ResultadoParcial1": "",
             "ResultadoParcial2": "",
             "ResultadoParcial3": "",
@@ -309130,8 +309130,8 @@
         "IdCategoria": 303,
         "IdJornada": 2554,
         "IdGrupo": 172,
-        "IdEstadoPartido": 0,
-        "EstadoPartido": "Pendiente de Jugar",
+        "IdEstadoPartido": 11,
+        "EstadoPartido": "Disputado sin Incidencias",
         "IdCampo": 148,
         "Campo": "CALLE DE LAS SICÉLIDAS, S/N - CAMPO ROJO - TECHADO",
         "CampoJuego": {
@@ -309158,9 +309158,9 @@
         "URLEscudoEquipoVisitante": "/static/escudos/Emblema_0023.jpg",
         "IdInstitucionVisitante": 23,
         "FechaHora": "2026-12-13T10:15:00",
-        "ResultadoEquipoLocal": 0,
-        "ResultadoEquipoVisitante": 0,
-        "IdEquipoGanador": 0,
+        "ResultadoEquipoLocal": 1,
+        "ResultadoEquipoVisitante": 8,
+        "IdEquipoGanador": 502,
         "ResultadoParcial1": "",
         "ResultadoParcial2": "",
         "ResultadoParcial3": "",
@@ -338147,8 +338147,8 @@
         "IdCategoria": 306,
         "IdJornada": 2617,
         "IdGrupo": 179,
-        "IdEstadoPartido": 0,
-        "EstadoPartido": "Pendiente de Jugar",
+        "IdEstadoPartido": 11,
+        "EstadoPartido": "Disputado sin Incidencias",
         "IdCampo": 148,
         "Campo": "CALLE DE LAS SICÉLIDAS, S/N - CAMPO ROJO - TECHADO",
         "CampoJuego": {
@@ -338175,9 +338175,9 @@
         "URLEscudoEquipoVisitante": "/static/escudos/Emblema_0006_AGUST.jpg",
         "IdInstitucionVisitante": 6,
         "FechaHora": "2026-12-13T09:00:00",
-        "ResultadoEquipoLocal": 0,
-        "ResultadoEquipoVisitante": 0,
-        "IdEquipoGanador": 0,
+        "ResultadoEquipoLocal": 8,
+        "ResultadoEquipoVisitante": 6,
+        "IdEquipoGanador": 1159,
         "ResultadoParcial1": "",
         "ResultadoParcial2": "",
         "ResultadoParcial3": "",
@@ -542688,13 +542688,22 @@
         "Posicion": 1
       },
       {
+        "NombreEquipo": "CALASANCIO \"B\"",
+        "URLEscudo": "/static/escudos/Emblema_0023.jpg",
+        "Puntos": 4,
+        "Jugados": 3,
+        "GF": 26,
+        "GC": 13,
+        "Posicion": 2
+      },
+      {
         "NombreEquipo": "NUESTRA SEÑORA DEL LORETO FESD \"B\"",
         "URLEscudo": "/static/escudos/Emblema_0079.jpg",
         "Puntos": 4,
         "Jugados": 3,
         "GF": 18,
         "GC": 10,
-        "Posicion": 2
+        "Posicion": 3
       },
       {
         "NombreEquipo": "SANTA ANA Y SAN RAFAEL \"B\"",
@@ -542703,7 +542712,7 @@
         "Jugados": 3,
         "GF": 21,
         "GC": 21,
-        "Posicion": 3
+        "Posicion": 4
       },
       {
         "NombreEquipo": "AMOR DE DIOS MADRID \"B\"",
@@ -542712,7 +542721,7 @@
         "Jugados": 4,
         "GF": 14,
         "GC": 15,
-        "Posicion": 4
+        "Posicion": 5
       },
       {
         "NombreEquipo": "JESÚS MARÍA \"A\"",
@@ -542721,24 +542730,15 @@
         "Jugados": 4,
         "GF": 24,
         "GC": 26,
-        "Posicion": 5
-      },
-      {
-        "NombreEquipo": "CALASANCIO \"B\"",
-        "URLEscudo": "/static/escudos/Emblema_0023.jpg",
-        "Puntos": 2,
-        "Jugados": 2,
-        "GF": 18,
-        "GC": 12,
         "Posicion": 6
       },
       {
         "NombreEquipo": "SANTA FRANCISCA JAVIER CABRINI \"B\"",
         "URLEscudo": "/static/escudos/Emblema_0005.jpg",
         "Puntos": 2,
-        "Jugados": 2,
-        "GF": 9,
-        "GC": 7,
+        "Jugados": 3,
+        "GF": 10,
+        "GC": 15,
         "Posicion": 7
       },
       {
@@ -543325,10 +543325,10 @@
       {
         "NombreEquipo": "SANTA FRANCISCA JAVIER CABRINI \"B\"",
         "URLEscudo": "/static/escudos/Emblema_0005.jpg",
-        "Puntos": 2,
-        "Jugados": 2,
-        "GF": 15,
-        "GC": 6,
+        "Puntos": 4,
+        "Jugados": 3,
+        "GF": 23,
+        "GC": 12,
         "Posicion": 5
       },
       {
@@ -543353,9 +543353,9 @@
         "NombreEquipo": "AGUSTINIANO \"A\"",
         "URLEscudo": "/static/escudos/Emblema_0006_AGUST.jpg",
         "Puntos": 0,
-        "Jugados": 2,
-        "GF": 4,
-        "GC": 24,
+        "Jugados": 3,
+        "GF": 10,
+        "GC": 32,
         "Posicion": 8
       },
       {
