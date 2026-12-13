@@ -36666,8 +36666,8 @@
             "IdCategoria": 221,
             "IdJornada": 2426,
             "IdGrupo": 157,
-            "IdEstadoPartido": 0,
-            "EstadoPartido": "Pendiente de Jugar",
+            "IdEstadoPartido": 11,
+            "EstadoPartido": "Disputado sin Incidencias",
             "IdCampo": 511,
             "Campo": "CALLE DE CAMARENA, 149 - CAMPO BALONCESTO - EXTERIOR",
             "CampoJuego": {
@@ -36694,9 +36694,9 @@
             "URLEscudoEquipoVisitante": "/documentos/wallimages/imagepath/Emblema_0039.jpg",
             "IdInstitucionVisitante": 39,
             "FechaHora": "2026-12-13T14:00:00",
-            "ResultadoEquipoLocal": 0,
-            "ResultadoEquipoVisitante": 0,
-            "IdEquipoGanador": 0,
+            "ResultadoEquipoLocal": 14,
+            "ResultadoEquipoVisitante": 55,
+            "IdEquipoGanador": 322,
             "ResultadoParcial1": "",
             "ResultadoParcial2": "",
             "ResultadoParcial3": "",
@@ -254773,8 +254773,8 @@
         "IdCategoria": 221,
         "IdJornada": 2426,
         "IdGrupo": 157,
-        "IdEstadoPartido": 0,
-        "EstadoPartido": "Pendiente de Jugar",
+        "IdEstadoPartido": 11,
+        "EstadoPartido": "Disputado sin Incidencias",
         "IdCampo": 511,
         "Campo": "CALLE DE CAMARENA, 149 - CAMPO BALONCESTO - EXTERIOR",
         "CampoJuego": {
@@ -254801,9 +254801,9 @@
         "URLEscudoEquipoVisitante": "/static/escudos/Emblema_0039.jpg",
         "IdInstitucionVisitante": 39,
         "FechaHora": "2026-12-13T14:00:00",
-        "ResultadoEquipoLocal": 0,
-        "ResultadoEquipoVisitante": 0,
-        "IdEquipoGanador": 0,
+        "ResultadoEquipoLocal": 14,
+        "ResultadoEquipoVisitante": 55,
+        "IdEquipoGanador": 322,
         "ResultadoParcial1": "",
         "ResultadoParcial2": "",
         "ResultadoParcial3": "",
@@ -541497,13 +541497,22 @@
         "Posicion": 2
       },
       {
+        "NombreEquipo": "IRLANDESAS EL SOTO",
+        "URLEscudo": "/static/escudos/Emblema_0039.jpg",
+        "Puntos": 6,
+        "Jugados": 4,
+        "GF": 187,
+        "GC": 94,
+        "Posicion": 3
+      },
+      {
         "NombreEquipo": "SAN PATRICIO SOTO",
         "URLEscudo": "/static/escudos/Emblema_0089.jpg",
         "Puntos": 6,
         "Jugados": 4,
         "GF": 182,
         "GC": 122,
-        "Posicion": 3
+        "Posicion": 4
       },
       {
         "NombreEquipo": "SANTA MARÍA DE YERMO FESD",
@@ -541512,15 +541521,6 @@
         "Jugados": 4,
         "GF": 169,
         "GC": 134,
-        "Posicion": 4
-      },
-      {
-        "NombreEquipo": "IRLANDESAS EL SOTO",
-        "URLEscudo": "/static/escudos/Emblema_0039.jpg",
-        "Puntos": 4,
-        "Jugados": 3,
-        "GF": 132,
-        "GC": 80,
         "Posicion": 5
       },
       {
@@ -541581,9 +541581,9 @@
         "NombreEquipo": "ESCUELAS PÍAS DE ALUCHE",
         "URLEscudo": "/static/escudos/Emblema_0109.jpg",
         "Puntos": 0,
-        "Jugados": 3,
-        "GF": 84,
-        "GC": 115,
+        "Jugados": 4,
+        "GF": 98,
+        "GC": 170,
         "Posicion": 12
       },
       {
