@@ -164500,8 +164500,8 @@
         "IdCategoria": 206,
         "IdJornada": 2134,
         "IdGrupo": 131,
-        "IdEstadoPartido": 0,
-        "EstadoPartido": "Pendiente de Jugar",
+        "IdEstadoPartido": 11,
+        "EstadoPartido": "Disputado sin Incidencias",
         "IdCampo": 482,
         "Campo": "CALLE DE JORGE JUAN, 165 - PATIO PRIMARIA MINI 1 - EXTERIOR",
         "CampoJuego": {
@@ -164528,9 +164528,9 @@
         "URLEscudoEquipoVisitante": "/static/escudos/Emblema_0048.jpg",
         "IdInstitucionVisitante": 48,
         "FechaHora": "2026-12-13T10:00:00",
-        "ResultadoEquipoLocal": null,
-        "ResultadoEquipoVisitante": null,
-        "IdEquipoGanador": 0,
+        "ResultadoEquipoLocal": 38,
+        "ResultadoEquipoVisitante": 22,
+        "IdEquipoGanador": 432,
         "ResultadoParcial1": "",
         "ResultadoParcial2": "",
         "ResultadoParcial3": "",
@@ -254028,8 +254028,8 @@
         "IdCategoria": 221,
         "IdJornada": 2425,
         "IdGrupo": 157,
-        "IdEstadoPartido": 0,
-        "EstadoPartido": "Pendiente de Jugar",
+        "IdEstadoPartido": 11,
+        "EstadoPartido": "Disputado sin Incidencias",
         "IdCampo": 343,
         "Campo": "CALLE DEL MARQUÉS DE TORROJA, 81 - PISTA 4 POLIDEPORTIVO - CUBIERTO",
         "CampoJuego": {
@@ -254056,9 +254056,9 @@
         "URLEscudoEquipoVisitante": "/static/escudos/Emblema_0080.jpg",
         "IdInstitucionVisitante": 80,
         "FechaHora": "2026-12-13T10:00:00",
-        "ResultadoEquipoLocal": 0,
-        "ResultadoEquipoVisitante": 0,
-        "IdEquipoGanador": 0,
+        "ResultadoEquipoLocal": 1,
+        "ResultadoEquipoVisitante": 41,
+        "IdEquipoGanador": 918,
         "ResultadoParcial1": "",
         "ResultadoParcial2": "",
         "ResultadoParcial3": "",
@@ -540051,21 +540051,21 @@
         "Posicion": 3
       },
       {
-        "NombreEquipo": "CLARET",
-        "URLEscudo": "/static/escudos/Emblema_0048.jpg",
-        "Puntos": 5,
-        "Jugados": 3,
-        "GF": 84,
-        "GC": 44,
+        "NombreEquipo": "SAGRADA FAMILIA JORGE JUAN",
+        "URLEscudo": "/static/escudos/Emblema_0058.jpg",
+        "Puntos": 6,
+        "Jugados": 4,
+        "GF": 146,
+        "GC": 92,
         "Posicion": 4
       },
       {
-        "NombreEquipo": "SAGRADA FAMILIA JORGE JUAN",
-        "URLEscudo": "/static/escudos/Emblema_0058.jpg",
-        "Puntos": 4,
-        "Jugados": 3,
-        "GF": 108,
-        "GC": 70,
+        "NombreEquipo": "CLARET",
+        "URLEscudo": "/static/escudos/Emblema_0048.jpg",
+        "Puntos": 5,
+        "Jugados": 4,
+        "GF": 106,
+        "GC": 82,
         "Posicion": 5
       },
       {
@@ -541479,21 +541479,21 @@
     ],
     "1_104_0_157": [
       {
+        "NombreEquipo": "VALDELUZ",
+        "URLEscudo": "/static/escudos/Emblema_0080.jpg",
+        "Puntos": 8,
+        "Jugados": 4,
+        "GF": 174,
+        "GC": 28,
+        "Posicion": 1
+      },
+      {
         "NombreEquipo": "MARISTAS CHAMBERÍ",
         "URLEscudo": "/static/escudos/Emblema_0031.jpg",
         "Puntos": 8,
         "Jugados": 4,
         "GF": 160,
         "GC": 61,
-        "Posicion": 1
-      },
-      {
-        "NombreEquipo": "VALDELUZ",
-        "URLEscudo": "/static/escudos/Emblema_0080.jpg",
-        "Puntos": 6,
-        "Jugados": 3,
-        "GF": 133,
-        "GC": 27,
         "Posicion": 2
       },
       {
@@ -541587,21 +541587,21 @@
         "Posicion": 12
       },
       {
-        "NombreEquipo": "SAGRADO CORAZÓN CHAMARTÍN \"A\"",
-        "URLEscudo": "/static/escudos/Emblema_0107.jpg",
-        "Puntos": 0,
-        "Jugados": 3,
-        "GF": 46,
-        "GC": 121,
-        "Posicion": 13
-      },
-      {
         "NombreEquipo": "INTERNACIONAL J. H. NEWMAN",
         "URLEscudo": "/static/escudos/Emblema_0008_INTER.PNG",
         "Puntos": 0,
         "Jugados": 4,
         "GF": 77,
         "GC": 168,
+        "Posicion": 13
+      },
+      {
+        "NombreEquipo": "SAGRADO CORAZÓN CHAMARTÍN \"A\"",
+        "URLEscudo": "/static/escudos/Emblema_0107.jpg",
+        "Puntos": 0,
+        "Jugados": 4,
+        "GF": 47,
+        "GC": 162,
         "Posicion": 14
       }
     ],
