@@ -17025,8 +17025,8 @@
             "IdCategoria": 209,
             "IdJornada": 2197,
             "IdGrupo": 136,
-            "IdEstadoPartido": 0,
-            "EstadoPartido": "Pendiente de Jugar",
+            "IdEstadoPartido": 11,
+            "EstadoPartido": "Disputado sin Incidencias",
             "IdCampo": 235,
             "Campo": "CALLE DE GUATEMALA, 17 - AZOTEA - EXTERIOR",
             "CampoJuego": {
@@ -17053,9 +17053,9 @@
             "URLEscudoEquipoVisitante": "/Documentos/Instituciones/66/Emblema_0066_LA SA.JPG",
             "IdInstitucionVisitante": 66,
             "FechaHora": "2026-12-13T09:30:00",
-            "ResultadoEquipoLocal": 0,
-            "ResultadoEquipoVisitante": 0,
-            "IdEquipoGanador": 0,
+            "ResultadoEquipoLocal": 43,
+            "ResultadoEquipoVisitante": 2,
+            "IdEquipoGanador": 1081,
             "ResultadoParcial1": "",
             "ResultadoParcial2": "",
             "ResultadoParcial3": "",
@@ -68413,8 +68413,8 @@
             "IdCategoria": 306,
             "IdJornada": 2626,
             "IdGrupo": 180,
-            "IdEstadoPartido": 0,
-            "EstadoPartido": "Pendiente de Jugar",
+            "IdEstadoPartido": 11,
+            "EstadoPartido": "Disputado sin Incidencias",
             "IdCampo": 98,
             "Campo": "CALLE DE JORGE JUAN, 165 - PATIO E.S.O. - EXTERIOR",
             "CampoJuego": {
@@ -68441,9 +68441,9 @@
             "URLEscudoEquipoVisitante": "/documentos/wallimages/imagepath/Emblema_0029.jpg",
             "IdInstitucionVisitante": 29,
             "FechaHora": "2026-12-13T11:00:00",
-            "ResultadoEquipoLocal": 0,
-            "ResultadoEquipoVisitante": 0,
-            "IdEquipoGanador": 0,
+            "ResultadoEquipoLocal": 3,
+            "ResultadoEquipoVisitante": 4,
+            "IdEquipoGanador": 71,
             "ResultadoParcial1": "",
             "ResultadoParcial2": "",
             "ResultadoParcial3": "",
@@ -136239,8 +136239,8 @@
         "IdCategoria": 200,
         "IdJornada": 1956,
         "IdGrupo": 116,
-        "IdEstadoPartido": 0,
-        "EstadoPartido": "Pendiente de Jugar",
+        "IdEstadoPartido": 11,
+        "EstadoPartido": "Disputado sin Incidencias",
         "IdCampo": 235,
         "Campo": "CALLE DE GUATEMALA, 17 - AZOTEA - EXTERIOR",
         "CampoJuego": {
@@ -136267,9 +136267,9 @@
         "URLEscudoEquipoVisitante": "/static/escudos/Emblema_0055_VIRGE.PNG",
         "IdInstitucionVisitante": 55,
         "FechaHora": "2026-12-13T11:00:00",
-        "ResultadoEquipoLocal": null,
-        "ResultadoEquipoVisitante": null,
-        "IdEquipoGanador": 0,
+        "ResultadoEquipoLocal": 12,
+        "ResultadoEquipoVisitante": 18,
+        "IdEquipoGanador": 736,
         "ResultadoParcial1": "",
         "ResultadoParcial2": "",
         "ResultadoParcial3": "",
@@ -189595,8 +189595,8 @@
         "IdCategoria": 209,
         "IdJornada": 2197,
         "IdGrupo": 136,
-        "IdEstadoPartido": 0,
-        "EstadoPartido": "Pendiente de Jugar",
+        "IdEstadoPartido": 11,
+        "EstadoPartido": "Disputado sin Incidencias",
         "IdCampo": 235,
         "Campo": "CALLE DE GUATEMALA, 17 - AZOTEA - EXTERIOR",
         "CampoJuego": {
@@ -189623,9 +189623,9 @@
         "URLEscudoEquipoVisitante": "/static/escudos/Emblema_0066_LA SA.JPG",
         "IdInstitucionVisitante": 66,
         "FechaHora": "2026-12-13T09:30:00",
-        "ResultadoEquipoLocal": 0,
-        "ResultadoEquipoVisitante": 0,
-        "IdEquipoGanador": 0,
+        "ResultadoEquipoLocal": 43,
+        "ResultadoEquipoVisitante": 2,
+        "IdEquipoGanador": 1081,
         "ResultadoParcial1": "",
         "ResultadoParcial2": "",
         "ResultadoParcial3": "",
@@ -342336,8 +342336,8 @@
         "IdCategoria": 306,
         "IdJornada": 2626,
         "IdGrupo": 180,
-        "IdEstadoPartido": 0,
-        "EstadoPartido": "Pendiente de Jugar",
+        "IdEstadoPartido": 11,
+        "EstadoPartido": "Disputado sin Incidencias",
         "IdCampo": 98,
         "Campo": "CALLE DE JORGE JUAN, 165 - PATIO E.S.O. - EXTERIOR",
         "CampoJuego": {
@@ -342364,9 +342364,9 @@
         "URLEscudoEquipoVisitante": "/static/escudos/Emblema_0029.jpg",
         "IdInstitucionVisitante": 29,
         "FechaHora": "2026-12-13T11:00:00",
-        "ResultadoEquipoLocal": 0,
-        "ResultadoEquipoVisitante": 0,
-        "IdEquipoGanador": 0,
+        "ResultadoEquipoLocal": 3,
+        "ResultadoEquipoVisitante": 4,
+        "IdEquipoGanador": 71,
         "ResultadoParcial1": "",
         "ResultadoParcial2": "",
         "ResultadoParcial3": "",
@@ -539522,21 +539522,21 @@
         "Posicion": 1
       },
       {
-        "NombreEquipo": "CORAZONISTAS",
-        "URLEscudo": "/static/escudos/Emblema_0099.jpg",
+        "NombreEquipo": "VIRGEN DE MIRASIERRA \"C\"",
+        "URLEscudo": "/static/escudos/Emblema_0055_VIRGE.PNG",
         "Puntos": 4,
-        "Jugados": 2,
-        "GF": 35,
-        "GC": 22,
+        "Jugados": 3,
+        "GF": 60,
+        "GC": 42,
         "Posicion": 2
       },
       {
-        "NombreEquipo": "VIRGEN DE MIRASIERRA \"C\"",
-        "URLEscudo": "/static/escudos/Emblema_0055_VIRGE.PNG",
-        "Puntos": 2,
-        "Jugados": 2,
-        "GF": 42,
-        "GC": 30,
+        "NombreEquipo": "CORAZONISTAS",
+        "URLEscudo": "/static/escudos/Emblema_0099.jpg",
+        "Puntos": 4,
+        "Jugados": 3,
+        "GF": 47,
+        "GC": 40,
         "Posicion": 3
       },
       {
@@ -540414,10 +540414,10 @@
       {
         "NombreEquipo": "CORAZONISTAS \"A\"",
         "URLEscudo": "/static/escudos/Emblema_0099.jpg",
-        "Puntos": 6,
-        "Jugados": 3,
-        "GF": 138,
-        "GC": 16,
+        "Puntos": 8,
+        "Jugados": 4,
+        "GF": 181,
+        "GC": 18,
         "Posicion": 1
       },
       {
@@ -540478,9 +540478,9 @@
         "NombreEquipo": "LA SALLE MARAVILLAS \"BLANCO\"",
         "URLEscudo": "/static/escudos/Emblema_0066_LA SA.JPG",
         "Puntos": 0,
-        "Jugados": 2,
-        "GF": 41,
-        "GC": 91,
+        "Jugados": 3,
+        "GF": 43,
+        "GC": 134,
         "Posicion": 8
       },
       {
@@ -543370,12 +543370,12 @@
     ],
     "2_113_0_180": [
       {
-        "NombreEquipo": "SAGRADA FAMILIA JORGE JUAN",
-        "URLEscudo": "/static/escudos/Emblema_0058.jpg",
-        "Puntos": 4,
-        "Jugados": 2,
-        "GF": 12,
-        "GC": 4,
+        "NombreEquipo": "JESÚS MARÍA \"A\"",
+        "URLEscudo": "/static/escudos/Emblema_0029.jpg",
+        "Puntos": 5,
+        "Jugados": 4,
+        "GF": 15,
+        "GC": 15,
         "Posicion": 1
       },
       {
@@ -543388,13 +543388,22 @@
         "Posicion": 2
       },
       {
+        "NombreEquipo": "SAGRADA FAMILIA JORGE JUAN",
+        "URLEscudo": "/static/escudos/Emblema_0058.jpg",
+        "Puntos": 4,
+        "Jugados": 3,
+        "GF": 15,
+        "GC": 8,
+        "Posicion": 3
+      },
+      {
         "NombreEquipo": "SANTA ANA Y SAN RAFAEL \"A\"",
         "URLEscudo": "/static/escudos/Emblema_0001.jpg",
         "Puntos": 4,
         "Jugados": 3,
         "GF": 16,
         "GC": 10,
-        "Posicion": 3
+        "Posicion": 4
       },
       {
         "NombreEquipo": "AGUSTINIANO \"D\"",
@@ -543403,7 +543412,7 @@
         "Jugados": 3,
         "GF": 13,
         "GC": 12,
-        "Posicion": 4
+        "Posicion": 5
       },
       {
         "NombreEquipo": "NUESTRA SEÑORA DEL LORETO FESD \"A\"",
@@ -543412,7 +543421,7 @@
         "Jugados": 4,
         "GF": 20,
         "GC": 22,
-        "Posicion": 5
+        "Posicion": 6
       },
       {
         "NombreEquipo": "NUESTRA SEÑORA DEL PILAR \"A\"",
@@ -543421,15 +543430,6 @@
         "Jugados": 3,
         "GF": 15,
         "GC": 8,
-        "Posicion": 6
-      },
-      {
-        "NombreEquipo": "JESÚS MARÍA \"A\"",
-        "URLEscudo": "/static/escudos/Emblema_0029.jpg",
-        "Puntos": 3,
-        "Jugados": 3,
-        "GF": 11,
-        "GC": 12,
         "Posicion": 7
       },
       {
