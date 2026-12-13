@@ -36574,8 +36574,8 @@
             "IdCategoria": 221,
             "IdJornada": 2426,
             "IdGrupo": 157,
-            "IdEstadoPartido": 0,
-            "EstadoPartido": "Pendiente de Jugar",
+            "IdEstadoPartido": 11,
+            "EstadoPartido": "Disputado sin Incidencias",
             "IdCampo": 80,
             "Campo": "CALLE DE GAZTAMBIDE, 91 - PISTA A - EXTERIOR",
             "CampoJuego": {
@@ -36602,9 +36602,9 @@
             "URLEscudoEquipoVisitante": "/documentos/wallimages/imagepath/Emblema_0107.jpg",
             "IdInstitucionVisitante": 107,
             "FechaHora": "2026-12-12T13:15:00",
-            "ResultadoEquipoLocal": 0,
-            "ResultadoEquipoVisitante": 0,
-            "IdEquipoGanador": 0,
+            "ResultadoEquipoLocal": 49,
+            "ResultadoEquipoVisitante": 10,
+            "IdEquipoGanador": 440,
             "ResultadoParcial1": "",
             "ResultadoParcial2": "",
             "ResultadoParcial3": "",
@@ -254681,8 +254681,8 @@
         "IdCategoria": 221,
         "IdJornada": 2426,
         "IdGrupo": 157,
-        "IdEstadoPartido": 0,
-        "EstadoPartido": "Pendiente de Jugar",
+        "IdEstadoPartido": 11,
+        "EstadoPartido": "Disputado sin Incidencias",
         "IdCampo": 80,
         "Campo": "CALLE DE GAZTAMBIDE, 91 - PISTA A - EXTERIOR",
         "CampoJuego": {
@@ -254709,9 +254709,9 @@
         "URLEscudoEquipoVisitante": "/static/escudos/Emblema_0107.jpg",
         "IdInstitucionVisitante": 107,
         "FechaHora": "2026-12-12T13:15:00",
-        "ResultadoEquipoLocal": 0,
-        "ResultadoEquipoVisitante": 0,
-        "IdEquipoGanador": 0,
+        "ResultadoEquipoLocal": 49,
+        "ResultadoEquipoVisitante": 10,
+        "IdEquipoGanador": 440,
         "ResultadoParcial1": "",
         "ResultadoParcial2": "",
         "ResultadoParcial3": "",
@@ -541506,13 +541506,22 @@
         "Posicion": 3
       },
       {
+        "NombreEquipo": "SANTA MARÍA DE YERMO FESD",
+        "URLEscudo": "/static/escudos/Emblema_0086.jpg",
+        "Puntos": 6,
+        "Jugados": 4,
+        "GF": 169,
+        "GC": 134,
+        "Posicion": 4
+      },
+      {
         "NombreEquipo": "IRLANDESAS EL SOTO",
         "URLEscudo": "/static/escudos/Emblema_0039.jpg",
         "Puntos": 4,
         "Jugados": 3,
         "GF": 132,
         "GC": 80,
-        "Posicion": 4
+        "Posicion": 5
       },
       {
         "NombreEquipo": "SAGRADA FAMILIA JORGE JUAN",
@@ -541521,7 +541530,7 @@
         "Jugados": 3,
         "GF": 101,
         "GC": 67,
-        "Posicion": 5
+        "Posicion": 6
       },
       {
         "NombreEquipo": "LA SALLE MARAVILLAS",
@@ -541530,15 +541539,6 @@
         "Jugados": 4,
         "GF": 127,
         "GC": 111,
-        "Posicion": 6
-      },
-      {
-        "NombreEquipo": "SANTA MARÍA DE YERMO FESD",
-        "URLEscudo": "/static/escudos/Emblema_0086.jpg",
-        "Puntos": 4,
-        "Jugados": 3,
-        "GF": 120,
-        "GC": 124,
         "Posicion": 7
       },
       {
@@ -541590,9 +541590,9 @@
         "NombreEquipo": "SAGRADO CORAZÓN CHAMARTÍN \"A\"",
         "URLEscudo": "/static/escudos/Emblema_0107.jpg",
         "Puntos": 0,
-        "Jugados": 2,
-        "GF": 36,
-        "GC": 72,
+        "Jugados": 3,
+        "GF": 46,
+        "GC": 121,
         "Posicion": 13
       },
       {
