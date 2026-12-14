@@ -184,10 +184,10 @@
         .fi-prev { margin: 12px 16px 0; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--card-bg); }
         .fi-prev h5 { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; color: var(--text-sec); display: flex; justify-content: space-between; gap: 8px; }
         .fi-prev h5 em { font-style: normal; font-weight: 700; text-transform: none; letter-spacing: 0; opacity: .8; }
-        .fi-prev-bar { display: flex; height: 10px; border-radius: 99px; overflow: hidden; margin: 9px 0 6px; background: var(--border-color); }
+        .fi-prev-bar { display: flex; height: 10px; border-radius: 99px; overflow: hidden; margin: 8px 0 5px; background: var(--border-color); }
         .fi-prev-bar b { display: block; height: 100%; }
-        .fi-frase { display: flex; align-items: center; gap: 10px; background: var(--card-bg); border: 1px solid var(--border-color); box-shadow: inset 4px 0 0 #C9A227; border-radius: 14px; padding: 10px 14px 10px 18px; margin: 12px 16px 0; font-size: 13px; line-height: 1.3; color: var(--text-main); }
-        .fi-frase span { font-size: 22px; flex: 0 0 auto; }
+        .fi-prev-go { width: 26px; height: 26px; border-radius: 50%; background: var(--bg-color); border: 1px solid var(--border-color); display: inline-flex; align-items: center; justify-content: center; font-size: 11px; color: var(--primary-color); margin: -4px -4px -4px 0; flex: 0 0 auto; }
+        .fi-prev-fr { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 12.5px; font-weight: 800; line-height: 1.25; color: var(--text-main); } .fi-prev-fr span { font-size: 18px; flex: 0 0 auto; }
         .fi-prev-lg { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 8px; font-size: 12px; font-weight: 800; color: var(--text-main); }
         .fi-prev-lg span { display: flex; flex-direction: column; min-width: 0; }
         .fi-prev-lg small { font-size: 10px; font-weight: 700; color: var(--text-sec); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -2841,15 +2841,6 @@
             if (pos(a) === 1 || pos(c) === 1) return ['👑', `${pos(a) === 1 ? a : c} es el líder del grupo`];
             return null;
         }
-        function htmlFrasePartido(p, eq) {
-            try {
-                let cache = null;
-                try { cache = JSON.parse(localStorage.getItem(`cache_res_${eq.id}`) || 'null'); } catch (e) {}
-                if (!Array.isArray(cache)) return '';
-                const f = frasePartido(p, eq, cache);
-                return f ? `<div class="fi-frase"><span aria-hidden="true">${f[0]}</span><b>${escHtml(f[1])}</b></div>` : '';
-            } catch (e) { return ''; }
-        }
         function htmlCaraACara(p, eq) {
             try {
                 let cache = null;
@@ -2876,10 +2867,10 @@
                 if (elo[a] === undefined || elo[c] === undefined || pj[a] < 2 || pj[c] < 2) return '';
                 const [wa, wd, wc] = probPartidoElo(elo[a], elo[c]).map(x => Math.round(x * 100));
                 const emp = Math.max(0, 100 - wa - wc);
-                return `<div class="fi-prev" onclick="cerrarFicha(); irAEquipo(${eq.id}, 'prevision')" role="button" aria-label="Ver la previsión completa del grupo"><h5><span><i class="fas fa-chart-line"></i> Previsión</span></h5>
+                const fr = frasePartido(p, eq, cache);
+                return `<div class="fi-prev" onclick="cerrarFicha(); irAEquipo(${eq.id}, 'prevision')" role="button" aria-label="Ver la previsión completa del grupo"><h5><span><i class="fas fa-chart-line"></i> Previsión</span><i class="fas fa-chevron-right fi-prev-go" aria-hidden="true"></i></h5>${fr ? `<div class="fi-prev-fr"><span aria-hidden="true">${fr[0]}</span>${escHtml(fr[1])}</div>` : ''}
                     <div class="fi-prev-bar"><b style="width:${wa}%;background:#3E9B6A"></b><b style="width:${emp}%;background:#8A96A3"></b><b style="width:${wc}%;background:#C9A227"></b></div>
-                    <div class="fi-prev-lg"><span>${wa}%<small>${escHtml(acortarNombre(a))}</small></span><span style="text-align:center;align-items:center">${emp}%<small>&nbsp;</small></span><span style="text-align:right;align-items:flex-end">${wc}%<small>${escHtml(acortarNombre(c))}</small></span></div>
-                    <p>Nivel ${Math.round(elo[a])} · ${Math.round(elo[c])} (ELO), según ${total} partidos jugados del grupo.</p><span class="ir">Ver previsión del grupo <i class="fas fa-chevron-right"></i></span></div>`;
+                    <div class="fi-prev-lg"><span>${wa}%<small>${escHtml(acortarNombre(a))}</small></span><span style="text-align:center;align-items:center">${emp}%<small>&nbsp;</small></span><span style="text-align:right;align-items:flex-end">${wc}%<small>${escHtml(acortarNombre(c))}</small></span></div></div>`;
             } catch (e) { return ''; }
         }
         function abrirFicha(clave, desdeEquipo = false) {
@@ -2986,7 +2977,7 @@
                     </div>
                 </div>
                 ${lineasAviso.length ? `<div class="fi-aviso"><i class="fas fa-exclamation-triangle"></i> Cambio en este partido<div style="font-weight:600;margin-top:4px">${lineasAviso.join('<br>')}</div></div>` : ''}
-                ${(sinJugar && p.EquipoLocal && p.EquipoVisitante) ? htmlFrasePartido(p, eq) + htmlCaraACara(p, eq) + htmlPrevisionPartido(p, eq) : ''}
+                ${(sinJugar && p.EquipoLocal && p.EquipoVisitante) ? htmlCaraACara(p, eq) + htmlPrevisionPartido(p, eq) : ''}
                 ${coordMapa ? `<div class="fi-mapa"><iframe title="Mapa del campo" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=${encodeURIComponent(coordMapa)}&z=16&output=embed" tabindex="-1"></iframe><button type="button" class="fi-mapa-tap" aria-label="Abrir el campo en Google Maps" onclick="abrirCampoGoogle(${escHtml(JSON.stringify(coordMapa))})"></button></div>` : ''}
                 <div class="fi-panel">${filas.join('')}</div>
                 ${(urlGrupo || acciones) ? `<div class="fi-actions-sticky">
