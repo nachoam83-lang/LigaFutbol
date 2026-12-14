@@ -254,9 +254,15 @@ def post_solicitar_grupo(req: SolicitudGrupo):
             return {"status": "warning", "mensaje": "Guardado localmente, pero falló en GitHub"}
         return {"status": "ok", "mensaje": "Grupo guardado correctamente"}
 
+def _tg_secreto(tg_token):
+    # Secreto derivado del token del bot: no hace falta ninguna variable nueva en Render.
+    return hashlib.sha256(("webhook|" + (tg_token or "")).encode("utf-8")).hexdigest()[:32]
+
 @app.post("/api/telegram-webhook")
 async def telegram_webhook(request: Request):
     tg_token = os.getenv("TELEGRAM_TOKEN")
+    if request.headers.get("x-telegram-bot-api-secret-token") != _tg_secreto(tg_token):
+        raise HTTPException(status_code=403, detail="No autorizado")
     try:
         data = await request.json()
         if "callback_query" in data:
@@ -303,7 +309,7 @@ def setup_webhook(request: Request):
     host = request.headers.get("host")
     webhook_url = f"https://{host}/api/telegram-webhook"
     
-    url = f"https://api.telegram.org/bot{tg_token}/setWebhook?url={webhook_url}"
+    url = f"https://api.telegram.org/bot{tg_token}/setWebhook?url={webhook_url}&secret_token={_tg_secreto(tg_token)}"
     try:
         res = urllib.request.urlopen(url)
         return {"status": "ok", "webhook_url": webhook_url, "respuesta": json.loads(res.read().decode('utf-8'))}
