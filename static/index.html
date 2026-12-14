@@ -65,6 +65,11 @@
         .pv-pos { width: 42px; height: 42px; border-radius: 50%; background: #fff; color: #1E2630; border: 1px solid var(--border-color); font-weight: 900; display: flex; align-items: center; justify-content: center; font-size: 15px; flex: 0 0 auto; }
         .pv-nom { flex: 1; min-width: 0; } .pv-nom b { display: block; font-size: 14px; color: var(--text-main); } .pv-nom small { color: var(--text-sec); font-size: 11px; }
         .pv-elo { text-align: right; font-weight: 900; font-size: 18px; color: var(--text-main); } .pv-elo small { display: block; color: var(--text-sec); font-size: 9px; font-weight: 700; }
+        .pv-track { display: flex; gap: 3px; margin-top: 10px; }
+        .pv-cell { flex: 1; min-width: 0; text-align: center; }
+        .pv-cell span { display: block; height: 26px; line-height: 26px; border-radius: 7px; background: var(--border-color); color: var(--text-sec); font-size: 11px; font-weight: 800; }
+        .pv-cell.sel span { background: #C9A227; color: #1E2630; font-weight: 900; }
+        .pv-cell small { display: block; margin-top: 2px; font-size: 10px; font-weight: 800; color: var(--text-main); min-height: 12px; }
         .pv-mid { display: flex; gap: 10px; align-items: flex-end; margin-top: 10px; }
         .pv-eb { flex: 1; height: 8px; background: var(--border-color); border-radius: 9px; overflow: hidden; align-self: center; } .pv-eb b { display: block; height: 100%; background: #7C8A98; border-radius: 9px; }
         .pv-dist { display: flex; gap: 2px; align-items: flex-end; height: 48px; width: 120px; } .pv-dist i { flex: 1; background: var(--border-color); border-radius: 2px 2px 0 0; display: block; } .pv-dist i.top { background: #C9A227; }
@@ -4081,7 +4086,10 @@
             cont.innerHTML = `<div class="pv-aviso"><i class="fas fa-circle-info"></i> Previsión orientativa: con pocos partidos jugados el nivel de cada equipo es todavía incierto. Simulación de ${N.toLocaleString('es-ES')} temporadas con los ${pendientes.length} partidos pendientes.</div>` + filas.map(f => {
                 const w = eMax === eMin ? 60 : Math.round(35 + 65 * (f.elo - eMin) / (eMax - eMin));
                 const dm = Math.max(...f.d);
-                const bars = f.d.map((x, k) => `<i class="${k === f.mp ? 'top' : ''}" style="height:${Math.max(2, Math.round(46 * x / dm))}px"></i>`).join('');
+                const orden = f.d.map((x, k) => [x, k]).sort((u, v) => v[0] - u[0]);
+                const sel = new Set(); let acum = 0;
+                for (const [x, k] of orden) { if (sel.size >= 2 && acum >= 0.5) break; sel.add(k); acum += x; if (sel.size >= 3) break; }
+                const track = f.d.map((x, k) => `<div class="pv-cell ${sel.has(k) ? 'sel' : ''}"><span>${k + 1}º</span><small>${sel.has(k) ? Math.round(x * 100) + '%' : ''}</small></div>`).join('');
                 let nx = '';
                 const r = prox[f.t];
                 if (r) {
@@ -4090,8 +4098,8 @@
                     nx = `<div style="margin-top:10px;font-size:11px;color:var(--text-sec)">Próximo: ${escHtml(acortarNombre(rival))}<div style="display:flex;height:8px;border-radius:9px;overflow:hidden;margin:5px 0 3px"><b style="width:${g}%;background:#3E9B6A"></b><b style="width:${pe}%;background:#8A96A3"></b><b style="width:${pp}%;background:#C9A227"></b></div><div style="display:flex;justify-content:space-between;font-size:10px"><span>Gana ${g}%</span><span>Empata ${pe}%</span><span>Rival ${pp}%</span></div></div>`;
                 }
                 const mio = f.t === equipoActual.equipoFavorito;
-                return `<div class="pv-card ${mio ? 'mio' : ''}"><div class="pv-top"><div class="pv-pos">${f.mp + 1}º</div><div class="pv-nom"><b>${escHtml(acortarNombre(f.t))}</b><small>${pts[f.t]} pts · ${pj[f.t]} PJ · ${Math.round(f.d[f.mp] * 100)}% de acabar ${f.mp + 1}º</small></div><div class="pv-elo">${Math.round(f.elo)}<small>ELO</small></div></div><div class="pv-mid"><div class="pv-eb"><b style="width:${w}%"></b></div><div class="pv-dist" title="Probabilidad de acabar del 1º al ${n}º">${bars}</div></div>${nx}</div>`;
-            }).join('') + '<p style="text-align:center;font-size:10.5px;color:var(--text-sec);margin-top:6px">Barra dorada: puesto más probable. Las demás: probabilidad de acabar en cada puesto, del 1º al ' + n + 'º.</p>';
+                return `<div class="pv-card ${mio ? 'mio' : ''}"><div class="pv-top"><div class="pv-pos">${f.mp + 1}º</div><div class="pv-nom"><b>${escHtml(acortarNombre(f.t))}</b><small>${pts[f.t]} pts · ${pj[f.t]} PJ · ${Math.round(f.d[f.mp] * 100)}% de acabar ${f.mp + 1}º</small></div><div class="pv-elo">${Math.round(f.elo)}<small>ELO</small></div></div><div class="pv-track" title="Puestos más probables">${track}</div><div class="pv-mid"><div class="pv-eb"><b style="width:${w}%"></b></div></div>${nx}</div>`;
+            }).join('') + '<p style="text-align:center;font-size:10.5px;color:var(--text-sec);margin-top:6px">Los puestos dorados son los más probables (hasta sumar el 50 %, mínimo dos). El resto son menos probables.</p>';
         }
 
         function renderizarClasificacionUI() {
