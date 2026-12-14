@@ -152,6 +152,58 @@ def resumir(msgs, maximo=6):
     return [{"title": "🔔 Ligas Infantiles", "body": f"Hay {len(msgs)} cambios en tus partidos. Ábrela para verlos.", "tag": "resumen", "url": "/"}]
 
 
+def _jugado(p):
+    return (p.get("ResultadoEquipoLocal") or 0) > 0 or (p.get("ResultadoEquipoVisitante") or 0) > 0 or es_jugado(p.get("EstadoPartido"))
+
+
+def resumen_equipo(eq, liga, canal, ahora):
+    """Mensaje con lo jugado en los últimos 7 días por un equipo, su puesto y el próximo partido (o None)."""
+    nombre = eq.get("n")
+    if eq.get("d") == "4":
+        partidos = [p for p in (canal or {}).get("partidos") or []]
+        tabla = next((t for t in ((canal or {}).get("clasificacion") or {}).values() if any(mismo(f.get("NombreEquipo"), nombre) for f in t)), [])
+    else:
+        clave = clave_equipo(eq)
+        partidos = ((liga or {}).get("resultados") or {}).get(clave) or []
+        tabla = ((liga or {}).get("clasificacion") or {}).get(clave) or []
+    lineas, proximo = [], None
+    for p in sorted(partidos, key=lambda x: str(x.get("FechaHora"))):
+        if not (mismo(nombre, p.get("EquipoLocal")) or mismo(nombre, p.get("EquipoVisitante"))):
+            continue
+        f = parse_fecha(p.get("FechaHora"))
+        if not f:
+            continue
+        if _jugado(p) and 0 <= (ahora - f).days < 7 and f <= ahora:
+            local = mismo(nombre, p.get("EquipoLocal"))
+            gf, gc = (p.get("ResultadoEquipoLocal") or 0), (p.get("ResultadoEquipoVisitante") or 0)
+            if not local:
+                gf, gc = gc, gf
+            rival = p.get("EquipoVisitante") if local else p.get("EquipoLocal")
+            verbo = "Ganó" if gf > gc else "Perdió" if gf < gc else "Empató"
+            lineas.append(f"{verbo} {gf}-{gc} vs {rival}")
+        elif f > ahora and not es_aplazado(p.get("EstadoPartido")) and proximo is None:
+            rival = p.get("EquipoVisitante") if mismo(nombre, p.get("EquipoLocal")) else p.get("EquipoLocal")
+            proximo = f"Próximo: {fecha_txt(p.get('FechaHora'))} vs {rival}"
+    if not lineas:
+        return None
+    fila = next((f for f in tabla if mismo(f.get("NombreEquipo"), nombre)), None)
+    if fila and fila.get("Posicion"):
+        lineas.append(f"Ahora {fila['Posicion']}º con {fila.get('Puntos')} pts")
+    if proximo:
+        lineas.append(proximo)
+    semana = f"{ahora.isocalendar()[0]}-{ahora.isocalendar()[1]}"
+    return {"title": f"📋 Resumen de la semana · {nombre}", "body": " · ".join(lineas), "tag": f"resumen-{semana}-{zlib.crc32(str(nombre).encode())}", "url": "/"}
+
+
+def resumenes_para(sub, liga, canal, ahora):
+    out = []
+    for eq in sub.get("equipos", []):
+        m = resumen_equipo(eq, liga, canal, ahora)
+        if m:
+            out.append(m)
+    return out
+
+
 def pedir(base, clave, ruta, datos=None):
     req = urllib.request.Request(base.rstrip("/") + ruta, method="POST" if datos is not None else "GET",
                                  data=json.dumps(datos).encode() if datos is not None else None,
@@ -189,7 +241,11 @@ def main(argv):
     if not subs:
         return 0
 
-    if prueba:
+    if "--resumen" in argv:
+        liga, canal = cargar("datos_liga.json"), cargar("datos_canal.json")
+        ahora = datetime.now()
+        eventos_por_sub = [(s, resumir(resumenes_para(s, liga, canal, ahora))) for s in subs]
+    elif prueba:
         eventos_por_sub = [(s, [{"title": "🔔 Avisos activados", "body": "Esto es una notificación de prueba de Ligas Infantiles.", "tag": "prueba", "url": "/"}]) for s in subs]
     else:
         carpeta = args[0] if args else "."

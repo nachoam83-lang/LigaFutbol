@@ -1,0 +1,21 @@
+name: Resumen semanal push
+
+on:
+  schedule:
+    - cron: "30 8 * * 1" # lunes 08:30 UTC (09:30 en invierno, 10:30 en verano, hora de Madrid)
+  workflow_dispatch: # También se puede lanzar a mano para probar
+
+jobs:
+  resumen:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v3
+      - name: Enviar resumen de la semana
+        env:
+          PYTHONUNBUFFERED: "1"
+          ECM_WORKER: ${{ secrets.ECM_WORKER }}
+          ECM_WORKER_KEY: ${{ secrets.ECM_WORKER_KEY }}
+          VAPID_PRIVATE: ${{ secrets.VAPID_PRIVATE }}
+        run: |
+          python3 -m venv ~/v && ~/v/bin/pip install -q pywebpush
+          ~/v/bin/python notificar_push.py --resumen
