@@ -184,7 +184,7 @@
         .fi-prev h5 em { font-style: normal; font-weight: 700; text-transform: none; letter-spacing: 0; opacity: .8; }
         .fi-prev-bar { display: flex; height: 10px; border-radius: 99px; overflow: hidden; margin: 9px 0 6px; background: var(--border-color); }
         .fi-prev-bar b { display: block; height: 100%; }
-        .fi-frase { display: flex; align-items: center; gap: 10px; background: var(--card-bg); border: 1px solid var(--border-color); border-left: 4px solid #C9A227; border-radius: 14px; padding: 10px 14px; margin: 12px 16px 0; font-size: 13px; line-height: 1.3; color: var(--text-main); }
+        .fi-frase { display: flex; align-items: center; gap: 10px; background: var(--card-bg); border: 1px solid var(--border-color); box-shadow: inset 4px 0 0 #C9A227; border-radius: 14px; padding: 10px 14px 10px 18px; margin: 12px 16px 0; font-size: 13px; line-height: 1.3; color: var(--text-main); }
         .fi-frase span { font-size: 22px; flex: 0 0 auto; }
         .fi-prev-lg { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 8px; font-size: 12px; font-weight: 800; color: var(--text-main); }
         .fi-prev-lg span { display: flex; flex-direction: column; min-width: 0; }
@@ -4177,6 +4177,7 @@
                 pvFijados[pvClave(r)] = m === 'E' ? 'E' : ((m === 'G') === loc ? 'L' : 'V'); });
             renderizarPrevisionUI();
         }
+        function pvPct(x) { return x <= 0.004 ? '<1%' : x >= 0.996 ? '>99%' : Math.round(x * 100) + '%'; }
         function pvObjetivo(v) { pvObj = v; renderizarPrevisionUI(); }
         function pvReset() { pvFijados = {}; renderizarPrevisionUI(); }
         function pvAlternar(el) { pvAbierto = el.open; }
@@ -4248,18 +4249,18 @@
                     const esc3 = ['G', 'E', 'P'].map(m => { const b = Object.assign({}, pts);
                         mios2.forEach(r => { const loc = r.EquipoLocal === miEq; if (m === 'E') { b[r.EquipoLocal]++; b[r.EquipoVisitante]++; } else if ((m === 'G') === loc) b[r.EquipoLocal] += ptsV; else b[r.EquipoVisitante] += ptsV; });
                         return simular(otros, b)[miEq].slice(0, KOBJ).reduce((a, x) => a + x, 0) / N; });
-                    const pc = x => Math.round(x * 100) + '%';
+                    const pc = pvPct;
                     const filasO = stat.filter(st => st.r.EquipoLocal === miEq || st.r.EquipoVisitante === miEq).map(st => { const loc = st.r.EquipoLocal === miEq, rival = loc ? st.r.EquipoVisitante : st.r.EquipoLocal;
                         const [g, e, pe] = loc ? [st.p[0], st.p[1], st.p[2]] : [st.p[2], st.p[1], st.p[0]];
                         return `<div class="pv-ob-m"><span class="r"><small>J${st.r.NumeroJornada}</small> vs ${escHtml(acortarNombre(rival))}</span><span class="g">Ganar ${pc(g)}</span><span>Empatar ${pc(e)}</span><span class="p">Perder ${pc(pe)}</span></div>`; }).join('');
                     const chips = [['1', '1º'], ['3', 'Podio'], ['M', 'Mitad alta']].map(([v, t]) => `<button type="button" class="${pvObj === v ? 'on' : ''}" onclick="pvObjetivo('${v}')">${t}</button>`).join('');
                     objetivoHtml = `<div class="pv-obj"><div class="pv-obj-h"><b><i class="fas fa-bullseye"></i> ¿Qué necesito?</b><div class="pv-chips">${chips}</div></div><div class="pv-obj-big"><strong>${pc(pAct)}</strong> de probabilidad de ${txtObj} (${escHtml(acortarNombre(miEq))})</div><div class="pv-esc"><div><b>${pc(esc3[0])}</b><small>🏆 si ganas todo</small></div><div><b>${pc(esc3[1])}</b><small>🤝 si empatas todo</small></div><div><b>${pc(esc3[2])}</b><small>😬 si pierdes todo</small></div></div><div class="pv-ob-t">Partido a partido, probabilidad de ${txtObj} según el resultado:</div>${filasO}</div>`;
-                } else objetivoHtml = `<div class="pv-obj"><div class="pv-obj-big"><strong>${Math.round(pAct * 100)}%</strong> de ${txtObj}. A tu equipo ya no le quedan partidos.</div></div>`;
+                } else objetivoHtml = `<div class="pv-obj"><div class="pv-obj-big"><strong>${pvPct(pAct)}</strong> de ${txtObj}. A tu equipo ya no le quedan partidos.</div></div>`;
                 let best = null, bi = 0;
                 stat.forEach(st => { const v = st.c.map((c, o) => c >= 40 ? st.e[o] : null).filter(x => x !== null); if (v.length < 2) return; const imp = Math.max(...v) - Math.min(...v); if (!best || imp > bi) { best = st; bi = imp; } });
                 if (best && bi >= 0.3) {
                     const r = best.r, nom = [acortarNombre(r.EquipoLocal), 'Empate', acortarNombre(r.EquipoVisitante)];
-                    const filasC = [0, 1, 2].filter(o => best.c[o] >= 40).map(o => `<div class="pv-cl-r"><span>${o === 1 ? 'Empate' : 'Gana ' + escHtml(nom[o])}</span><span>tu equipo ~<b>${f1(best.e[o])}º</b></span><span>${Math.round(best.p[o] * 100)}% ${pvObj === '1' ? '1º' : pvObj === '3' ? 'podio' : 'mitad alta'}</span></div>`).join('');
+                    const filasC = [0, 1, 2].filter(o => best.c[o] >= 40).map(o => `<div class="pv-cl-r"><span>${o === 1 ? 'Empate' : 'Gana ' + escHtml(nom[o])}</span><span>tu equipo ~<b>${f1(best.e[o])}º</b></span><span>${pvPct(best.p[o])} ${pvObj === '1' ? '1º' : pvObj === '3' ? 'podio' : 'mitad alta'}</span></div>`).join('');
                     claveHtml = `<div class="pv-clave"><div class="pv-cl-h"><b>⭐ Partido clave</b><small>J${r.NumeroJornada} · ${escHtml(nom[0])} vs ${escHtml(nom[2])}</small></div>${filasC}<div class="pv-ob-t" style="margin-top:6px">Es el partido pendiente que más cambia el puesto final de tu equipo (de ${f1(Math.min(...best.e.filter((x, o) => best.c[o] >= 40)))}º a ${f1(Math.max(...best.e.filter((x, o) => best.c[o] >= 40)))}º de media).</div></div>`;
                 }
             }
