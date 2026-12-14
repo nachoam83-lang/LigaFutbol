@@ -6,9 +6,9 @@
     <title>Ligas Infantiles</title>
     <!-- ═══════════════════════════════════════════════════════════════════ -->
     <!--  #Indice_de_version                                                -->
-    <!--  Versión actual: v1.05.00                                           -->
-    <!--  Fecha: 20/11/2026                                                 -->
-    <!--  Cambios: Nueva interfaz       -->
+    <!--  Versión actual: v1.06.00                                           -->
+    <!--  Fecha: 14/12/2026                                                 -->
+    <!--  Cambios: Incorporación de previsión estadística de partidos      -->
     <!-- ═══════════════════════════════════════════════════════════════════ -->
     <link rel="apple-touch-icon" href="/static/logo.png">
     <link rel="manifest" href="/static/manifest.json">
@@ -967,7 +967,7 @@
             </div>
 
             <div class="text-center pt-6 pb-4">
-                <p onclick="activarHuevodePascuaAdmin()" class="text-[11px] font-bold text-gray-400 uppercase tracking-widest cursor-pointer select-none">v1.05.00</p>
+                <p onclick="activarHuevodePascuaAdmin()" class="text-[11px] font-bold text-gray-400 uppercase tracking-widest cursor-pointer select-none">v1.06.00</p>
                 <p class="text-[11px] text-gray-400 mt-0.5">22/11/2026 · Notificaciones push, modo noche, agenda en mes y transporte por partido</p>
             </div>
         </div>
@@ -2883,6 +2883,7 @@
             const fechaCorta = valida ? `${String(fechaObj.getDate()).padStart(2, '0')}/${String(fechaObj.getMonth() + 1).padStart(2, '0')}/${fechaObj.getFullYear()}` : '';
             const textoWa = `${eq.nombre}: ${p.EquipoLocal} vs ${p.EquipoVisitante}. ${fechaCorta} ${hora}. ${dir}.`;
             const futuro = valida && !sinHora && !pasado && estado !== 'jugado' && estado !== 'aplazado';
+            const sinJugar = valida && !pasado && estado !== 'jugado' && estado !== 'aplazado'; // incluye partidos con fecha pero sin hora asignada
             const urlGrupo = getGrupoEquipo(eq);
             const mostrarNavegacionEquipo = !desdeEquipo && estado !== 'jugado' && !pasado;
             const cMapa = coordsPartido(p, eq, dir);
@@ -2932,7 +2933,7 @@
                     </div>
                 </div>
                 ${lineasAviso.length ? `<div class="fi-aviso"><i class="fas fa-exclamation-triangle"></i> Cambio en este partido<div style="font-weight:600;margin-top:4px">${lineasAviso.join('<br>')}</div></div>` : ''}
-                ${(futuro && estado !== 'aplazado' && p.EquipoLocal && p.EquipoVisitante) ? htmlCaraACara(p, eq) + htmlPrevisionPartido(p, eq) : ''}
+                ${(sinJugar && p.EquipoLocal && p.EquipoVisitante) ? htmlCaraACara(p, eq) + htmlPrevisionPartido(p, eq) : ''}
                 ${coordMapa ? `<div class="fi-mapa"><iframe title="Mapa del campo" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=${encodeURIComponent(coordMapa)}&z=16&output=embed" tabindex="-1"></iframe><button type="button" class="fi-mapa-tap" aria-label="Abrir el campo en Google Maps" onclick="abrirCampoGoogle(${escHtml(JSON.stringify(coordMapa))})"></button></div>` : ''}
                 <div class="fi-panel">${filas.join('')}</div>
                 ${(urlGrupo || acciones) ? `<div class="fi-actions-sticky">
