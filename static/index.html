@@ -2825,7 +2825,7 @@
                 const emp = Math.max(0, 100 - wa - wc);
                 return `<div class="fi-prev" onclick="cerrarFicha(); irAEquipo(${eq.id}, 'prevision')" role="button" aria-label="Ver la previsión completa del grupo"><h5><span><i class="fas fa-chart-line"></i> Previsión</span></h5>
                     <div class="fi-prev-bar"><b style="width:${wa}%;background:#3E9B6A"></b><b style="width:${emp}%;background:#8A96A3"></b><b style="width:${wc}%;background:#C9A227"></b></div>
-                    <div class="fi-prev-lg"><span>${wa}%<small>${escHtml(acortarNombre(a))}</small></span><span style="text-align:center;align-items:center">${emp}%<small>Empate</small></span><span style="text-align:right;align-items:flex-end">${wc}%<small>${escHtml(acortarNombre(c))}</small></span></div>
+                    <div class="fi-prev-lg"><span>${wa}%<small>${escHtml(acortarNombre(a))}</small></span><span style="text-align:center;align-items:center">${emp}%<small>&nbsp;</small></span><span style="text-align:right;align-items:flex-end">${wc}%<small>${escHtml(acortarNombre(c))}</small></span></div>
                     <p>Nivel ${Math.round(elo[a])} · ${Math.round(elo[c])} (ELO), según ${total} partidos jugados del grupo.</p><span class="ir">Ver previsión del grupo <i class="fas fa-chevron-right"></i></span></div>`;
             } catch (e) { return ''; }
         }
