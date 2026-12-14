@@ -1,0 +1,21 @@
+name: Recordatorio de partidos push
+
+on:
+  schedule:
+    - cron: "0 17 * * *" # cada día 17:00 UTC (18:00 en invierno, 19:00 en verano, hora de Madrid)
+  workflow_dispatch: # También se puede lanzar a mano para probar
+
+jobs:
+  recordatorio:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v3
+      - name: Avisar de los partidos de mañana
+        env:
+          PYTHONUNBUFFERED: "1"
+          ECM_WORKER: ${{ secrets.ECM_WORKER }}
+          ECM_WORKER_KEY: ${{ secrets.ECM_WORKER_KEY }}
+          VAPID_PRIVATE: ${{ secrets.VAPID_PRIVATE }}
+        run: |
+          python3 -m venv ~/v && ~/v/bin/pip install -q pywebpush
+          ~/v/bin/python notificar_push.py --recordatorio

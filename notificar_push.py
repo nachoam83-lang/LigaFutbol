@@ -11,7 +11,8 @@ import os
 import sys
 import urllib.request
 import zlib
-from datetime import datetime
+from datetime import datetime, timedelta
+from zoneinfo import ZoneInfo
 
 DIAS = ["lun", "mar", "mié", "jue", "vie", "sáb", "dom"]
 MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"]
@@ -204,6 +205,42 @@ def resumenes_para(sub, liga, canal, ahora):
     return out
 
 
+def recordatorio_equipo(eq, liga, canal, ahora):
+    """Aviso del día antes: partidos de mañana de un equipo (lista de mensajes)."""
+    nombre = eq.get("n")
+    if eq.get("d") == "4":
+        partidos = (canal or {}).get("partidos") or []
+    else:
+        partidos = ((liga or {}).get("resultados") or {}).get(clave_equipo(eq)) or []
+    manana = (ahora + timedelta(days=1)).date()
+    out, vistos = [], set()
+    for p in partidos:
+        if not (mismo(nombre, p.get("EquipoLocal")) or mismo(nombre, p.get("EquipoVisitante"))):
+            continue
+        f = parse_fecha(p.get("FechaHora"))
+        if not f or f.date() != manana or es_aplazado(p.get("EstadoPartido")) or _jugado(p):
+            continue
+        clave = (p.get("EquipoLocal"), p.get("EquipoVisitante"), f.isoformat())
+        if clave in vistos:
+            continue
+        vistos.add(clave)
+        local = mismo(nombre, p.get("EquipoLocal"))
+        rival = p.get("EquipoVisitante") if local else p.get("EquipoLocal")
+        hora = f"{f:%H:%M}" if (f.hour or f.minute) else "hora por confirmar"
+        campo = (p.get("Campo") or "").strip()
+        campo = "" if campo.lower() in ("", "campo") else " · " + campo.title()[:60]
+        out.append({"title": f"⏰ Mañana juega {nombre}", "body": f"{DIAS[f.weekday()].capitalize()} {hora} · {'en casa' if local else 'fuera'} vs {rival}{campo}",
+                    "tag": f"recordatorio-{f:%Y%m%d}-{zlib.crc32(repr(clave).encode())}", "url": "/"})
+    return out
+
+
+def recordatorios_para(sub, liga, canal, ahora):
+    out = []
+    for eq in sub.get("equipos", []):
+        out.extend(recordatorio_equipo(eq, liga, canal, ahora))
+    return out
+
+
 def pedir(base, clave, ruta, datos=None):
     req = urllib.request.Request(base.rstrip("/") + ruta, method="POST" if datos is not None else "GET",
                                  data=json.dumps(datos).encode() if datos is not None else None,
@@ -241,7 +278,11 @@ def main(argv):
     if not subs:
         return 0
 
-    if "--resumen" in argv:
+    if "--recordatorio" in argv:
+        liga, canal = cargar("datos_liga.json"), cargar("datos_canal.json")
+        ahora = datetime.now(ZoneInfo("Europe/Madrid")).replace(tzinfo=None)
+        eventos_por_sub = [(s, resumir(recordatorios_para(s, liga, canal, ahora))) for s in subs]
+    elif "--resumen" in argv:
         liga, canal = cargar("datos_liga.json"), cargar("datos_canal.json")
         ahora = datetime.now()
         eventos_por_sub = [(s, resumir(resumenes_para(s, liga, canal, ahora))) for s in subs]
