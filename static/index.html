@@ -65,8 +65,9 @@
         .pv-pos { width: 42px; height: 42px; border-radius: 50%; background: #fff; color: #1E2630; border: 1px solid var(--border-color); font-weight: 900; display: flex; align-items: center; justify-content: center; font-size: 15px; flex: 0 0 auto; }
         .pv-nom { flex: 1; min-width: 0; } .pv-nom b { display: block; font-size: 14px; color: var(--text-main); } .pv-nom small { color: var(--text-sec); font-size: 11px; }
         .pv-elo { text-align: right; font-weight: 900; font-size: 18px; color: var(--text-main); } .pv-elo small { display: block; color: var(--text-sec); font-size: 9px; font-weight: 700; }
-        .pv-track { display: flex; gap: 3px; margin-top: 10px; }
+        .pv-track { display: flex; gap: 3px; margin-top: 12px; }
         .pv-cell { flex: 1; min-width: 0; text-align: center; }
+        .pv-col { height: 46px; display: flex; align-items: flex-end; margin-bottom: 4px; } .pv-col i { display: block; width: 100%; background: var(--border-color); border-radius: 4px 4px 0 0; } .pv-cell.sel .pv-col i { background: #C9A227; }
         .pv-cell span { display: block; height: 26px; line-height: 26px; border-radius: 7px; background: var(--border-color); color: var(--text-sec); font-size: 11px; font-weight: 800; }
         .pv-cell.sel span { background: #C9A227; color: #1E2630; font-weight: 900; }
         .pv-cell small { display: block; margin-top: 2px; font-size: 10px; font-weight: 800; color: var(--text-main); min-height: 12px; }
@@ -4089,7 +4090,8 @@
                 const orden = f.d.map((x, k) => [x, k]).sort((u, v) => v[0] - u[0]);
                 const sel = new Set(); let acum = 0;
                 for (const [x, k] of orden) { if (sel.size >= 2 && acum >= 0.5) break; sel.add(k); acum += x; if (sel.size >= 3) break; }
-                const track = f.d.map((x, k) => `<div class="pv-cell ${sel.has(k) ? 'sel' : ''}"><span>${k + 1}º</span><small>${sel.has(k) ? Math.round(x * 100) + '%' : ''}</small></div>`).join('');
+                const dmax = Math.max(...f.d);
+                const track = f.d.map((x, k) => `<div class="pv-cell ${sel.has(k) ? 'sel' : ''}"><div class="pv-col"><i style="height:${Math.max(3, Math.round(44 * x / dmax))}px"></i></div><span>${k + 1}º</span><small>${sel.has(k) ? Math.round(x * 100) + '%' : ''}</small></div>`).join('');
                 let nx = '';
                 const r = prox[f.t];
                 if (r) {
