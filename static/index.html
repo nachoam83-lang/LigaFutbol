@@ -56,9 +56,20 @@
         .hide { display: none !important; }
         .tab-active { color: var(--primary-color); border-bottom: 3px solid var(--primary-color); font-weight: bold; }
         .detalle-cabecera { position: sticky; top: 0; }
-        .detalle-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); height: 52px; border-top: 1px solid rgba(255,255,255,.12); background: var(--header-bg); }
-        .detalle-tabs button { display: flex; align-items: center; justify-content: center; gap: 7px; min-width: 0; color: rgba(255,255,255,.72); font-size: 12px; font-weight: 800; border-bottom: 3px solid transparent; padding: 0 4px; }
+        .detalle-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); height: 56px; border-top: 1px solid rgba(255,255,255,.12); background: var(--header-bg); }
+        .detalle-tabs button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-width: 0; color: rgba(255,255,255,.72); font-size: 11px; font-weight: 800; border-bottom: 3px solid transparent; padding: 0 4px; }
         .detalle-tabs button i { font-size: 15px; }
+        .pv-card { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 16px; padding: 12px; margin-bottom: 10px; }
+        .pv-card.mio { border-color: var(--primary-color); box-shadow: 0 0 0 1px var(--primary-color); }
+        .pv-top { display: flex; align-items: center; gap: 10px; }
+        .pv-pos { width: 42px; height: 42px; border-radius: 50%; background: #fff; color: #1E2630; border: 1px solid var(--border-color); font-weight: 900; display: flex; align-items: center; justify-content: center; font-size: 15px; flex: 0 0 auto; }
+        .pv-nom { flex: 1; min-width: 0; } .pv-nom b { display: block; font-size: 14px; color: var(--text-main); } .pv-nom small { color: var(--text-sec); font-size: 11px; }
+        .pv-elo { text-align: right; font-weight: 900; font-size: 18px; color: var(--text-main); } .pv-elo small { display: block; color: var(--text-sec); font-size: 9px; font-weight: 700; }
+        .pv-mid { display: flex; gap: 10px; align-items: flex-end; margin-top: 10px; }
+        .pv-eb { flex: 1; height: 8px; background: var(--border-color); border-radius: 9px; overflow: hidden; align-self: center; } .pv-eb b { display: block; height: 100%; background: #7C8A98; border-radius: 9px; }
+        .pv-dist { display: flex; gap: 2px; align-items: flex-end; height: 48px; width: 120px; } .pv-dist i { flex: 1; background: var(--border-color); border-radius: 2px 2px 0 0; display: block; } .pv-dist i.top { background: #C9A227; }
+        .pv-aviso { background: rgba(201,162,39,.12); border: 1px solid rgba(201,162,39,.45); color: var(--text-main); border-radius: 12px; padding: 9px 12px; font-size: 12px; margin-bottom: 12px; line-height: 1.35; }
+        .fi-prev { cursor: pointer; } .fi-prev .ir { font-size: 10.5px; color: var(--primary-color); font-weight: 800; margin-top: 7px; display: block; }
         .detalle-tabs button.tab-active { color: #fff; border-bottom-color: #fff; }
         .detalle-tabs button:focus-visible { outline: 2px solid #fff; outline-offset: -3px; }
         #screen-detalle { padding-bottom: max(18px, env(safe-area-inset-bottom)); }
@@ -121,6 +132,15 @@
         label > input.peer:checked + div { background-color: #F97316 !important; }
         .cf-bot button#confirmar-si { background: #68737D; color: #fff; }
         .mc-lluvia { display: inline-flex; align-items: center; gap: 3px; color: var(--rain-fg); background: var(--rain-bg); border-radius: 6px; padding: 1px 6px; font-size: 12px; font-weight: 800; }
+        .fi-prev { margin: 12px 16px 0; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--card-bg); }
+        .fi-prev h5 { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; color: var(--text-sec); display: flex; justify-content: space-between; gap: 8px; }
+        .fi-prev h5 em { font-style: normal; font-weight: 700; text-transform: none; letter-spacing: 0; opacity: .8; }
+        .fi-prev-bar { display: flex; height: 10px; border-radius: 99px; overflow: hidden; margin: 9px 0 6px; background: var(--border-color); }
+        .fi-prev-bar b { display: block; height: 100%; }
+        .fi-prev-lg { display: flex; justify-content: space-between; gap: 6px; font-size: 12px; font-weight: 800; color: var(--text-main); }
+        .fi-prev-lg span { display: flex; flex-direction: column; min-width: 0; }
+        .fi-prev-lg small { font-size: 10px; font-weight: 700; color: var(--text-sec); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .fi-prev p { margin-top: 7px; font-size: 10.5px; color: var(--text-sec); }
         .fi-mapa { margin: 12px 16px 0; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: #E4E8EB; height: 180px; }
         .fi-mapa { position: relative; }
         .fi-mapa iframe { width: 100%; height: 100%; border: 0; display: block; pointer-events: none; }
@@ -998,6 +1018,7 @@
                 <button type="button" role="tab" aria-controls="tab-calendario" onclick="cambiarTab('calendario')" id="btn-tab-calendario" class="tab-active"><i class="fas fa-calendar"></i><span>Calendario</span></button>
                 <button type="button" role="tab" aria-controls="tab-resultados" onclick="cambiarTab('resultados')" id="btn-tab-resultados"><i class="fas fa-futbol"></i><span>Resultados</span></button>
                 <button type="button" role="tab" aria-controls="tab-clasificacion" onclick="cambiarTab('clasificacion')" id="btn-tab-clasificacion"><i class="fas fa-list-ol"></i><span>Clasificación</span></button>
+                <button type="button" role="tab" aria-controls="tab-prevision" onclick="cambiarTab('prevision')" id="btn-tab-prevision"><i class="fas fa-chart-line"></i><span>Previsión</span></button>
             </nav>
         </div>
 
@@ -1028,6 +1049,8 @@
             </div>
             <div id="lista-resultados" class="space-y-3"></div>
         </div>
+
+        <div id="tab-prevision" class="hide p-4"><div id="prevision-contenido"></div></div>
 
         <div id="tab-clasificacion" class="hide p-4">
             <div class="w-full mb-4">
@@ -2702,6 +2725,42 @@
             } catch { return previo && typeof previo === 'object' ? previo : null; }
         }
 
+        /* ═══ PREVISIÓN (ELO) ═══ Nivel de cada equipo según los resultados ya jugados del grupo y probabilidad del partido. */
+        function eloGrupo(partidos) {
+            const elo = {}, pj = {};
+            const jug = (partidos || []).filter(r => r && r.EquipoLocal && r.EquipoVisitante && (/disputado|jugado|finalizado/i.test(r.EstadoPartido || '') || r.ResultadoEquipoLocal > 0 || r.ResultadoEquipoVisitante > 0))
+                .sort((a, b) => (a.NumeroJornada - b.NumeroJornada) || String(a.FechaHora).localeCompare(String(b.FechaHora)));
+            jug.forEach(r => {
+                const a = r.EquipoLocal, c = r.EquipoVisitante, ga = r.ResultadoEquipoLocal || 0, gc = r.ResultadoEquipoVisitante || 0;
+                if (elo[a] === undefined) { elo[a] = 1500; pj[a] = 0; } if (elo[c] === undefined) { elo[c] = 1500; pj[c] = 0; }
+                const ea = 1 / (1 + Math.pow(10, (elo[c] - elo[a]) / 400)), s = ga > gc ? 1 : ga < gc ? 0 : 0.5;
+                const k = 24 * (1 + Math.log(1 + Math.abs(ga - gc)) * 0.6);
+                elo[a] += k * (s - ea); elo[c] -= k * (s - ea); pj[a]++; pj[c]++;
+            });
+            return { elo, pj, total: jug.length };
+        }
+        function probPartidoElo(ea_, eb_) {
+            const ea = 1 / (1 + Math.pow(10, (eb_ - ea_) / 400));
+            const pd = 0.22 * (1 - Math.pow(Math.abs(2 * ea - 1), 1.5));
+            let pa = Math.max(0.01, ea - pd / 2), pb = Math.max(0.01, 1 - ea - pd / 2); const s = pa + pb + pd;
+            return [pa / s, pd / s, pb / s];
+        }
+        function htmlPrevisionPartido(p, eq) {
+            try {
+                let cache = null;
+                try { cache = JSON.parse(localStorage.getItem(`cache_res_${eq.id}`) || 'null'); } catch (e) {}
+                if (!Array.isArray(cache)) return '';
+                const { elo, pj, total } = eloGrupo(cache);
+                const a = p.EquipoLocal, c = p.EquipoVisitante;
+                if (elo[a] === undefined || elo[c] === undefined || pj[a] < 2 || pj[c] < 2) return '';
+                const [wa, wd, wc] = probPartidoElo(elo[a], elo[c]).map(x => Math.round(x * 100));
+                const emp = Math.max(0, 100 - wa - wc);
+                return `<div class="fi-prev" onclick="cerrarFicha(); irAEquipo(${eq.id}, 'prevision')" role="button" aria-label="Ver la previsión completa del grupo"><h5><span><i class="fas fa-chart-line"></i> Previsión</span><em>orientativa</em></h5>
+                    <div class="fi-prev-bar"><b style="width:${wa}%;background:#3E9B6A"></b><b style="width:${emp}%;background:#8A96A3"></b><b style="width:${wc}%;background:#C9A227"></b></div>
+                    <div class="fi-prev-lg"><span>${wa}%<small>${escHtml(acortarNombre(a))}</small></span><span style="text-align:center;align-items:center">${emp}%<small>Empate</small></span><span style="text-align:right;align-items:flex-end">${wc}%<small>${escHtml(acortarNombre(c))}</small></span></div>
+                    <p>Nivel ${Math.round(elo[a])} · ${Math.round(elo[c])} (ELO), según ${total} partidos jugados del grupo.</p><span class="ir">Ver previsión del grupo <i class="fas fa-chevron-right"></i></span></div>`;
+            } catch (e) { return ''; }
+        }
         function abrirFicha(clave, desdeEquipo = false) {
             cerrarFiltrosAgenda();
             const f = _fichas[clave];
@@ -2805,6 +2864,7 @@
                     </div>
                 </div>
                 ${lineasAviso.length ? `<div class="fi-aviso"><i class="fas fa-exclamation-triangle"></i> Cambio en este partido<div style="font-weight:600;margin-top:4px">${lineasAviso.join('<br>')}</div></div>` : ''}
+                ${(futuro && estado !== 'aplazado' && p.EquipoLocal && p.EquipoVisitante) ? htmlPrevisionPartido(p, eq) : ''}
                 ${coordMapa ? `<div class="fi-mapa"><iframe title="Mapa del campo" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=${encodeURIComponent(coordMapa)}&z=16&output=embed" tabindex="-1"></iframe><button type="button" class="fi-mapa-tap" aria-label="Abrir el campo en Google Maps" onclick="abrirCampoGoogle(${escHtml(JSON.stringify(coordMapa))})"></button></div>` : ''}
                 <div class="fi-panel">${filas.join('')}</div>
                 ${(urlGrupo || acciones) ? `<div class="fi-actions-sticky">
@@ -3668,6 +3728,7 @@
                     actualizarUIJornadas();
                     if (!document.getElementById('tab-resultados').classList.contains('hide')) renderizarResultadosUI();
                     if (!document.getElementById('tab-clasificacion').classList.contains('hide')) renderizarClasificacionUI();
+                    if (!document.getElementById('tab-prevision').classList.contains('hide')) renderizarPrevisionUI();
                     if (!document.getElementById('tab-calendario').classList.contains('hide')) renderizarCalendarioUI();
                 }, 500);
             } catch (e) { 
@@ -3681,6 +3742,8 @@
             document.getElementById('tab-calendario').classList.add('hide');
             document.getElementById('tab-resultados').classList.add('hide');
             document.getElementById('tab-clasificacion').classList.add('hide');
+            document.getElementById('tab-prevision').classList.add('hide');
+            document.getElementById('btn-tab-prevision').classList.remove('tab-active');
             
             document.getElementById('btn-tab-calendario').classList.remove('tab-active');
             document.getElementById('btn-tab-resultados').classList.remove('tab-active');
@@ -3698,6 +3761,7 @@
             if (tab === 'calendario') renderizarCalendarioUI();
             if (tab === 'resultados') renderizarResultadosUI();
             if (tab === 'clasificacion') renderizarClasificacionUI();
+            if (tab === 'prevision') renderizarPrevisionUI();
         }
 
         function actualizarUIJornadas() {
@@ -3976,6 +4040,58 @@
                 partidos.forEach(p => { contenedor.innerHTML += generarHTMLPartido(p, 'resultados'); });
             }
             // En Resultados no se muestra previsión; mantener este hook vacío evita llamadas duplicadas.
+        }
+
+        function renderizarPrevisionUI() {
+            const cont = document.getElementById('prevision-contenido');
+            if (!cont) return;
+            const partidos = Array.isArray(cacheClasificacionPartidos) ? cacheClasificacionPartidos : (Array.isArray(cacheResultados) ? cacheResultados : []);
+            const esc = {}; (Array.isArray(cacheClasificacion) ? cacheClasificacion : []).forEach(f => { if (f.NombreEquipo) esc[f.NombreEquipo] = f.URLEscudo; });
+            const { elo, pj, total } = eloGrupo(partidos);
+            const equiposN = Object.keys(elo);
+            if (equiposN.length < 3 || total < Math.ceil(equiposN.length / 2)) {
+                cont.innerHTML = '<div class="pv-aviso"><i class="fas fa-chart-line"></i> Todavía no hay partidos jugados suficientes para hacer una previsión fiable. Aparecerá en cuanto se jueguen unas jornadas.</div>';
+                return;
+            }
+            const ptsV = isCanal() ? 3 : 2;
+            const pts = {}; equiposN.forEach(t => pts[t] = 0);
+            const jugado = r => /disputado|jugado|finalizado/i.test(r.EstadoPartido || '') || r.ResultadoEquipoLocal > 0 || r.ResultadoEquipoVisitante > 0;
+            const pend = [];
+            partidos.forEach(r => {
+                if (!r || !r.EquipoLocal || !r.EquipoVisitante || elo[r.EquipoLocal] === undefined || elo[r.EquipoVisitante] === undefined) return;
+                if (jugado(r)) {
+                    const a = r.ResultadoEquipoLocal || 0, c = r.ResultadoEquipoVisitante || 0;
+                    if (a > c) pts[r.EquipoLocal] += ptsV; else if (a < c) pts[r.EquipoVisitante] += ptsV; else { pts[r.EquipoLocal]++; pts[r.EquipoVisitante]++; }
+                } else if (getEstadoPartido(r) === 'pendiente' || getEstadoPartido(r) === 'proximo') pend.push(r);
+            });
+            const pendientes = pend.length ? pend : partidos.filter(r => r && r.EquipoLocal && r.EquipoVisitante && elo[r.EquipoLocal] !== undefined && elo[r.EquipoVisitante] !== undefined && !jugado(r) && getEstadoPartido(r) !== 'aplazado');
+            const N = 4000, n = equiposN.length, dist = {}; equiposN.forEach(t => dist[t] = new Array(n).fill(0));
+            const pr = pendientes.map(r => probPartidoElo(elo[r.EquipoLocal], elo[r.EquipoVisitante]));
+            for (let s = 0; s < N; s++) {
+                const P = Object.assign({}, pts);
+                pendientes.forEach((r, i) => { const x = Math.random(), q = pr[i];
+                    if (x < q[0]) P[r.EquipoLocal] += ptsV; else if (x < q[0] + q[1]) { P[r.EquipoLocal]++; P[r.EquipoVisitante]++; } else P[r.EquipoVisitante] += ptsV; });
+                equiposN.map(t => [t, P[t] + Math.random() * 0.5]).sort((u, v) => v[1] - u[1]).forEach((u, i) => dist[u[0]][i]++);
+            }
+            const eMax = Math.max(...equiposN.map(t => elo[t])), eMin = Math.min(...equiposN.map(t => elo[t]));
+            const filas = equiposN.map(t => { const d = dist[t].map(x => x / N); const mp = d.indexOf(Math.max(...d)); return { t, d, mp, elo: elo[t] }; }).sort((a, b) => b.elo - a.elo);
+            const prox = {};
+            [...pendientes].sort((a, b) => String(a.FechaHora).localeCompare(String(b.FechaHora))).forEach(r => { [r.EquipoLocal, r.EquipoVisitante].forEach(t => { if (!prox[t]) prox[t] = r; }); });
+            const ord = filas.map(f => f.t);
+            cont.innerHTML = `<div class="pv-aviso"><i class="fas fa-circle-info"></i> Previsión orientativa: con pocos partidos jugados el nivel de cada equipo es todavía incierto. Simulación de ${N.toLocaleString('es-ES')} temporadas con los ${pendientes.length} partidos pendientes.</div>` + filas.map(f => {
+                const w = eMax === eMin ? 60 : Math.round(35 + 65 * (f.elo - eMin) / (eMax - eMin));
+                const dm = Math.max(...f.d);
+                const bars = f.d.map((x, k) => `<i class="${k === f.mp ? 'top' : ''}" style="height:${Math.max(2, Math.round(46 * x / dm))}px"></i>`).join('');
+                let nx = '';
+                const r = prox[f.t];
+                if (r) {
+                    const local = r.EquipoLocal === f.t, rival = local ? r.EquipoVisitante : r.EquipoLocal;
+                    const q = probPartidoElo(elo[r.EquipoLocal], elo[r.EquipoVisitante]).map(x => Math.round(x * 100)); const g = local ? q[0] : q[2], pe = Math.max(0, 100 - q[0] - q[2]), pp = local ? q[2] : q[0];
+                    nx = `<div style="margin-top:10px;font-size:11px;color:var(--text-sec)">Próximo: ${escHtml(acortarNombre(rival))}<div style="display:flex;height:8px;border-radius:9px;overflow:hidden;margin:5px 0 3px"><b style="width:${g}%;background:#3E9B6A"></b><b style="width:${pe}%;background:#8A96A3"></b><b style="width:${pp}%;background:#C9A227"></b></div><div style="display:flex;justify-content:space-between;font-size:10px"><span>Gana ${g}%</span><span>Empata ${pe}%</span><span>Rival ${pp}%</span></div></div>`;
+                }
+                const mio = f.t === equipoActual.equipoFavorito;
+                return `<div class="pv-card ${mio ? 'mio' : ''}"><div class="pv-top"><div class="pv-pos">${f.mp + 1}º</div><div class="pv-nom"><b>${escHtml(acortarNombre(f.t))}</b><small>${pts[f.t]} pts · ${pj[f.t]} PJ · ${Math.round(f.d[f.mp] * 100)}% de acabar ${f.mp + 1}º</small></div><div class="pv-elo">${Math.round(f.elo)}<small>ELO</small></div></div><div class="pv-mid"><div class="pv-eb"><b style="width:${w}%"></b></div><div class="pv-dist" title="Probabilidad de acabar del 1º al ${n}º">${bars}</div></div>${nx}</div>`;
+            }).join('') + '<p style="text-align:center;font-size:10.5px;color:var(--text-sec);margin-top:6px">Barra dorada: puesto más probable. Las demás: probabilidad de acabar en cada puesto, del 1º al ' + n + 'º.</p>';
         }
 
         function renderizarClasificacionUI() {
