@@ -65,6 +65,18 @@
         .pv-pos { width: 42px; height: 42px; border-radius: 50%; background: #fff; color: #1E2630; border: 1px solid var(--border-color); font-weight: 900; display: flex; align-items: center; justify-content: center; font-size: 15px; flex: 0 0 auto; }
         .pv-nom { flex: 1; min-width: 0; } .pv-nom b { display: block; font-size: 14px; color: var(--text-main); } .pv-nom small { color: var(--text-sec); font-size: 11px; }
         .pv-elo { text-align: right; font-weight: 900; font-size: 18px; color: var(--text-main); } .pv-elo small { display: block; color: var(--text-sec); font-size: 9px; font-weight: 700; }
+        .pv-sim { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 14px; padding: 10px 12px; margin-bottom: 12px; }
+        .pv-sim summary { cursor: pointer; font-weight: 900; font-size: 14px; color: var(--text-main); display: flex; align-items: center; gap: 8px; list-style: none; min-height: 32px; }
+        .pv-sim summary::-webkit-details-marker { display: none; }
+        .pv-sim summary span { margin-left: auto; font-size: 11px; font-weight: 800; color: var(--text-sec); }
+        .pv-sim p { font-size: 11.5px; color: var(--text-sec); margin: 6px 0 8px; line-height: 1.35; }
+        .pv-sim-fila { display: flex; align-items: center; gap: 8px; padding: 7px 0; border-top: 1px solid var(--border-color); }
+        .pv-sim-fila.mio .pv-sim-eq { color: var(--primary-color); }
+        .pv-sim-eq { flex: 1; min-width: 0; font-size: 12px; font-weight: 800; color: var(--text-main); line-height: 1.25; } .pv-sim-eq small { display: block; font-size: 10px; color: var(--text-sec); font-weight: 700; } .pv-sim-eq em { font-style: normal; color: var(--text-sec); font-weight: 600; }
+        .pv-sim-bt { display: flex; gap: 4px; flex: 0 0 auto; }
+        .pv-sim-bt button { width: 40px; height: 36px; border-radius: 9px; background: var(--bg-color); border: 1px solid var(--border-color); color: var(--text-main); font-weight: 900; font-size: 13px; }
+        .pv-sim-bt button.on { background: #C9A227; border-color: #C9A227; color: #1E2630; }
+        .pv-sim-reset { margin-top: 8px; width: 100%; height: 40px; border-radius: 10px; background: #68737D; color: #fff; font-weight: 800; font-size: 13px; }
         .pv-track { display: flex; gap: 3px; margin-top: 12px; }
         .pv-cell { flex: 1; min-width: 0; text-align: center; }
         .pv-col { height: 46px; display: flex; align-items: flex-end; margin-bottom: 4px; } .pv-col i { display: block; width: 100%; background: var(--border-color); border-radius: 4px 4px 0 0; } .pv-cell.sel .pv-col i { background: #C9A227; }
@@ -4048,11 +4060,23 @@
             // En Resultados no se muestra previsión; mantener este hook vacío evita llamadas duplicadas.
         }
 
+        let pvFijados = {}, pvGrupo = '', pvAbierto = false;
+        function pvClave(r) { return `${r.NumeroJornada}|${r.EquipoLocal}|${r.EquipoVisitante}`; }
+        function pvFijar(i, res) {
+            const r = (window._pvPend || [])[i]; if (!r) return;
+            const k = pvClave(r);
+            if (pvFijados[k] === res) delete pvFijados[k]; else pvFijados[k] = res;
+            renderizarPrevisionUI();
+        }
+        function pvReset() { pvFijados = {}; renderizarPrevisionUI(); }
+        function pvAlternar(el) { pvAbierto = el.open; }
         function renderizarPrevisionUI() {
             const cont = document.getElementById('prevision-contenido');
             if (!cont) return;
             const partidos = Array.isArray(cacheClasificacionPartidos) ? cacheClasificacionPartidos : (Array.isArray(cacheResultados) ? cacheResultados : []);
             const esc = {}; (Array.isArray(cacheClasificacion) ? cacheClasificacion : []).forEach(f => { if (f.NombreEquipo) esc[f.NombreEquipo] = f.URLEscudo; });
+            const grupoId = equipoActual ? `${equipoActual.idDeporte}_${equipoActual.idCompeticion}_${equipoActual.idCategoria}_${equipoActual.idGrupo}` : '';
+            if (grupoId !== pvGrupo) { pvGrupo = grupoId; pvFijados = {}; pvAbierto = false; }
             const { elo, pj, total } = eloGrupo(partidos);
             const equiposN = Object.keys(elo);
             if (equiposN.length < 3 || total < Math.ceil(equiposN.length / 2)) {
@@ -4071,20 +4095,31 @@
                 } else if (getEstadoPartido(r) === 'pendiente' || getEstadoPartido(r) === 'proximo') pend.push(r);
             });
             const pendientes = pend.length ? pend : partidos.filter(r => r && r.EquipoLocal && r.EquipoVisitante && elo[r.EquipoLocal] !== undefined && elo[r.EquipoVisitante] !== undefined && !jugado(r) && getEstadoPartido(r) !== 'aplazado');
+            window._pvPend = [...pendientes].sort((a, c) => (a.NumeroJornada - c.NumeroJornada) || String(a.FechaHora).localeCompare(String(c.FechaHora)));
+            const fijosN = window._pvPend.filter(r => pvFijados[pvClave(r)]).length;
+            const libres = pendientes.filter(r => !pvFijados[pvClave(r)]);
+            window._pvPend.forEach(r => { const f = pvFijados[pvClave(r)]; if (!f) return;
+                if (f === 'L') pts[r.EquipoLocal] += ptsV; else if (f === 'V') pts[r.EquipoVisitante] += ptsV; else { pts[r.EquipoLocal]++; pts[r.EquipoVisitante]++; } });
             const N = 4000, n = equiposN.length, dist = {}; equiposN.forEach(t => dist[t] = new Array(n).fill(0));
-            const pr = pendientes.map(r => probPartidoElo(elo[r.EquipoLocal], elo[r.EquipoVisitante]));
+            const pr = libres.map(r => probPartidoElo(elo[r.EquipoLocal], elo[r.EquipoVisitante]));
             for (let s = 0; s < N; s++) {
                 const P = Object.assign({}, pts);
-                pendientes.forEach((r, i) => { const x = Math.random(), q = pr[i];
+                libres.forEach((r, i) => { const x = Math.random(), q = pr[i];
                     if (x < q[0]) P[r.EquipoLocal] += ptsV; else if (x < q[0] + q[1]) { P[r.EquipoLocal]++; P[r.EquipoVisitante]++; } else P[r.EquipoVisitante] += ptsV; });
                 equiposN.map(t => [t, P[t] + Math.random() * 0.5]).sort((u, v) => v[1] - u[1]).forEach((u, i) => dist[u[0]][i]++);
             }
             const eMax = Math.max(...equiposN.map(t => elo[t])), eMin = Math.min(...equiposN.map(t => elo[t]));
             const filas = equiposN.map(t => { const d = dist[t].map(x => x / N); const mp = d.indexOf(Math.max(...d)); return { t, d, mp, elo: elo[t] }; }).sort((a, b) => b.elo - a.elo);
             const prox = {};
-            [...pendientes].sort((a, b) => String(a.FechaHora).localeCompare(String(b.FechaHora))).forEach(r => { [r.EquipoLocal, r.EquipoVisitante].forEach(t => { if (!prox[t]) prox[t] = r; }); });
+            [...libres].sort((a, b) => String(a.FechaHora).localeCompare(String(b.FechaHora))).forEach(r => { [r.EquipoLocal, r.EquipoVisitante].forEach(t => { if (!prox[t]) prox[t] = r; }); });
             const ord = filas.map(f => f.t);
-            cont.innerHTML = `<div class="pv-aviso"><i class="fas fa-circle-info"></i> Previsión orientativa: con pocos partidos jugados el nivel de cada equipo es todavía incierto. Simulación de ${N.toLocaleString('es-ES')} temporadas con los ${pendientes.length} partidos pendientes.</div>` + filas.map(f => {
+            const miEq = equipoActual.equipoFavorito;
+            const filasSim = window._pvPend.map((r, i) => { const f = pvFijados[pvClave(r)] || '';
+                const btn = (v, t, tit) => `<button type="button" class="${f === v ? 'on' : ''}" onclick="pvFijar(${i}, '${v}')" title="${tit}" aria-pressed="${f === v}">${t}</button>`;
+                const mio = r.EquipoLocal === miEq || r.EquipoVisitante === miEq;
+                return `<div class="pv-sim-fila ${mio ? 'mio' : ''}"><div class="pv-sim-eq"><small>J${r.NumeroJornada}</small>${escHtml(acortarNombre(r.EquipoLocal))} <em>vs</em> ${escHtml(acortarNombre(r.EquipoVisitante))}</div><div class="pv-sim-bt">${btn('L', '1', 'Gana ' + escHtml(acortarNombre(r.EquipoLocal)))}${btn('E', 'X', 'Empate')}${btn('V', '2', 'Gana ' + escHtml(acortarNombre(r.EquipoVisitante)))}</div></div>`; }).join('');
+            const simulador = `<details class="pv-sim" ${pvAbierto ? 'open' : ''} ontoggle="pvAlternar(this)"><summary><i class="fas fa-sliders"></i> Simulador <span>${fijosN ? fijosN + ' fijado' + (fijosN > 1 ? 's' : '') : 'toca 1 · X · 2'}</span></summary><p>Fija el resultado de los partidos que quieras (1 gana el local, X empate, 2 gana el visitante) y la previsión se recalcula. Los demás siguen siendo probabilidades.</p>${filasSim}${fijosN ? '<button type="button" class="pv-sim-reset" onclick="pvReset()"><i class="fas fa-rotate-left"></i> Quitar todo lo fijado</button>' : ''}</details>`;
+            cont.innerHTML = simulador + `<div class="pv-aviso"><i class="fas fa-circle-info"></i> Previsión orientativa: con pocos partidos jugados el nivel de cada equipo es todavía incierto. Simulación de ${N.toLocaleString('es-ES')} temporadas con los ${libres.length} partidos libres${fijosN ? ' y ' + fijosN + ' fijados por ti' : ''}.</div>` + filas.map(f => {
                 const w = eMax === eMin ? 60 : Math.round(35 + 65 * (f.elo - eMin) / (eMax - eMin));
                 const dm = Math.max(...f.d);
                 const orden = f.d.map((x, k) => [x, k]).sort((u, v) => v[0] - u[0]);
