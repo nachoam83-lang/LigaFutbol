@@ -2773,7 +2773,10 @@
         }
 
         /* ═══ PREVISIÓN (ELO) ═══ Nivel de cada equipo según los resultados ya jugados del grupo y probabilidad del partido. */
+        // Canal repite en la jornada 12 los partidos «descolgados»: se quitan los duplicados (mismos equipos y fecha).
+        function pvDedup(arr) { const v = new Set(); return (arr || []).filter(r => { if (!r) return false; const k = r.EquipoLocal + '|' + r.EquipoVisitante + '|' + r.FechaHora; if (v.has(k)) return false; v.add(k); return true; }); }
         function eloGrupo(partidos) {
+            partidos = pvDedup(partidos);
             const elo = {}, pj = {}, hist = {};
             const snap = (t, j) => { const h = hist[t] || (hist[t] = [[0, 1500]]); if (h[h.length - 1][0] === j) h[h.length - 1][1] = elo[t]; else h.push([j, elo[t]]); };
             const jug = (partidos || []).filter(r => r && r.EquipoLocal && r.EquipoVisitante && (/disputado|jugado|finalizado/i.test(r.EstadoPartido || '') || r.ResultadoEquipoLocal > 0 || r.ResultadoEquipoVisitante > 0))
@@ -2793,6 +2796,22 @@
             const pd = 0.22 * (1 - Math.pow(Math.abs(2 * ea - 1), 1.5));
             let pa = Math.max(0.01, ea - pd / 2), pb = Math.max(0.01, 1 - ea - pd / 2); const s = pa + pb + pd;
             return [pa / s, pd / s, pb / s];
+        }
+        function htmlCaraACara(p, eq) {
+            try {
+                let cache = null;
+                try { cache = JSON.parse(localStorage.getItem(`cache_res_${eq.id}`) || 'null'); } catch (e) {}
+                if (!Array.isArray(cache)) return '';
+                const a = p.EquipoLocal, c = p.EquipoVisitante;
+                const jug = r => /disputado|jugado|finalizado/i.test(r.EstadoPartido || '') || r.ResultadoEquipoLocal > 0 || r.ResultadoEquipoVisitante > 0;
+                const prev = pvDedup(cache).filter(r => r.FechaHora !== p.FechaHora && jug(r) && ((r.EquipoLocal === a && r.EquipoVisitante === c) || (r.EquipoLocal === c && r.EquipoVisitante === a)))
+                    .sort((x, y) => String(x.FechaHora).localeCompare(String(y.FechaHora)));
+                if (!prev.length) return '';
+                const filas = prev.map(r => { const ga = r.EquipoLocal === a ? r.ResultadoEquipoLocal : r.ResultadoEquipoVisitante, gc = r.EquipoLocal === a ? r.ResultadoEquipoVisitante : r.ResultadoEquipoLocal;
+                    const col = ga > gc ? '#3E9B6A' : ga < gc ? '#C9A227' : '#8A96A3';
+                    return `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:5px 0;font-size:12px;font-weight:800;color:var(--text-main)"><span style="color:var(--text-sec);font-size:10.5px;min-width:44px">${r.NumeroJornada ? 'J' + r.NumeroJornada : ''}</span><span style="flex:1;text-align:right">${escHtml(acortarNombre(a))}</span><span style="background:${col};color:#fff;border-radius:8px;padding:2px 9px;min-width:54px;text-align:center">${ga} - ${gc}</span><span style="flex:1">${escHtml(acortarNombre(c))}</span></div>`; }).join('');
+                return `<div class="fi-prev" style="cursor:default"><h5><span><i class="fas fa-handshake"></i> Cara a cara</span></h5>${filas}</div>`;
+            } catch (e) { return ''; }
         }
         function htmlPrevisionPartido(p, eq) {
             try {
@@ -2913,7 +2932,7 @@
                     </div>
                 </div>
                 ${lineasAviso.length ? `<div class="fi-aviso"><i class="fas fa-exclamation-triangle"></i> Cambio en este partido<div style="font-weight:600;margin-top:4px">${lineasAviso.join('<br>')}</div></div>` : ''}
-                ${(futuro && estado !== 'aplazado' && p.EquipoLocal && p.EquipoVisitante) ? htmlPrevisionPartido(p, eq) : ''}
+                ${(futuro && estado !== 'aplazado' && p.EquipoLocal && p.EquipoVisitante) ? htmlCaraACara(p, eq) + htmlPrevisionPartido(p, eq) : ''}
                 ${coordMapa ? `<div class="fi-mapa"><iframe title="Mapa del campo" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=${encodeURIComponent(coordMapa)}&z=16&output=embed" tabindex="-1"></iframe><button type="button" class="fi-mapa-tap" aria-label="Abrir el campo en Google Maps" onclick="abrirCampoGoogle(${escHtml(JSON.stringify(coordMapa))})"></button></div>` : ''}
                 <div class="fi-panel">${filas.join('')}</div>
                 ${(urlGrupo || acciones) ? `<div class="fi-actions-sticky">
@@ -4112,7 +4131,7 @@
         function renderizarPrevisionUI() {
             const cont = document.getElementById('prevision-contenido');
             if (!cont) return;
-            const partidos = Array.isArray(cacheClasificacionPartidos) ? cacheClasificacionPartidos : (Array.isArray(cacheResultados) ? cacheResultados : []);
+            const partidos = pvDedup(Array.isArray(cacheClasificacionPartidos) ? cacheClasificacionPartidos : (Array.isArray(cacheResultados) ? cacheResultados : []));
             const esc = {}; (Array.isArray(cacheClasificacion) ? cacheClasificacion : []).forEach(f => { if (f.NombreEquipo) esc[f.NombreEquipo] = f.URLEscudo; });
             const grupoId = equipoActual ? `${equipoActual.idDeporte}_${equipoActual.idCompeticion}_${equipoActual.idCategoria}_${equipoActual.idGrupo}` : '';
             if (grupoId !== pvGrupo) { pvGrupo = grupoId; pvFijados = {}; pvAbierto = false; pvObj = '1'; }
