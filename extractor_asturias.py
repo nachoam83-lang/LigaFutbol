@@ -181,12 +181,24 @@ def procesar_grupo(g, comp_nombre, grupo_id, grupo_nombre, escudos):
 
 
 # ── Escudos: una vez por equipo, desde su página (alt vacío, 80x80). Se guardan en PNG de 96 px ──
+DEPURAR = [0]
+
+
 def datos_de_equipo(slug):
     """Una sola lectura de la página del equipo: escudo (80x80) y estadio/superficie de la sección 'Instalaciones'."""
     h = pedir(f"/equipo/{slug}/")
     texto = limpio(h)
     mc = re.search(r"Estadio:?\s*(.+?)\s+Superficie:?\s*(.+?)(?:\s+Iluminaci|\s+Aforo|$)", texto[(texto.find("Instalaciones") if "Instalaciones" in texto else 0):])
     campo = {"e": mc.group(1).strip()[:80], "s": mc.group(2).strip()[:30]} if mc else {"e": "", "s": ""}
+    if not mc and DEPURAR[0] < 3:   # ayuda para ajustar la lectura si la web cambia
+        DEPURAR[0] += 1
+        for pal in ("Instalaciones", "Estadio", "estadio"):
+            i = h.find(pal)
+            if i >= 0:
+                print(f"  DEBUG {slug} [{pal}]: {re.sub(chr(10), ' ', h[max(0, i - 200):i + 500])}")
+                break
+        else:
+            print(f"  DEBUG {slug}: sin 'Instalaciones' ni 'Estadio' en el HTML ({len(h)} bytes)")
     nombre = ""
     m = re.search(r'class="el-image"[^>]*aspect-ratio: 80 / 80;"[^>]*src="([^"]+)"', h) or re.search(r'property="og:image" content="([^"]+)"', h)
     if m:
@@ -215,11 +227,13 @@ def cargar_json(ruta):
 
 def completar_equipos(slugs, escudos, campos):
     """Visita las páginas de los equipos a los que aún falta escudo o campo (máximo MAX_ESCUDOS_POR_VUELTA por ejecución)."""
-    pendientes = [s for s in sorted(slugs) if s and (s not in escudos or s not in campos)]
+    pendientes = [s for s in sorted(slugs) if s and (s not in escudos or s not in campos or (not campos[s].get("e") and campos[s].get("t", 0) < 2))]
     print(f"🛡️ Equipos por completar: {len(pendientes)} (hoy se miran {min(len(pendientes), MAX_ESCUDOS_POR_VUELTA)})")
     for n, slug in enumerate(pendientes[:MAX_ESCUDOS_POR_VUELTA]):
         try:
+            intentos = campos.get(slug, {}).get("t", 0) + 1
             escudos[slug], campos[slug] = datos_de_equipo(slug)
+            campos[slug]["t"] = intentos
             if n < 3:
                 print(f"  · {slug}: escudo={escudos[slug] or '-'} campo={campos[slug]}")
         except Exception as e:
