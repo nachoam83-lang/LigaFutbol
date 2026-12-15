@@ -693,7 +693,7 @@
 
                 <div class="p-3 bg-gray-50 rounded-lg border border-gray-100">
                     <h4 class="font-bold text-gray-900 mb-1 text-xs">👁️ Ocultar un equipo</h4>
-                    <p class="text-xs text-gray-600">En <b>Mis Equipos</b>, toca el escudo de un equipo para ocultarlo de la agenda sin borrarlo (se ve en gris). Vuelve a tocarlo para mostrarlo. También se pausan sus notificaciones.</p>
+                    <p class="text-xs text-gray-600">En <b>Mis Equipos</b>, toca el escudo de un equipo para ocultarlo de la agenda sin borrarlo (escudo en gris con un ojo tachado). Vuelve a tocarlo para mostrarlo. También se pausan sus notificaciones.</p>
                 </div>
 
                 <div class="p-3 bg-gray-50 rounded-lg border border-gray-100">
@@ -2201,14 +2201,14 @@
                         <button onclick="event.stopPropagation(); moverEquipo(${index}, 1)" class="absolute bottom-2 right-2 bg-black/20 hover:bg-black/40 rounded-full w-8 h-8 flex items-center justify-center text-white transition"><i class="fas fa-arrow-down"></i></button>
 
                         <div class="flex items-center flex-1 cursor-pointer px-10" onclick="abrirEquipoDesdeMenu(${index})">
-                            <div class="w-14 h-14 mr-4 flex-shrink-0 bg-white rounded-full p-1 shadow-sm overflow-hidden border border-white/20 relative" onclick="event.stopPropagation(); alternarOculto(${index})" role="button" aria-label="${eq.oculto ? 'Mostrar' : 'Ocultar'} este equipo en la agenda" title="${eq.oculto ? 'Oculto en la agenda: toca para mostrar' : 'Toca para ocultar en la agenda'}" style="${eq.oculto ? 'filter:grayscale(1);opacity:.55;' : ''}">
+                            <div class="w-14 h-14 mr-4 flex-shrink-0 bg-white rounded-full p-1 shadow-sm overflow-hidden border border-white/20 relative" onclick="event.stopPropagation(); alternarOculto(${index})" role="button" aria-label="${eq.oculto ? 'Mostrar' : 'Ocultar'} este equipo en la agenda" title="${eq.oculto ? 'Oculto: toca para mostrar' : 'Toca para ocultar en la agenda'}" style="${eq.oculto ? 'filter:grayscale(1);opacity:.55;' : ''}">
                                 ${eq.escudoFavorito ? `<img src="${eq.escudoFavorito}" class="escudo-main-img">` : '<i class="fas fa-shield-alt text-gray-400 text-2xl"></i>'}
+                                ${eq.oculto ? '<i class="fas fa-eye-slash" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:22px;color:#374151;filter:none"></i>' : ''}
                             </div>
                             <div class="flex flex-col min-w-0">
                                 <h3 class="font-black text-xl leading-tight truncate uppercase">${eq.nombre}</h3>
                                 <p class="text-xs font-bold text-white/90 uppercase tracking-wider mt-0.5">${deporteNombre}</p>
                                 <p class="text-[11px] font-medium text-white/70 truncate mt-0.5">${categoriaNombre}</p>
-                                ${eq.oculto ? '<p class="text-[11px] font-bold text-white mt-0.5"><i class="fas fa-eye-slash"></i> Oculto en la agenda · toca el escudo</p>' : ''}
                             </div>
                         </div>
                     </div>
