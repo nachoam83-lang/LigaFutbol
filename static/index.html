@@ -295,7 +295,7 @@
         .fi-aviso { background: var(--amber-bg); color: var(--amber-fg); border-radius: 12px; margin: 12px 16px 0; padding: 12px 14px; font-size: 13px; font-weight: 700; }
         .fi-acc { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 12px 16px 0; }
         .fi-acc a, .fi-acc button { min-height: 44px; border-radius: 12px; font-size: 13px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 8px; background: #fff; border: 1px solid var(--line); color: var(--text-main); }
-        .fi-acc .prim { background: var(--primary-color); color: #fff; border-color: var(--primary-color); }
+        .fi-acc .prim { background: #68737D; color: #fff; border-color: #68737D; }
         .fi-acc .wa { background: #25D366; color: #fff; border-color: #25D366; }
 .aj-sec { font-size: 12px; font-weight: 800; letter-spacing: .6px; text-transform: uppercase; color: var(--text-sec); display: flex; align-items: center; gap: 8px; margin: 8px 4px -4px; }
         .aj-sec i { color: var(--primary-color); width: 18px; text-align: center; }
@@ -333,8 +333,9 @@
         .loader-sm { border: 3px solid var(--border-color); border-top: 3px solid var(--primary-color); border-radius: 50%; width: 24px; height: 24px; animation: spin 1s linear infinite; }
         @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
         
-        .btn-primary { background-color: var(--primary-color); color: white; }
-        .btn-primary:active { background-color: #005a5c; }
+        /* Botones comunes a todas las competiciones: gris (como «Guardar cambios» de Ajustes). El color de cada deporte queda para el resto de detalles. */
+        .btn-primary { background-color: #68737D; color: white; }
+        .btn-primary:active { background-color: #565F67; }
         
         .team-select-card { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 10px 5px; border-radius: 10px; background: var(--card-bg); border: 2px solid var(--border-color); cursor: pointer; transition: all 0.2s; }
         .team-select-card.selected { border-color: var(--secondary-color); background-color: rgba(166, 124, 0, 0.1); box-shadow: 0 0 10px rgba(166, 124, 0, 0.4); transform: scale(1.05); }
@@ -593,7 +594,7 @@
         html[data-theme="dark"] .ag-chip.ag-dep[aria-pressed="true"] { border-color: #fff !important; }
         html[data-theme="dark"] .ag-chip:not([aria-pressed="true"]) span { color: var(--text-main); }
         html[data-theme="dark"] .fi-actions-sticky { background: rgba(15,21,27,.96); border-top-color: var(--line); }
-        html[data-theme="dark"] .fi-acc .prim { background: var(--primary-color) !important; color: #fff !important; }
+        html[data-theme="dark"] .fi-acc .prim { background: #68737D !important; color: #fff !important; border-color: #68737D !important; }
         html[data-theme="dark"] .fi-acc .wa, html[data-theme="dark"] .fi-grupo { color: #fff !important; }
         html[data-theme="dark"] .detalle-tabs { background: var(--header-bg); }
         html[data-theme="dark"] .mcard.fav { background: linear-gradient(0deg, rgba(14,148,150,.10), rgba(14,148,150,.10)), var(--card-bg) !important; }
@@ -2019,7 +2020,9 @@
         window.addEventListener('load', () => setTimeout(() => { logPush('app abierta'); repararPush().then(() => syncPush(false)).then(ofrecerPush); }, 3000));
         document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') syncPush(false); });
 
+        function quitarTemaDeporte() { document.body.classList.remove('theme-canal', 'theme-rffm'); }
         function abrirAjustes() {
+            quitarTemaDeporte();
             cerrarFiltrosAgenda();
             document.getElementById('screen-agenda').classList.add('hide');
             document.getElementById('screen-ajustes').classList.remove('hide');
@@ -3488,6 +3491,7 @@
         }
 
         function mostrarFormulario() { 
+            quitarTemaDeporte();
             cerrarFiltrosAgenda();
             document.getElementById('screen-agenda').classList.add('hide'); 
             document.getElementById('screen-ajustes').classList.add('hide');
@@ -3495,7 +3499,8 @@
             document.getElementById('screen-formulario').classList.remove('hide'); 
         }
         
-        function volverInicio() { 
+        function volverInicio() {
+            quitarTemaDeporte(); 
             cerrarFiltrosAgenda();
             document.getElementById('screen-formulario').classList.add('hide'); 
             document.getElementById('screen-ajustes').classList.add('hide');
