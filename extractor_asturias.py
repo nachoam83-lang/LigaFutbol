@@ -217,7 +217,7 @@ UA_WIKI = {"User-Agent": "LigaFutbolPWA/1.0 (https://github.com/nachoam83-lang/L
 WIKI_ESCUDOS = {
     "girona-fc": "Girona FC", "rcd-mallorca": "RCD Mallorca", "burgos-cf": "Burgos CF", "sd-eibar": "SD Eibar",
     "cordoba-cf": "Córdoba CF", "ud-las-palmas": "UD Las Palmas", "real-valladolid-cf": "Real Valladolid", "cd-tenerife": "CD Tenerife",
-    "cd-eldense": "CD Eldense", "cd-leganes": "CD Leganés", "albacete-balompie": "Albacete Balompié", "real-sociedad-b": "Real Sociedad B",
+    "cd-eldense": "CD Eldense", "cd-leganes": "CD Leganés", "albacete-balompie": "Albacete Balompié", "real-sociedad-b": "Real Sociedad",
     "cadiz-cf": "Cádiz CF", "ad-ceuta-fc": "AD Ceuta FC",
 }
 
@@ -245,7 +245,7 @@ def escudo_wikipedia(titulo):
     if not url:
         print(f"  ℹ️ sin imagen: {str(pag)[:160]}")
     print(f"  🔎 {titulo}: {nombre_img or '-'}")
-    if not url or not re.search(r"escudo|logo|crest|badge|shield|emblem|coat|\bcf\b|\bfc\b|\bcd\b|\bud\b", nombre_img, re.I):
+    if not url or not re.search(r"\.(svg|png)", nombre_img, re.I):   # la imagen principal del artículo de un club en Wikipedia es su escudo
         return ""
     time.sleep(2)
     r = requests.get(url, headers=UA_WIKI, timeout=40)
