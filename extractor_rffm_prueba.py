@@ -55,7 +55,7 @@ comps = []
 try:
     comps = r.json() if r is not None and r.status_code == 200 else []
     out["competiciones_n"] = len(comps) if isinstance(comps, list) else None
-    out["competiciones_muestra"] = recorte(comps, 60)
+    out["competiciones_muestra"] = [{k: c.get(k) for k in ("codigo", "nombre", "NombreCategoria", "ptos_ganado", "ptos_empatado", "minutos_juego", "numero_partes")} for c in comps] if isinstance(comps, list) else None
 except Exception as e:
     out["competiciones_muestra"] = f"no JSON: {e}"
 
@@ -93,8 +93,29 @@ if cid and grupo:
         r = pedir(ruta, temporada=TEMPORADA, tipojuego=TIPOJUEGO, competicion=cid, grupo=grupo, jornada="1")
         nd = next_data(r)
         pp = (nd or {}).get("props", {}).get("pageProps") if nd else None
+        GRANDES = {"global", "categories", "notices", "sidebar", "seasons", "gameTypes"}
         out[nombre] = {"hay_next_data": nd is not None, "claves_pageProps": list(pp.keys()) if isinstance(pp, dict) else None,
-                       "muestra": recorte(pp, 4) if pp else None}
+                       "muestra": recorte({k: v for k, v in pp.items() if k not in GRANDES}, 3) if pp else None}
+    for ruta, prm in (("/api/standings", {"idGroup": grupo, "round": ""}), ("/api/group-rounds", {"idGroup": grupo, "fetchBy": "standings"}),
+                      ("/api/results", {"idGroup": grupo, "round": "1"}), ("/api/scorers", {"idGroup": grupo, "idCompetition": cid})):
+        r = pedir(ruta, **prm)
+        try:
+            out[ruta] = recorte(r.json(), 3) if r is not None and r.status_code == 200 else None
+        except Exception as e:
+            out[ruta] = f"no JSON: {e}"
+    # lista completa de competiciones y sus grupos (solo nombres), para ver el volumen de Fútbol 7
+    resumen = []
+    for c in (comps if isinstance(comps, list) else []):
+        if c.get("Activa") != "1":
+            continue
+        rg = pedir("/api/groups", competicion=c.get("codigo"))
+        try:
+            gs = rg.json() if rg is not None and rg.status_code == 200 else []
+        except Exception:
+            gs = []
+        resumen.append({"competicion": c.get("codigo"), "nombre": c.get("nombre"), "grupos": [(g.get("codigo"), g.get("nombre"), g.get("total_equipos"), g.get("total_jornadas")) for g in gs]})
+    out["resumen_f7"] = resumen
+out["peticiones"] = out["peticiones"][:14] + [{"resto_peticiones": len(out["peticiones"]) - 14}]
 txt = json.dumps(out, ensure_ascii=False, indent=1)
 open("datos_rffm_muestra.json", "w", encoding="utf-8").write(txt[:300000])
 print(json.dumps(out["peticiones"], ensure_ascii=False, indent=1))
