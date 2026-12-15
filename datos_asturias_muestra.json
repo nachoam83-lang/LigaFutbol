@@ -1,0 +1,58 @@
+{
+ "peticiones": [
+  {
+   "ruta": "/robots.txt",
+   "estado": 200,
+   "tipo": "text/plain",
+   "bytes": 145,
+   "servidor": "Apache",
+   "enlaces": [],
+   "inicio": "User-agent: Twitterbot\r\nDisallow:\r\n\r\nUser-agent: Googlebot\r\nAllow: /\r\n\r\nUser-agent: Mediapartners-Google\r\nDisallow:\r\n\r\nUser-agent: *\r\nDisallow: /"
+  },
+  {
+   "ruta": "/pnfg/NPcd/NFG_Mov_LstCompeticiones?cod_primaria=&competicion=1&rt=1",
+   "estado": 200,
+   "tipo": null,
+   "bytes": 0,
+   "servidor": "Apache",
+   "enlaces": [],
+   "inicio": ""
+  },
+  {
+   "ruta": "/pnfg/NPcd/NFG_Mov_LstGruposCompeticion?cod_primaria=&buscar=1&codcompeticion=22880347&rt=1",
+   "estado": 200,
+   "tipo": null,
+   "bytes": 0,
+   "servidor": "Apache",
+   "enlaces": [],
+   "inicio": ""
+  },
+  {
+   "ruta": "/pnfg/NPcd/NFG_LstCompeticiones_Vis?NPcd_Page=&cod_primaria=1000123&proxima_vez=1",
+   "estado": 200,
+   "tipo": null,
+   "bytes": 0,
+   "servidor": "Apache",
+   "enlaces": [],
+   "inicio": ""
+  },
+  {
+   "ruta": "/pnfg/NPcd/NFG_VisClasificacion?cod_primaria=1000120&codgrupo=21752238&codcompeticion=9946996",
+   "estado": 200,
+   "tipo": null,
+   "bytes": 0,
+   "servidor": "Apache",
+   "enlaces": [],
+   "inicio": ""
+  },
+  {
+   "ruta": "/pnfg/NPcd/NFG_CmpJornada?cod_primaria=1000120&CodCompeticion=22191385&CodGrupo=22345308&CodTemporada=21&cod_agrupacion=1&CodJornada=1&Sch_Tipo_Juego=1",
+   "estado": 200,
+   "tipo": null,
+   "bytes": 0,
+   "servidor": "Apache",
+   "enlaces": [],
+   "inicio": ""
+  }
+ ]
+}
