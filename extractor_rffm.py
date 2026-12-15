@@ -23,6 +23,7 @@ from datetime import date, datetime
 import requests
 
 BASE = "https://www.rffm.es"
+APPWEB = "https://appweb.rffm.es"   # host de las imágenes (la propia RFFM lo indica en /api/results → "host")
 UA = {"User-Agent": "Mozilla/5.0 (compatible; LigaFutbol; uso personal, pocas peticiones)", "Accept-Language": "es-ES,es;q=0.9"}
 TIPOJUEGO = "2"          # Fútbol-7
 ID_DEPORTE = "5"         # id interno de la app para "Fútbol 7 (RFFM)"
@@ -103,10 +104,13 @@ def bajar_escudos(urls, maximo=80):
             break
         try:
             time.sleep(0.5)
-            r = SESION.get(u, timeout=30, headers={"Referer": BASE + "/", "Accept": "image/avif,image/webp,image/png,image/*;q=0.8,*/*;q=0.5",
-                                                   "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"})
-            if r.status_code != 200 or not r.headers.get("content-type", "").startswith("image/"):
-                raise RuntimeError(f"HTTP {r.status_code} {r.headers.get('content-type')} · {r.text[:120]!r}")
+            # Las imágenes no están en www.rffm.es (ahí responde la web con una página): la RFFM las sirve desde appweb.rffm.es
+            for origen in (APPWEB, BASE):
+                r = SESION.get(origen + u[len(BASE):], timeout=30, headers={"Referer": BASE + "/", "Accept": "image/avif,image/webp,image/png,image/*;q=0.8,*/*;q=0.5"})
+                if r.status_code == 200 and r.headers.get("content-type", "").startswith("image/"):
+                    break
+            else:
+                raise RuntimeError(f"HTTP {r.status_code} {r.headers.get('content-type')} · {r.text[:100]!r}")
             im = Image.open(io.BytesIO(r.content)).convert("RGBA")
             im.thumbnail((96, 96))
             im.save(ruta, "PNG", optimize=True)
