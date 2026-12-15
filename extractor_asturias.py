@@ -211,6 +211,41 @@ def datos_de_equipo(slug):
     return nombre, campo
 
 
+# Equipos de Segunda División cuya página en futbolasturiano.es no trae escudo: se toma de Wikipedia (imagen principal del artículo del club).
+WIKI_ESCUDOS = {
+    "girona-fc": "Girona Fútbol Club", "rcd-mallorca": "Real Club Deportivo Mallorca", "burgos-cf": "Burgos Club de Fútbol",
+    "sd-eibar": "Sociedad Deportiva Eibar", "cordoba-cf": "Córdoba Club de Fútbol", "ud-las-palmas": "Unión Deportiva Las Palmas",
+    "real-valladolid-cf": "Real Valladolid Club de Fútbol", "cd-tenerife": "Club Deportivo Tenerife", "cd-eldense": "Club Deportivo Eldense",
+    "cd-leganes": "Club Deportivo Leganés", "albacete-balompie": "Albacete Balompié", "real-sociedad-b": "Real Sociedad de Fútbol B",
+    "cadiz-cf": "Cádiz Club de Fútbol", "ad-ceuta-fc": "Agrupación Deportiva Ceuta Fútbol Club",
+}
+
+
+def escudo_wikipedia(titulo):
+    """Devuelve el nombre de archivo del escudo bajado de Wikipedia, o '' si la imagen principal no parece un escudo."""
+    r = requests.get("https://es.wikipedia.org/w/api.php", headers=UA, timeout=40, params={
+        "action": "query", "format": "json", "redirects": 1, "titles": titulo,
+        "prop": "pageimages", "piprop": "thumbnail|name", "pithumbsize": 256})
+    pag = next(iter(r.json()["query"]["pages"].values()))
+    nombre_img, url = pag.get("pageimage", ""), (pag.get("thumbnail") or {}).get("source", "")
+    print(f"  🔎 {titulo}: {nombre_img or '-'}")
+    if not url or not re.search(r"escudo|logo|crest|badge|shield|emblem|coat|\bcf\b|\bfc\b|\bcd\b|\bud\b", nombre_img, re.I):
+        return ""
+    time.sleep(1)
+    r = requests.get(url, headers=UA, timeout=40)
+    if r.status_code != 200 or not r.headers.get("content-type", "").startswith("image/"):
+        return ""
+    from PIL import Image
+    im = Image.open(io.BytesIO(r.content))
+    im.seek(0)
+    im = im.convert("RGBA")
+    im.thumbnail((96, 96))
+    os.makedirs(DIR_ESC, exist_ok=True)
+    nombre = hashlib.sha1(url.encode("utf-8")).hexdigest()[:16] + ".png"
+    im.save(os.path.join(DIR_ESC, nombre), "PNG")
+    return nombre
+
+
 def cargar_json(ruta):
     try:
         with open(ruta, encoding="utf-8") as f:
@@ -303,6 +338,12 @@ def main():
     # Escudos: se resuelven los que faltan y se vuelve a pintar la URL en lo ya extraído
     try:
         completar_equipos(slugs, escudos, campos)
+        for slug, titulo in WIKI_ESCUDOS.items():
+            if slug in slugs and not escudos.get(slug):
+                try:
+                    escudos[slug] = escudo_wikipedia(titulo)
+                except Exception as e:
+                    print(f"  ⚠️ wiki {slug}: {str(e)[:120]}")
         with open(ARCH_ESC, "w", encoding="utf-8") as f:
             json.dump(escudos, f, ensure_ascii=False, indent=0, sort_keys=True)
         with open(ARCH_CAMPOS, "w", encoding="utf-8") as f:
