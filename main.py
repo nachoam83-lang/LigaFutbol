@@ -601,9 +601,21 @@ def _esc_rffm(url):
     if not url.startswith(_RFFM_ESC_BASE): return ""
     return "/rffm-escudo/" + hashlib.sha1(url.split("?")[0].encode("utf-8")).hexdigest()[:16] + ".png"
 
+_RE_COD_CAMPO = re.compile(r"\s*\((?:[A-Z]{1,3})\)")
+
+def _campo_rffm(nombre):
+    """La RFFM solo da el nombre del campo ('EL PARDO - MINGORRUBIO (HA)(HA)'): se limpia y se acota a Madrid para que el mapa no lo busque en otro país."""
+    n = _RE_COD_CAMPO.sub("", nombre or "")
+    return re.sub(r"\s+", " ", n.replace(" - ", ", ")).strip(" ,")
+
 def _reescribir_escudos(obj):
     if isinstance(obj, list): return [_reescribir_escudos(x) for x in obj]
     if isinstance(obj, dict):
+        if isinstance(obj.get("CampoJuego"), dict) and "Campo" in obj and "IdEquipoLocal" in obj:
+            obj = dict(obj)
+            c = _campo_rffm(obj.get("Campo"))
+            obj["Campo"] = c
+            obj["CampoJuego"] = {"Nombre": c, "Direccion": c, "CP": "", "Municipio": "Madrid, España" if c else ""}
         return {k: (_esc_rffm(v) if k.startswith("URLEscudo") or k == "e" else _reescribir_escudos(v)) for k, v in obj.items()}
     return obj
 
