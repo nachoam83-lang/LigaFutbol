@@ -1,10 +1,14 @@
 """Fútbol Asturias (deporte "6"): lee futbolasturiano.es (su robots.txt lo permite) y escribe datos_asturias.json con el mismo formato que ECM.
-Fase 1: 1ª Asturfútbol (un grupo). Pocas peticiones y con pausa. Uso: python extractor_asturias.py"""
+Competiciones: Segunda, 1ª/2ª/3ª RFEF y 1ª/2ª/3ª Asturfútbol (varios grupos por página). Escudos: se leen de la página de cada equipo una sola vez
+y se guardan reducidos en static/escudos/ast/. Pocas peticiones y con pausa. Uso: python extractor_asturias.py"""
 import html as _html
 import json
 import re
 import sys
 import time
+import hashlib
+import io
+import os
 import traceback
 import zlib
 from datetime import datetime
@@ -16,8 +20,19 @@ UA = {"User-Agent": "Mozilla/5.0 (compatible; LigaFutbol; uso personal, pocas pe
 ID_DEPORTE = "6"
 ARCH = "datos_asturias.json"
 MAX_GOLEADORES = 40
-# (id competición, nombre, ruta, id grupo, nombre grupo)
-COMPETICIONES = [(70001, "1ª Asturfútbol", "/categoria/1asturfutbol/", 1, "Grupo único")]
+DIR_ESC = "static/escudos/ast"
+ARCH_ESC = "datos_asturias_escudos.json"   # slug del equipo -> nombre del archivo de su escudo ("" si no tiene)
+MAX_ESCUDOS_POR_VUELTA = 60                # límite de páginas de equipo por ejecución (se completa en las siguientes)
+# (id competición, nombre, ruta). De mejor a peor nivel. Cada página puede traer varios grupos.
+COMPETICIONES = [
+    (70007, "Segunda División", "/categoria/segunda/"),
+    (70006, "Primera RFEF", "/categoria/primera-rfef/"),
+    (70005, "Segunda RFEF", "/categoria/2rfef/"),
+    (70004, "Tercera RFEF", "/categoria/3rfef/"),
+    (70001, "1ª Asturfútbol", "/categoria/1asturfutbol/"),
+    (70002, "2ª Asturfútbol", "/categoria/2asturfutbol/"),
+    (70003, "3ª Asturfútbol", "/categoria/3asturfutbol/"),
+]
 MESES = {"Ene": 1, "Feb": 2, "Mar": 3, "Abr": 4, "May": 5, "Jun": 6, "Jul": 7, "Ago": 8, "Sep": 9, "Oct": 10, "Nov": 11, "Dic": 12}
 
 
@@ -44,11 +59,29 @@ def pedir(ruta):
     return r.text
 
 
-def secciones(h):
+def esc_url(slug, escudos):
+    f = escudos.get(slug or "", "")
+    return f"/ast-escudo/{f}" if f else ""
+
+
+def grupos_pagina(h):
+    """Una página puede traer varios grupos: cada 'fal-inicio' abre uno (con su calendario y goleadores). Devuelve [(nombre del grupo, secciones)]."""
     h = re.sub(r"<(script|style|svg|noscript)\b.*?</\1>", "", h, flags=re.S | re.I)
     h = re.sub(r"\s+", " ", h)
     marcas = sorted((m.start(), m.group(1)) for m in re.finditer(r'id="(fal-[a-z0-9_-]+)"', h))
-    return {k: h[p:(marcas[i + 1][0] if i + 1 < len(marcas) else len(h))] for i, (p, k) in enumerate(marcas)}
+    grupos = []
+    for i, (pos, k) in enumerate(marcas):
+        fin = marcas[i + 1][0] if i + 1 < len(marcas) else len(h)
+        if k == "fal-inicio":
+            grupos.append({"fal-inicio": h[pos:fin]})
+        elif grupos:
+            grupos[-1][k] = h[pos:fin]
+    out = []
+    for g in grupos:
+        cap = limpio((re.search(r'sp-table-caption">(.*?)</h', g["fal-inicio"], flags=re.S) or [0, ""])[1])
+        m = re.search(r"[–-]\s*(Grupo\s*\d+)", cap, flags=re.I)
+        out.append((m.group(1).title() if m else "Grupo único", g, cap))
+    return out
 
 
 def temporada_inicio(sec_inicio):
@@ -56,20 +89,21 @@ def temporada_inicio(sec_inicio):
     return int(m.group(1)) if m else (datetime.now().year if datetime.now().month >= 7 else datetime.now().year - 1)
 
 
-def clasificacion(sec):
+def clasificacion(sec, escudos):
     filas = []
     for tr in re.findall(r'<tr class="(?:odd|even)[^"]*">(.*?)</tr>', sec, flags=re.S):
         c = {k: v for k, v in re.findall(r'<td class="data-(\w+)"[^>]*>(.*?)</td>', tr, flags=re.S)}
         if "name" not in c:
             continue
-        filas.append({"NombreEquipo": limpio(c["name"]), "URLEscudo": "", "Posicion": num(limpio(c.get("rank"))),
+        slug = (re.search(r"/equipo/([^/\"]+)/", c["name"]) or [0, ""])[1]
+        filas.append({"NombreEquipo": limpio(c["name"]), "URLEscudo": esc_url(slug, escudos), "Slug": slug, "Posicion": num(limpio(c.get("rank"))),
                       "Puntos": num(limpio(c.get("pts"))), "Jugados": num(limpio(c.get("p"))), "PJ": num(limpio(c.get("p"))),
                       "PG": num(limpio(c.get("w"))), "PE": num(limpio(c.get("d"))), "PP": num(limpio(c.get("l"))),
                       "GF": num(limpio(c.get("f"))), "GC": num(limpio(c.get("a")))})
     return filas
 
 
-def calendario_partidos(sec, anio0, comp_nombre, grupo_id, grupo_nombre):
+def calendario_partidos(sec, anio0, comp_nombre, grupo_id, grupo_nombre, escudos):
     """Partidos de 'Todas las jornadas'. Las fechas vienen sin año: de agosto a diciembre es el año de inicio de temporada; de enero a julio, el siguiente."""
     i = sec.find('data-subpanel="todas"')
     cuerpo = sec[i:] if i >= 0 else sec
@@ -101,8 +135,8 @@ def calendario_partidos(sec, anio0, comp_nombre, grupo_id, grupo_nombre):
                 "Id": ident(mc.group(1) if mc else f"{loc.group(1)}-{vis.group(1)}-{nj}"), "IdCategoria": 0, "IdJornada": nj, "IdGrupo": grupo_id,
                 "EstadoPartido": "Disputado sin Incidencias" if cerrado else "Pendiente de Jugar",
                 "Campo": "", "CampoJuego": {"Nombre": "", "Direccion": "", "CP": "", "Municipio": ""},
-                "IdEquipoLocal": ident(loc.group(1)), "EquipoLocal": nl, "URLEscudoEquipoLocal": "",
-                "IdEquipoVisitante": ident(vis.group(1)), "EquipoVisitante": nv, "URLEscudoEquipoVisitante": "",
+                "IdEquipoLocal": ident(loc.group(1)), "EquipoLocal": nl, "URLEscudoEquipoLocal": esc_url(loc.group(1), escudos), "SlugLocal": loc.group(1),
+                "IdEquipoVisitante": ident(vis.group(1)), "EquipoVisitante": nv, "URLEscudoEquipoVisitante": esc_url(vis.group(1), escudos), "SlugVisitante": vis.group(1),
                 "FechaHora": fh, "ResultadoEquipoLocal": gl, "ResultadoEquipoVisitante": gv,
                 "FechaJornada": fh[:10] + "T00:00:00", "Competicion": comp_nombre, "Grupo": grupo_nombre,
                 "NumeroJornada": nj, "Cerrado": cerrado})
@@ -134,15 +168,56 @@ def armar_calendario(partidos):
             "next": con(jornadas[idx + 1]) if idx + 1 < len(jornadas) else None, "jornadas": jornadas}
 
 
-def procesar(h, comp_id, comp_nombre, grupo_id, grupo_nombre):
-    s = secciones(h)
-    if "fal-inicio" not in s or "fal-calendario" not in s:
-        raise RuntimeError("la página no tiene las secciones esperadas (¿cambió la web?)")
-    clasif = clasificacion(s["fal-inicio"])
-    partidos = calendario_partidos(s["fal-calendario"], temporada_inicio(s["fal-inicio"]), comp_nombre, grupo_id, grupo_nombre)
+def procesar_grupo(g, comp_nombre, grupo_id, grupo_nombre, escudos):
+    if "fal-calendario" not in g:
+        raise RuntimeError("falta el calendario")
+    clasif = clasificacion(g["fal-inicio"], escudos)
+    partidos = calendario_partidos(g["fal-calendario"], temporada_inicio(g["fal-inicio"]), comp_nombre, grupo_id, grupo_nombre, escudos)
     if len(clasif) < 4 or len(partidos) < 4:
         raise RuntimeError(f"datos insuficientes (clasificación {len(clasif)}, partidos {len(partidos)})")
-    return clasif, partidos, goleadores(s.get("fal-goleadores", ""))
+    return clasif, partidos, goleadores(g.get("fal-goleadores", ""))
+
+
+# ── Escudos: una vez por equipo, desde su página (alt vacío, 80x80). Se guardan en PNG de 96 px ──
+def cargar_escudos():
+    try:
+        with open(ARCH_ESC, encoding="utf-8") as f:
+            return json.load(f)
+    except Exception:
+        return {}
+
+
+def escudo_de_equipo(slug):
+    h = pedir(f"/equipo/{slug}/")
+    m = re.search(r'class="el-image"[^>]*aspect-ratio: 80 / 80;"[^>]*src="([^"]+)"', h) or re.search(r'property="og:image" content="([^"]+)"', h)
+    if not m:
+        return ""
+    url = _html.unescape(m.group(1)).split("?")[0]
+    time.sleep(1)
+    r = requests.get(url, headers=UA, timeout=40)
+    if r.status_code != 200 or not r.headers.get("content-type", "").startswith("image/"):
+        return ""
+    from PIL import Image
+    im = Image.open(io.BytesIO(r.content))
+    im.seek(0)
+    im = im.convert("RGBA")
+    im.thumbnail((96, 96))
+    os.makedirs(DIR_ESC, exist_ok=True)
+    nombre = hashlib.sha1(url.encode("utf-8")).hexdigest()[:16] + ".png"
+    im.save(os.path.join(DIR_ESC, nombre), "PNG")
+    return nombre
+
+
+def completar_escudos(slugs, escudos):
+    """Visita las páginas de los equipos que aún no tienen escudo resuelto (máximo MAX_ESCUDOS_POR_VUELTA por ejecución)."""
+    pendientes = [s for s in sorted(slugs) if s and s not in escudos]
+    print(f"🛡️ Equipos sin escudo resuelto: {len(pendientes)} (hoy se miran {min(len(pendientes), MAX_ESCUDOS_POR_VUELTA)})")
+    for slug in pendientes[:MAX_ESCUDOS_POR_VUELTA]:
+        try:
+            escudos[slug] = escudo_de_equipo(slug)
+        except Exception as e:
+            print(f"  ⚠️ escudo {slug}: {str(e)[:120]}")
+    return len(pendientes) > MAX_ESCUDOS_POR_VUELTA
 
 
 def main():
@@ -152,38 +227,96 @@ def main():
             previo = json.load(f)
     except Exception:
         pass
+    escudos = cargar_escudos()
     out = {"generado": datetime.now().isoformat(timespec="seconds"), "competiciones": [], "equipos": {},
            "calendario": {}, "resultados": {}, "clasificacion": {}, "goleadores": {}}
     fallos = 0
-    for comp_id, comp_nombre, ruta, grupo_id, grupo_nombre in COMPETICIONES:
-        clave = f"{ID_DEPORTE}_{comp_id}_0_{grupo_id}"
+    slugs = set()
+    paginas = {}
+    for comp_id, comp_nombre, ruta in COMPETICIONES:
         try:
-            clasif, partidos, gol = procesar(pedir(ruta), comp_id, comp_nombre, grupo_id, grupo_nombre)
-            out["calendario"][clave], out["resultados"][clave] = armar_calendario(partidos), partidos
-            out["clasificacion"][clave], out["goleadores"][clave] = clasif, gol
-            out["equipos"][str(grupo_id)] = [{"n": c["NombreEquipo"], "e": ""} for c in clasif]
-            out["competiciones"].append({"Id": comp_id, "IdCategoria": 0, "Nombre": comp_nombre, "Grupos": [{"Id": grupo_id, "Nombre": grupo_nombre}]})
-            print(f"✔ {clave}: {len(partidos)} partidos, {len(clasif)} equipos, {len(gol)} goleadores")
+            paginas[comp_id] = grupos_pagina(pedir(ruta))
         except Exception as e:
+            paginas[comp_id] = None
+            print(f"⚠️ {comp_nombre}: {e}")
+    for comp_id, comp_nombre, ruta in COMPETICIONES:
+        grupos = paginas.get(comp_id)
+        comp = {"Id": comp_id, "IdCategoria": 0, "Nombre": comp_nombre, "Grupos": []}
+        if grupos is None:   # la página falló: se conserva lo último bueno
             fallos += 1
-            print(f"⚠️ {clave}: {e}\n" + "".join(traceback.format_exc().splitlines(keepends=True)[-5:]))
-            for k in ("calendario", "resultados", "clasificacion", "goleadores"):
-                if clave in previo.get(k, {}):
-                    out[k][clave] = previo[k][clave]
-            if str(grupo_id) in previo.get("equipos", {}):
-                out["equipos"][str(grupo_id)] = previo["equipos"][str(grupo_id)]
-            out["competiciones"] = previo.get("competiciones", [])
-    if fallos == len(COMPETICIONES) and not out["resultados"]:
+            ant = next((c for c in previo.get("competiciones", []) if c["Id"] == comp_id), None)
+            if ant:
+                out["competiciones"].append(ant)
+                for g in ant.get("Grupos", []):
+                    clave = f"{ID_DEPORTE}_{comp_id}_0_{g['Id']}"
+                    for k in ("calendario", "resultados", "clasificacion", "goleadores"):
+                        if clave in previo.get(k, {}):
+                            out[k][clave] = previo[k][clave]
+                    if str(g["Id"]) in previo.get("equipos", {}):
+                        out["equipos"][str(g["Id"])] = previo["equipos"][str(g["Id"])]
+            continue
+        for n, (nombre_g, sec, cap) in enumerate(grupos, 1):
+            gid = comp_id * 10 + n
+            clave = f"{ID_DEPORTE}_{comp_id}_0_{gid}"
+            try:
+                clasif, partidos, gol = procesar_grupo(sec, comp_nombre, gid, nombre_g, escudos)
+                for c in clasif:
+                    slugs.add(c["Slug"])
+                out["calendario"][clave], out["resultados"][clave] = armar_calendario(partidos), partidos
+                out["clasificacion"][clave], out["goleadores"][clave] = clasif, gol
+                out["equipos"][str(gid)] = [{"n": c["NombreEquipo"], "e": c["URLEscudo"]} for c in clasif]
+                comp["Grupos"].append({"Id": gid, "Nombre": nombre_g})
+                print(f"✔ {clave} ({cap}): {len(partidos)} partidos, {len(clasif)} equipos, {len(gol)} goleadores")
+            except Exception as e:
+                fallos += 1
+                print(f"⚠️ {clave}: {e}\n" + "".join(traceback.format_exc().splitlines(keepends=True)[-4:]))
+                for k in ("calendario", "resultados", "clasificacion", "goleadores"):
+                    if clave in previo.get(k, {}):
+                        out[k][clave] = previo[k][clave]
+                if str(gid) in previo.get("equipos", {}):
+                    out["equipos"][str(gid)] = previo["equipos"][str(gid)]
+                comp["Grupos"].append({"Id": gid, "Nombre": nombre_g})
+        out["competiciones"].append(comp)
+    if not out["resultados"]:
         print("❌ Todo falló; no se sobrescribe el archivo.")
         return 1
+    # Escudos: se resuelven los que faltan y se vuelve a pintar la URL en lo ya extraído
+    try:
+        quedan = completar_escudos(slugs, escudos)
+        with open(ARCH_ESC, "w", encoding="utf-8") as f:
+            json.dump(escudos, f, ensure_ascii=False, indent=0, sort_keys=True)
+        for clave, filas in out["clasificacion"].items():
+            for c in filas:
+                if c.get("Slug") is not None:
+                    c["URLEscudo"] = esc_url(c["Slug"], escudos)
+        for clave, lista in out["resultados"].items():
+            for p in lista:
+                p["URLEscudoEquipoLocal"] = esc_url(p.get("SlugLocal"), escudos)
+                p["URLEscudoEquipoVisitante"] = esc_url(p.get("SlugVisitante"), escudos)
+        for gid, lista in out["equipos"].items():
+            for e in lista:
+                e["e"] = esc_url_por_nombre(e["n"], next((f for k, f in out["clasificacion"].items() if k.endswith("_" + gid)), []), escudos)
+        for k in out["calendario"]:   # el calendario resumido lleva copias de los partidos
+            res = out["resultados"].get(k, [])
+            if res:
+                out["calendario"][k] = armar_calendario(res)
+    except Exception as e:
+        print(f"⚠️ escudos: {e}")
     clave_cmp = lambda d: json.dumps({k: v for k, v in d.items() if k != "generado"}, ensure_ascii=False, separators=(",", ":"))
     if clave_cmp(out) == clave_cmp(previo):
         print("ℹ️ Sin cambios.")
         return 0
     with open(ARCH, "w", encoding="utf-8") as f:
         f.write(json.dumps(out, ensure_ascii=False, separators=(",", ":")))
-    print(f"✅ {ARCH} escrito")
+    print(f"✅ {ARCH} escrito ({len(out['resultados'])} grupos)")
     return 0
+
+
+def esc_url_por_nombre(nombre, clasif, escudos):
+    for c in clasif:
+        if c["NombreEquipo"] == nombre:
+            return esc_url(c.get("Slug"), escudos)
+    return ""
 
 
 if __name__ == "__main__":

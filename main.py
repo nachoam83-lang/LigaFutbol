@@ -651,25 +651,33 @@ def _reescribir_escudos(obj):
         return {k: (_esc_rffm(v) if k.startswith("URLEscudo") or k == "e" else _reescribir_escudos(v)) for k, v in obj.items()}
     return obj
 
-@app.get("/rffm-escudo/{nombre}")
-def get_escudo_rffm(nombre: str):
+def _servir_escudo(carpeta, nombre):
     """Sirve un escudo: 1) el desplegado con la app, 2) caché en disco temporal, 3) GitHub (los escudos nuevos llegan sin nuevo despliegue)."""
     if not _RE_ESC_RFFM.fullmatch(nombre):
         raise HTTPException(status_code=404, detail="No existe")
     cab = {"Cache-Control": "public, max-age=2592000"}
-    os.makedirs(_RFFM_ESC_DIR, exist_ok=True)
-    for ruta in (os.path.join("static", "escudos", "rffm", nombre), os.path.join(_RFFM_ESC_DIR, nombre)):
+    tmp = _RFFM_ESC_DIR if carpeta == "rffm" else _RFFM_ESC_DIR + "_" + carpeta
+    os.makedirs(tmp, exist_ok=True)
+    for ruta in (os.path.join("static", "escudos", carpeta, nombre), os.path.join(tmp, nombre)):
         if os.path.exists(ruta):
             with open(ruta, "rb") as f: return Response(content=f.read(), media_type="image/png", headers=cab)
     try:
-        req = urllib.request.Request(RAW_BASE + "static/escudos/rffm/" + nombre, headers={"User-Agent": "LigaFutbol-App"})
+        req = urllib.request.Request(RAW_BASE + f"static/escudos/{carpeta}/" + nombre, headers={"User-Agent": "LigaFutbol-App"})
         with urllib.request.urlopen(req, timeout=10) as r:
             datos = r.read(300 * 1024 + 1)
         if not datos.startswith(b"\x89PNG") or len(datos) > 300 * 1024: raise ValueError("no es un PNG válido")
     except Exception as e:
         raise HTTPException(status_code=404, detail="No disponible")
-    with open(os.path.join(_RFFM_ESC_DIR, nombre), "wb") as f: f.write(datos)
+    with open(os.path.join(tmp, nombre), "wb") as f: f.write(datos)
     return Response(content=datos, media_type="image/png", headers=cab)
+
+@app.get("/rffm-escudo/{nombre}")
+def get_escudo_rffm(nombre: str):
+    return _servir_escudo("rffm", nombre)
+
+@app.get("/ast-escudo/{nombre}")
+def get_escudo_ast(nombre: str):
+    return _servir_escudo("ast", nombre)
 
 @app.get("/api/equipos_rffm/{id_grupo}")
 def get_equipos_rffm(id_grupo: str):
