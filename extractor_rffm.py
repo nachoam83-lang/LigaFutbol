@@ -103,9 +103,10 @@ def bajar_escudos(urls, maximo=80):
             break
         try:
             time.sleep(0.5)
-            r = SESION.get(u, timeout=30)
+            r = SESION.get(u, timeout=30, headers={"Referer": BASE + "/", "Accept": "image/avif,image/webp,image/png,image/*;q=0.8,*/*;q=0.5",
+                                                   "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"})
             if r.status_code != 200 or not r.headers.get("content-type", "").startswith("image/"):
-                raise RuntimeError(f"HTTP {r.status_code} {r.headers.get('content-type')}")
+                raise RuntimeError(f"HTTP {r.status_code} {r.headers.get('content-type')} · {r.text[:120]!r}")
             im = Image.open(io.BytesIO(r.content)).convert("RGBA")
             im.thumbnail((96, 96))
             im.save(ruta, "PNG", optimize=True)
@@ -153,10 +154,16 @@ def catalogo():
         for g in grupos:
             gid = str(num(g["codigo"]))
             try:
-                pp = next_data(pedir("/competicion/clasificaciones", temporada=temporada, tipojuego=TIPOJUEGO,
+                pp = next_data(pedir("/competicion/calendario", temporada=temporada, tipojuego=TIPOJUEGO,
                                      competicion=c["codigo"], grupo=g["codigo"], jornada="1"))
-                filas = (pp.get("standings") or {}).get("clasificacion") or []
-                equipos[gid] = [{"n": f["nombre"].strip(), "e": escudo(f.get("url_img"))} for f in filas if f.get("nombre")]
+                vistos = {}
+                for r in ((pp.get("calendar") or {}).get("rounds") or []):
+                    for m in (r.get("equipos") or []) if isinstance(r, dict) else []:
+                        for lado in ("local", "visitante"):
+                            n = nombre_equipo(m.get("equipo_" + lado))
+                            if n and n not in vistos:
+                                vistos[n] = escudo(m.get("escudo_equipo_" + lado))
+                equipos[gid] = [{"n": n, "e": e} for n, e in sorted(vistos.items())]
                 print(f"  {c['nombre']} · {g['nombre']}: {len(equipos[gid])} equipos")
             except Exception as e:
                 equipos[gid] = previo.get(gid, [])
@@ -196,6 +203,11 @@ def seguidos():
     return sorted(res)
 
 
+def nombre_equipo(txt):
+    t = (txt or "").strip()
+    return "" if "(NO ASIGNADO)" in t.upper() else t   # la RFFM pone «Equipo Casa (No asignado)» cuando un equipo descansa
+
+
 def partido(raw, grupo, comp_nombre, grupo_nombre, jornada_id, num_jornada, fecha_jornada, ahora):
     gl, gv = str(raw.get("goles_casa", "")).strip(), str(raw.get("goles_visitante", "")).strip()
     fh = fecha_iso(raw.get("fecha"), raw.get("hora"))
@@ -205,9 +217,9 @@ def partido(raw, grupo, comp_nombre, grupo_nombre, jornada_id, num_jornada, fech
         "Id": num(raw.get("codacta")), "IdCategoria": 0, "IdJornada": num(jornada_id), "IdGrupo": num(grupo),
         "EstadoPartido": "Disputado sin Incidencias" if jugado else "Pendiente de Jugar",
         "Campo": campo, "CampoJuego": {"Nombre": campo, "Direccion": campo, "CP": "", "Municipio": ""},
-        "IdEquipoLocal": num(raw.get("codigo_equipo_local")), "EquipoLocal": (raw.get("equipo_local") or "").strip(),
+        "IdEquipoLocal": num(raw.get("codigo_equipo_local")), "EquipoLocal": nombre_equipo(raw.get("equipo_local")),
         "URLEscudoEquipoLocal": escudo(raw.get("escudo_equipo_local")),
-        "IdEquipoVisitante": num(raw.get("codigo_equipo_visitante")), "EquipoVisitante": (raw.get("equipo_visitante") or "").strip(),
+        "IdEquipoVisitante": num(raw.get("codigo_equipo_visitante")), "EquipoVisitante": nombre_equipo(raw.get("equipo_visitante")),
         "URLEscudoEquipoVisitante": escudo(raw.get("escudo_equipo_visitante")),
         "FechaHora": fh or fecha_jornada,
         "ResultadoEquipoLocal": num(gl) if jugado else 0, "ResultadoEquipoVisitante": num(gv) if jugado else 0,
@@ -220,6 +232,25 @@ def fecha_de_jornada(texto):
     """'1 (10-10-2026)' -> '2026-10-10T00:00:00'"""
     m = re.search(r"\((\d{2})-(\d{2})-(\d{4})\)", texto or "")
     return f"{m.group(3)}-{m.group(2)}-{m.group(1)}T00:00:00" if m else ""
+
+
+def clasificacion_calculada(partidos):
+    """Tabla 3-1-0 con los partidos jugados (solo si la RFFM no publica la clasificación)."""
+    T = {}
+    for p in partidos:
+        if not (p["Cerrado"] and p["EquipoLocal"] and p["EquipoVisitante"]):
+            continue
+        a, b, ga, gb = p["EquipoLocal"], p["EquipoVisitante"], p["ResultadoEquipoLocal"], p["ResultadoEquipoVisitante"]
+        for n, gf, gc, esc in ((a, ga, gb, p["URLEscudoEquipoLocal"]), (b, gb, ga, p["URLEscudoEquipoVisitante"])):
+            t = T.setdefault(n, {"NombreEquipo": n, "URLEscudo": esc, "PJ": 0, "PG": 0, "PE": 0, "PP": 0, "GF": 0, "GC": 0, "Puntos": 0})
+            t["PJ"] += 1; t["GF"] += gf; t["GC"] += gc
+            if gf > gc: t["PG"] += 1; t["Puntos"] += 3
+            elif gf == gc: t["PE"] += 1; t["Puntos"] += 1
+            else: t["PP"] += 1
+    filas = sorted(T.values(), key=lambda t: (-t["Puntos"], -(t["GF"] - t["GC"]), -t["GF"], t["NombreEquipo"]))
+    for i, t in enumerate(filas, 1):
+        t["Posicion"], t["Jugados"] = i, t["PJ"]
+    return filas
 
 
 def extraer_grupo(temporada, comp, grupo, ahora):
@@ -238,22 +269,32 @@ def extraer_grupo(temporada, comp, grupo, ahora):
         fj = fecha_de_jornada(r.get("jornada"))
         jornadas.append({"Id": n, "NumeroJornada": n, "Fecha": fj})
         for raw in r.get("equipos") or []:
-            if isinstance(raw, dict) and raw.get("equipo_local") and raw.get("equipo_visitante"):
+            if isinstance(raw, dict) and (raw.get("equipo_local") or raw.get("equipo_visitante")):
                 partidos.append(partido(raw, grupo, comp_nombre, grupo_nombre, n, n, fj, ahora))
     jornadas.sort(key=lambda j: j["NumeroJornada"])
-    # Clasificación oficial en la última jornada con partidos jugados
+    # Clasificación oficial: última jornada con partidos jugados; si viene vacía se prueba sin jornada. Si sigue vacía, se calcula con los resultados.
     ultima = max([p["NumeroJornada"] for p in partidos if p["Cerrado"]] or [1])
-    pc = next_data(pedir("/competicion/clasificaciones", temporada=temporada, tipojuego=TIPOJUEGO, competicion=comp, grupo=grupo, jornada=str(ultima)))
+    filas = []
+    for intento in (str(ultima), None):
+        params = dict(temporada=temporada, tipojuego=TIPOJUEGO, competicion=comp, grupo=grupo)
+        if intento:
+            params["jornada"] = intento
+        pc = next_data(pedir("/competicion/clasificaciones", **params))
+        filas = [f for f in ((pc.get("standings") or {}).get("clasificacion") or []) if isinstance(f, dict) and f.get("nombre")]
+        if filas:
+            break
+        print(f"    ℹ️ Clasificación vacía (jornada={intento}): claves={list(pc.keys())} standings={str(pc.get('standings'))[:200]}")
     clasif = []
-    for f in ((pc.get("standings") or {}).get("clasificacion") or []):
-        if not isinstance(f, dict) or not f.get("nombre"):
-            continue
+    for f in filas:
         clasif.append({"NombreEquipo": f["nombre"].strip(), "URLEscudo": escudo(f.get("url_img")),
                        "Puntos": num(f.get("puntos")), "Jugados": num(f.get("jugados")), "PJ": num(f.get("jugados")),
                        "PG": num(f.get("ganados")), "PE": num(f.get("empatados")), "PP": num(f.get("perdidos")),
                        "GF": num(f.get("goles_a_favor")), "GC": num(f.get("goles_en_contra")), "Posicion": num(f.get("posicion"))})
-    # Jornada "actual": la primera con algún partido sin jugar (o la última)
-    num_actual = next((j["NumeroJornada"] for j in jornadas if any(not p["Cerrado"] for p in partidos if p["NumeroJornada"] == j["NumeroJornada"])), jornadas[-1]["NumeroJornada"])
+    if not clasif:
+        clasif = clasificacion_calculada(partidos)
+        print(f"    ℹ️ Clasificación calculada con los resultados ({len(clasif)} equipos)")
+    # Jornada "actual": la primera con algún partido real sin jugar (los descansos no cuentan) o la última
+    num_actual = next((j["NumeroJornada"] for j in jornadas if any(not p["Cerrado"] and p["EquipoLocal"] and p["EquipoVisitante"] for p in partidos if p["NumeroJornada"] == j["NumeroJornada"])), jornadas[-1]["NumeroJornada"])
     idx = next(i for i, j in enumerate(jornadas) if j["NumeroJornada"] == num_actual)
     con = lambda j: {**j, "Enfrentamientos": [p for p in partidos if p["NumeroJornada"] == j["NumeroJornada"]]}
     calendario = {"previous": con(jornadas[idx - 1]) if idx > 0 else None, "jornada": con(jornadas[idx]),
