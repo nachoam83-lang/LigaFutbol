@@ -898,5 +898,110 @@
 "e": "Colegio Inmaculada",
 "s": "Sintético",
 "t": 1
+},
+"tsk-roces": {
+"e": "Covadonga",
+"s": "Sintético",
+"t": 1
+},
+"u-c-ceares": {
+"e": "La Cruz",
+"s": "Hierba natural",
+"t": 1
+},
+"ud-almeria-2": {
+"e": "UD Almería Stadium",
+"s": "",
+"t": 1
+},
+"ud-belmonte-2026": {
+"e": "El Molín",
+"s": "",
+"t": 1
+},
+"ud-castros": {
+"e": "Coaña",
+"s": "Hierba natural",
+"t": 1
+},
+"ud-la-espina": {
+"e": "Nuevo Ranón",
+"s": "Hierba natural",
+"t": 1
+},
+"ud-las-palmas": {
+"e": "Gran Canaria",
+"s": "",
+"t": 1
+},
+"ud-llanera": {
+"e": "Pepe Quimarán",
+"s": "Sintético",
+"t": 1
+},
+"ud-llanera-b": {
+"e": "Pepe Quimarán",
+"s": "Sintético",
+"t": 1
+},
+"ud-logrones": {
+"e": "Las Gaunas",
+"s": "",
+"t": 1
+},
+"ud-ourense-2": {
+"e": "O Couto",
+"s": "",
+"t": 1
+},
+"ud-san-claudio": {
+"e": "José Ramón Suárez Fernández",
+"s": "Sintético",
+"t": 1
+},
+"ud-sariego": {
+"e": "El Carroceu",
+"s": "Hierba natural",
+"t": 1
+},
+"union-astur-cf": {
+"e": "Maximino Martínez Suárez",
+"s": "Sintético",
+"t": 1
+},
+"union-comercial-cf": {
+"e": "La isla",
+"s": "",
+"t": 1
+},
+"unionistas-de-salamanca-cf": {
+"e": "Reina Sofía",
+"s": "",
+"t": 1
+},
+"up-langreo": {
+"e": "Nuevo Ganzábal",
+"s": "Sintético",
+"t": 1
+},
+"up-langreo-b": {
+"e": "Nuevo Ganzábal",
+"s": "Sintético",
+"t": 1
+},
+"valdesoto-cf": {
+"e": "Villarea",
+"s": "Hierba natural",
+"t": 1
+},
+"vegadeo-cf": {
+"e": "El Soutón",
+"s": "Hierba natural",
+"t": 1
+},
+"zamora-cf": {
+"e": "Ruta de la Plata",
+"s": "",
+"t": 1
 }
 }
