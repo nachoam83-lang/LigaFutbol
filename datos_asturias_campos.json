@@ -298,5 +298,305 @@
 "e": "Santa Catalina",
 "s": "Hierba natural",
 "t": 2
+},
+"cd-raices": {
+"e": "Raimundo Álvarez",
+"s": "Sintético",
+"t": 1
+},
+"cd-riosa": {
+"e": "Antonio Villarejo",
+"s": "Sintético",
+"t": 1
+},
+"cd-san-ignacio-oviedo": {
+"e": "Colegio San Ignacio",
+"s": "Sintético",
+"t": 1
+},
+"cd-san-jorge": {
+"e": "Ereba",
+"s": "Hierba natural",
+"t": 1
+},
+"cd-san-julian-de-roces": {
+"e": "Maximino Martínez Suárez",
+"s": "",
+"t": 1
+},
+"cd-san-luis": {
+"e": "La Llosona",
+"s": "Tierra",
+"t": 1
+},
+"cd-santa-marina-de-mieres": {
+"e": "Eliseo Gutiérrez",
+"s": "Sintético",
+"t": 1
+},
+"cd-tenerife": {
+"e": "Heliodoro Rodríguez López",
+"s": "",
+"t": 1
+},
+"cd-tineo": {
+"e": "Sergio Menéndez",
+"s": "Hierba natural",
+"t": 1
+},
+"cd-treviense": {
+"e": "San Miguel",
+"s": "Hierba natural",
+"t": 1
+},
+"cd-tuilla": {
+"e": "El Candín",
+"s": "Sintético",
+"t": 1
+},
+"cd-turon": {
+"e": "La Bárzana",
+"s": "Sintético",
+"t": 1
+},
+"cd-universidad-de-oviedo": {
+"e": "Estadio Universitario",
+"s": "Hierba natural",
+"t": 1
+},
+"cd-vallobin": {
+"e": "Vallobín",
+"s": "Sintético",
+"t": 1
+},
+"cdb-cornellana": {
+"e": "Vista Alegre",
+"s": "Hierba natural",
+"t": 1
+},
+"ce-sabadell-fc": {
+"e": "Nova Creu Alta",
+"s": "",
+"t": 1
+},
+"celtic-de-puerto-fc": {
+"e": "Arturo Villar",
+"s": "",
+"t": 1
+},
+"centro-asturiano-oviedo": {
+"e": "El Naranco",
+"s": "",
+"t": 1
+},
+"cf-estudiantes": {
+"e": "Nuevo San Julián",
+"s": "Hierba natural",
+"t": 1
+},
+"cf-versalles": {
+"e": "La Toba",
+"s": "",
+"t": 1
+},
+"club-arenas-del-sella": {
+"e": "Municipal de Arriondas",
+"s": "Sintético",
+"t": 1
+},
+"club-marino-de-luanco": {
+"e": "Miramar-Luis Gallego",
+"s": "Hierba natural",
+"t": 1
+},
+"club-portugalete": {
+"e": "La Florida",
+"s": "",
+"t": 1
+},
+"club-siero": {
+"e": "El Bayu",
+"s": "Sintético",
+"t": 1
+},
+"club-siero-b": {
+"e": "El Bayu",
+"s": "Sintético",
+"t": 1
+},
+"cn-riano-cf": {
+"e": "Colegio Riaño",
+"s": "Sintético",
+"t": 1
+},
+"codema": {
+"e": "El Claret",
+"s": "Hierba natural",
+"t": 1
+},
+"condal-cf": {
+"e": "Alejandro Ortea",
+"s": "Hierba natural",
+"t": 1
+},
+"condal-club-b": {
+"e": "Alejandro Ortea",
+"s": "Hierba natural",
+"t": 1
+},
+"cordoba-cf": {
+"e": "Nuevo Arcángel",
+"s": "",
+"t": 1
+},
+"coruxo-fc": {
+"e": "O Vao",
+"s": "",
+"t": 1
+},
+"cp-cacereno": {
+"e": "Príncipe Felipe",
+"s": "",
+"t": 1
+},
+"cultural-leonesa": {
+"e": "Reino de León",
+"s": "",
+"t": 1
+},
+"dep-alaves-b": {
+"e": "Mendizorroza",
+"s": "",
+"t": 1
+},
+"deportiva-pilonesa": {
+"e": "La Cueva",
+"s": "Hierba natural",
+"t": 1
+},
+"efro": {
+"e": "Tensi",
+"s": "Sintético",
+"t": 1
+},
+"efro-b": {
+"e": "Tensi",
+"s": "Sintético",
+"t": 1
+},
+"el-san-martin": {
+"e": "El Florán",
+"s": "Hierba natural",
+"t": 1
+},
+"europa-de-nava": {
+"e": "Municipal de Nava",
+"s": "Sintético",
+"t": 1
+},
+"europa-de-nava-b": {
+"e": "Municipal de Nava",
+"s": "Sintético",
+"t": 1
+},
+"fabril-cd": {
+"e": "Santa Cruz",
+"s": "Sintético",
+"t": 1
+},
+"fc-andorra": {
+"e": "Encamp",
+"s": "",
+"t": 1
+},
+"fortuna-cf": {
+"e": "La Coviella",
+"s": "Sintético",
+"t": 1
+},
+"gijon-industrial-2": {
+"e": "Santa Cruz",
+"s": "Sintético",
+"t": 1
+},
+"girona-fc": {
+"e": "Montilivi",
+"s": "",
+"t": 1
+},
+"gozon-cf": {
+"e": "Balbín",
+"s": "Sintético",
+"t": 1
+},
+"granada-cf": {
+"e": "Los Cármenes",
+"s": "",
+"t": 1
+},
+"grisu-cf": {
+"e": "Luis Honorino Pintado",
+"s": "Arena",
+"t": 1
+},
+"hispano": {
+"e": "Ferrota",
+"s": "Sintético",
+"t": 1
+},
+"hispano-b": {
+"e": "Ferrota",
+"s": "Sintético",
+"t": 1
+},
+"iberia-cf": {
+"e": "San Miguel",
+"s": "Hierba natural",
+"t": 1
+},
+"la-caridad-cf": {
+"e": "El Este",
+"s": "Hierba natural",
+"t": 1
+},
+"la-fresneda-b": {
+"e": "Club de Campo",
+"s": "Hierba natural",
+"t": 1
+},
+"la-fresneda-cf": {
+"e": "La Fresneda",
+"s": "Hierba natural",
+"t": 1
+},
+"la-manjoya": {
+"e": "La Pixarra",
+"s": "",
+"t": 1
+},
+"lada-cf": {
+"e": "Guillermo Menéndez Coto",
+"s": "Sintético",
+"t": 1
+},
+"lada-cf-b": {
+"e": "Guillermo Menéndez Coto",
+"s": "Sintético",
+"t": 1
+},
+"lentregu-cf": {
+"e": "Nuevo Nalón",
+"s": "",
+"t": 1
+},
+"llaranes-cf": {
+"e": "Muro de Zaro",
+"s": "Hierba natural",
+"t": 1
+},
+"luarca-cf": {
+"e": "La Veigona",
+"s": "Hierba natural",
+"t": 1
 }
 }
