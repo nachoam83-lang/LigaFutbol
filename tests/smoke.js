@@ -28,6 +28,15 @@ const EQ = [{ id: 1, nombre: 'Prueba', idDeporte: dep, idCompeticion: comp, nomb
   await page.addInitScript(e => { localStorage.setItem('equipos_liga', JSON.stringify(e)); }, EQ);
   await page.goto('http://app.test/');
   await page.waitForTimeout(3000);
+  const antes = await page.locator('#lista-agenda .mcard').count();
+  await page.evaluate(() => { alternarOculto(0); });
+  await page.waitForTimeout(800);
+  const oculta = await page.locator('#lista-agenda .mcard').count();
+  if (antes > 0 && oculta !== 0) fallos.push('Ocultar equipo: la agenda sigue mostrando partidos (' + oculta + ')');
+  await page.evaluate(() => { alternarOculto(0); });
+  await page.waitForTimeout(1500);
+  const vuelve = await page.locator('#lista-agenda .mcard').count();
+  if (vuelve !== antes) fallos.push('Mostrar equipo: no vuelve la agenda (' + vuelve + ' vs ' + antes + ')');
   await page.evaluate(() => irAEquipo(1, 'prevision'));
   await page.waitForTimeout(2500);
   const cards = await page.locator('.pv-card').count();

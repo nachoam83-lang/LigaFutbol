@@ -2163,7 +2163,7 @@
                 if (categoriaNombre === "0" || categoriaNombre.trim() === "") categoriaNombre = eq.nombreGrupo || '';
 
                 contenedor.innerHTML += `
-                    <div class="rounded-xl shadow-md p-4 text-white flex flex-col relative" style="background-color: ${colorFondo};">
+                    <div class="rounded-xl shadow-md p-4 text-white flex flex-col relative" style="background-color: ${eq.oculto ? '#9CA3AF' : colorFondo};${eq.oculto ? 'filter:saturate(.2);' : ''}">
                         <button onclick="event.stopPropagation(); borrarEquipo(${index})" class="absolute top-2 left-2 bg-black/20 hover:bg-red-500/80 rounded-full w-8 h-8 flex items-center justify-center text-red-300 transition"><i class="fas fa-trash-alt text-xs"></i></button>
                         <button onclick="event.stopPropagation(); editarEquipo(${index})" class="absolute bottom-2 left-2 bg-black/20 hover:bg-black/40 rounded-full w-8 h-8 flex items-center justify-center text-white transition"><i class="fas fa-pen text-xs"></i></button>
                         
@@ -2171,13 +2171,14 @@
                         <button onclick="event.stopPropagation(); moverEquipo(${index}, 1)" class="absolute bottom-2 right-2 bg-black/20 hover:bg-black/40 rounded-full w-8 h-8 flex items-center justify-center text-white transition"><i class="fas fa-arrow-down"></i></button>
 
                         <div class="flex items-center flex-1 cursor-pointer px-10" onclick="abrirEquipoDesdeMenu(${index})">
-                            <div class="w-14 h-14 mr-4 flex-shrink-0 bg-white rounded-full p-1 shadow-sm overflow-hidden border border-white/20">
+                            <div class="w-14 h-14 mr-4 flex-shrink-0 bg-white rounded-full p-1 shadow-sm overflow-hidden border border-white/20 relative" onclick="event.stopPropagation(); alternarOculto(${index})" role="button" aria-label="${eq.oculto ? 'Mostrar' : 'Ocultar'} este equipo en la agenda" title="${eq.oculto ? 'Oculto en la agenda: toca para mostrar' : 'Toca para ocultar en la agenda'}" style="${eq.oculto ? 'filter:grayscale(1);opacity:.55;' : ''}">
                                 ${eq.escudoFavorito ? `<img src="${eq.escudoFavorito}" class="escudo-main-img">` : '<i class="fas fa-shield-alt text-gray-400 text-2xl"></i>'}
                             </div>
                             <div class="flex flex-col min-w-0">
                                 <h3 class="font-black text-xl leading-tight truncate uppercase">${eq.nombre}</h3>
                                 <p class="text-xs font-bold text-white/90 uppercase tracking-wider mt-0.5">${deporteNombre}</p>
                                 <p class="text-[11px] font-medium text-white/70 truncate mt-0.5">${categoriaNombre}</p>
+                                ${eq.oculto ? '<p class="text-[11px] font-bold text-white mt-0.5"><i class="fas fa-eye-slash"></i> Oculto en la agenda · toca el escudo</p>' : ''}
                             </div>
                         </div>
                     </div>
@@ -2583,7 +2584,7 @@
                 contenedor.innerHTML = '<div class="text-center mt-10"><div class="loader-sm mx-auto mb-2"></div><p class="text-gray-500 text-sm">Cargando agenda...</p></div>';
             }
             
-            if (equipos.length === 0) {
+            if (equipos.filter(e => !e.oculto).length === 0) {
                 contenedor.innerHTML = `<div class="text-center text-gray-400 mt-16"><i class="fas fa-calendar-alt text-6xl mb-4 text-gray-200"></i><p class="font-medium">No hay equipos guardados.</p><p class="text-sm mt-2">Toca el icono de usuario arriba a la derecha para añadir uno.</p></div>`;
                 contenedor.dataset.rendered = 'true'; contenedor.removeAttribute('aria-busy');
                 return;
@@ -2591,7 +2592,7 @@
 
             if (!agendaYaPintada) {
                 const partidosCache = [];
-                equipos.forEach(eq => {
+                equipos.filter(e => !e.oculto).forEach(eq => {
                     const rawRes  = localStorage.getItem(`cache_res_${eq.id}`);
                     const rawClas = localStorage.getItem(`cache_clas_${eq.id}`);
                     if (!rawRes) return;
@@ -2615,7 +2616,7 @@
             const isOnline = navigator.onLine !== false;
 
             try {
-                const promesas = equipos.map(async (eq) => {
+                const promesas = equipos.filter(e => !e.oculto).map(async (eq) => {
                     let partidos = null;
                     let clasif = null;
                     let fromCache = false;
@@ -3508,6 +3509,15 @@
             document.getElementById('screen-agenda').classList.remove('hide'); 
             cargarAgendaFamiliar(); 
             window.scrollTo(0, 0);
+        }
+
+        function alternarOculto(index) {
+            const eq = equipos[index]; if (!eq) return;
+            eq.oculto = !eq.oculto;
+            localStorage.setItem('equipos_liga', JSON.stringify(equipos));
+            renderizarMenuLateral();
+            const c = document.getElementById('lista-agenda'); if (c) c.dataset.rendered = 'false';
+            cargarAgendaFamiliar();
         }
 
         function moverEquipo(index, direccion) {
