@@ -215,18 +215,17 @@ UA_WIKI = {"User-Agent": "LigaFutbolPWA/1.0 (https://github.com/nachoam83-lang/L
 
 # Equipos de Segunda División cuya página en futbolasturiano.es no trae escudo: se toma de Wikipedia (imagen principal del artículo del club).
 WIKI_ESCUDOS = {
-    "girona-fc": "Girona Fútbol Club", "rcd-mallorca": "Real Club Deportivo Mallorca", "burgos-cf": "Burgos Club de Fútbol",
-    "sd-eibar": "Sociedad Deportiva Eibar", "cordoba-cf": "Córdoba Club de Fútbol", "ud-las-palmas": "Unión Deportiva Las Palmas",
-    "real-valladolid-cf": "Real Valladolid Club de Fútbol", "cd-tenerife": "Club Deportivo Tenerife", "cd-eldense": "Club Deportivo Eldense",
-    "cd-leganes": "Club Deportivo Leganés", "albacete-balompie": "Albacete Balompié", "real-sociedad-b": "Real Sociedad de Fútbol B",
-    "cadiz-cf": "Cádiz Club de Fútbol", "ad-ceuta-fc": "Agrupación Deportiva Ceuta Fútbol Club",
+    "girona-fc": "Girona FC", "rcd-mallorca": "RCD Mallorca", "burgos-cf": "Burgos CF", "sd-eibar": "SD Eibar",
+    "cordoba-cf": "Córdoba CF", "ud-las-palmas": "UD Las Palmas", "real-valladolid-cf": "Real Valladolid", "cd-tenerife": "CD Tenerife",
+    "cd-eldense": "CD Eldense", "cd-leganes": "CD Leganés", "albacete-balompie": "Albacete Balompié", "real-sociedad-b": "Real Sociedad B",
+    "cadiz-cf": "Cádiz CF", "ad-ceuta-fc": "AD Ceuta FC",
 }
 
 
 def escudo_wikipedia(titulo):
     """Devuelve el nombre de archivo del escudo bajado de Wikipedia, o '' si la imagen principal no parece un escudo."""
     time.sleep(2)
-    r = requests.get("https://es.wikipedia.org/w/api.php", headers=UA_WIKI, timeout=40, params={
+    r = requests.get("https://en.wikipedia.org/w/api.php", headers=UA_WIKI, timeout=40, params={
         "action": "query", "format": "json", "redirects": 1, "titles": titulo,
         "prop": "pageimages", "piprop": "thumbnail|name", "pithumbsize": 256})
     if r.status_code != 200:
@@ -236,13 +235,15 @@ def escudo_wikipedia(titulo):
     nombre_img, url = pag.get("pageimage", ""), (pag.get("thumbnail") or {}).get("source", "")
     if not url:   # alternativa: resumen REST de la página
         time.sleep(2)
-        r2 = requests.get("https://es.wikipedia.org/api/rest_v1/page/summary/" + requests.utils.quote(titulo.replace(" ", "_")), headers=UA_WIKI, timeout=40)
+        r2 = requests.get("https://en.wikipedia.org/api/rest_v1/page/summary/" + requests.utils.quote(titulo.replace(" ", "_")), headers=UA_WIKI, timeout=40)
         if r2.status_code == 200:
             j = r2.json()
             url = (j.get("thumbnail") or {}).get("source", "")
             nombre_img = url.rsplit("/", 1)[-1]
         else:
             print(f"  ⚠️ REST {r2.status_code}; API: {str(pag)[:200]}")
+    if not url:
+        print(f"  ℹ️ sin imagen: {str(pag)[:160]}")
     print(f"  🔎 {titulo}: {nombre_img or '-'}")
     if not url or not re.search(r"escudo|logo|crest|badge|shield|emblem|coat|\bcf\b|\bfc\b|\bcd\b|\bud\b", nombre_img, re.I):
         return ""
