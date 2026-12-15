@@ -16,6 +16,7 @@ import gzip
 import html
 import hashlib
 import re
+import tempfile
 
 app = FastAPI(title="API Liga Fútbol Sala")
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"])
@@ -589,10 +590,49 @@ def get_grupos(id_categoria: str, id_competicion: str):
                 return comp.get("Grupos", [])
     return []
 
+# Escudos de la RFFM: se sirven desde nuestro dominio (la RFFM no deja enlazarlos desde otras webs) y se guardan en disco temporal,
+# no en el repositorio. Los JSON conservan la URL original; aquí se reescribe al servirla.
+_RFFM_ESC_BASE = "https://www.rffm.es/pnfg/pimg/Clubes/"
+_RFFM_ESC_DIR = os.path.join(tempfile.gettempdir(), "rffm_escudos")
+_RFFM_ESC_TIPOS = {".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".gif": "image/gif", ".bmp": "image/bmp", ".webp": "image/webp"}
+
+def _esc_rffm(url):
+    if not isinstance(url, str) or not url.startswith("https://www.rffm.es"): return url
+    if not url.startswith(_RFFM_ESC_BASE): return ""
+    nombre = url[len(_RFFM_ESC_BASE):].split("?")[0]
+    return "/rffm-escudo/" + urllib.parse.quote(nombre) if nombre else ""
+
+def _reescribir_escudos(obj):
+    if isinstance(obj, list): return [_reescribir_escudos(x) for x in obj]
+    if isinstance(obj, dict):
+        return {k: (_esc_rffm(v) if k.startswith("URLEscudo") or k == "e" else _reescribir_escudos(v)) for k, v in obj.items()}
+    return obj
+
+@app.get("/rffm-escudo/{nombre}")
+def get_escudo_rffm(nombre: str):
+    ext = os.path.splitext(nombre)[1].lower()
+    if ext not in _RFFM_ESC_TIPOS or "/" in nombre or "\\" in nombre or ".." in nombre or len(nombre) > 200:
+        raise HTTPException(status_code=404, detail="No existe")
+    os.makedirs(_RFFM_ESC_DIR, exist_ok=True)
+    ruta = os.path.join(_RFFM_ESC_DIR, hashlib.sha1(nombre.encode("utf-8")).hexdigest() + ext)
+    cab = {"Cache-Control": "public, max-age=2592000"}
+    if os.path.exists(ruta):
+        with open(ruta, "rb") as f: return Response(content=f.read(), media_type=_RFFM_ESC_TIPOS[ext], headers=cab)
+    try:
+        req = urllib.request.Request(_RFFM_ESC_BASE + urllib.parse.quote(nombre), headers={"User-Agent": "Mozilla/5.0 (compatible; LigaFutbol)"})
+        with urllib.request.urlopen(req, timeout=10) as r:
+            datos = r.read(600 * 1024 + 1)
+        if not datos or len(datos) > 600 * 1024: raise ValueError("tamaño no válido")
+    except Exception as e:
+        print(f"⚠️ Escudo RFFM {nombre}: {type(e).__name__}")
+        raise HTTPException(status_code=404, detail="No disponible")
+    with open(ruta, "wb") as f: f.write(datos)
+    return Response(content=datos, media_type=_RFFM_ESC_TIPOS[ext], headers=cab)
+
 @app.get("/api/equipos_rffm/{id_grupo}")
 def get_equipos_rffm(id_grupo: str):
     """Equipos de un grupo de la RFFM: [{n: nombre, e: escudo}]"""
-    return ((cargar_catalogo_rffm() or {}).get("equipos") or {}).get(str(id_grupo), [])
+    return _reescribir_escudos(((cargar_catalogo_rffm() or {}).get("equipos") or {}).get(str(id_grupo), []))
 
 _RFFM_SEGUIDOS = "datos_rffm_seguidos.json"
 
@@ -654,11 +694,13 @@ def get_calendario(id_deporte: str, id_competicion: str, id_categoria: str, id_g
     key = f"{id_deporte}_{id_competicion}_{id_categoria}_{id_grupo}"
     calendario_guardado = datos["calendario"].get(key)
     if not calendario_guardado: return {"jornada": {"Enfrentamientos": []}, "jornadas": []}
+    if id_deporte == "5": calendario_guardado = _reescribir_escudos(calendario_guardado)
     if id_jornada == "0": return calendario_guardado
     jornadas = calendario_guardado.get("jornadas", [])
     for j in jornadas:
         if str(j.get("Id")) == id_jornada:
             enfrentamientos = [p for p in datos["resultados"].get(key, []) if str(p.get("NumeroJornada")) == str(j.get("NumeroJornada"))]
+            if id_deporte == "5": enfrentamientos = _reescribir_escudos(enfrentamientos)
             j_custom = j.copy()
             j_custom["Enfrentamientos"] = enfrentamientos
             return {"jornada": j_custom, "jornadas": jornadas}
@@ -676,7 +718,8 @@ def get_resultados(id_deporte: str, id_competicion: str, id_categoria: str, id_g
     datos = _datos_deporte(id_deporte)
     if not datos: return []
     key = f"{id_deporte}_{id_competicion}_{id_categoria}_{id_grupo}"
-    return datos["resultados"].get(key, [])
+    res = datos["resultados"].get(key, [])
+    return _reescribir_escudos(res) if id_deporte == "5" else res
 
 @app.get("/api/clasificacion/{id_deporte}/{id_competicion}/{id_categoria}/{id_grupo}")
 def get_clasificacion(id_deporte: str, id_competicion: str, id_categoria: str, id_grupo: str):
@@ -686,7 +729,8 @@ def get_clasificacion(id_deporte: str, id_competicion: str, id_categoria: str, i
     datos = _datos_deporte(id_deporte)
     if not datos: return []
     key = f"{id_deporte}_{id_competicion}_{id_categoria}_{id_grupo}"
-    return datos["clasificacion"].get(key, [])
+    res = datos["clasificacion"].get(key, [])
+    return _reescribir_escudos(res) if id_deporte == "5" else res
 
 def _ics_escape(texto):
     """Escapa texto para iCalendar (RFC 5545). También evita que un valor con saltos de línea inyecte campos."""
