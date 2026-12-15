@@ -40,7 +40,7 @@ jobs:
         run: |
           git config --local user.email "bot@ligafutbol.com"
           git config --local user.name "LigaFutbol Bot"
-          git add datos_asturias.json datos_asturias_escudos.json static/escudos/ast
+          git add datos_asturias.json datos_asturias_escudos.json datos_asturias_campos.json static/escudos/ast
           git diff --staged --quiet || git commit -m "🤖 Datos Asturias"
           git pull --rebase --autostash origin main || true
           git push

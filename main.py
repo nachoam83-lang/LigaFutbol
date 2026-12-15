@@ -483,6 +483,39 @@ def _exigir_admin(request):
     if not hmac.compare_digest(request.headers.get("x-admin-pin", ""), _ADMIN_PIN):
         raise HTTPException(status_code=403, detail="Solo administrador")
 
+_PALABRAS_SIN_INICIAL = {"cf", "cd", "ud", "sd", "fc", "ad", "sad", "club", "de", "del", "la", "las", "los", "el", "y", "c", "b", "a", "rc", "sc", "ac", "sdr", "ccd", "cp", "u", "d"}
+
+def _iniciales_equipo(nombre):
+    """'Caudal Deportivo' -> 'CD'; 'Real Sporting B' -> 'RS'; 'CD Lealtad de Villaviciosa' -> 'LV'."""
+    palabras = [w for w in re.split(r"[^0-9A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+", nombre or "") if w]
+    utiles = [w for w in palabras if w.lower() not in _PALABRAS_SIN_INICIAL] or palabras
+    if len(utiles) == 1 and len(utiles[0]) >= 2: return utiles[0][:2].upper()   # una sola palabra útil: sus dos primeras letras ('Ayer' -> 'AY')
+    return "".join(w[0] for w in utiles[:2]).upper() or "?"
+
+def _ast_ini(obj):
+    """Fútbol Asturias: los equipos sin escudo reciben una insignia con sus iniciales (/ast-ini/XX.svg) en lugar del logo genérico."""
+    if isinstance(obj, list): return [_ast_ini(x) for x in obj]
+    if isinstance(obj, dict):
+        res = {}
+        for k, v in obj.items():
+            if k == "URLEscudoEquipoLocal" and not v and obj.get("EquipoLocal"): v = "/ast-ini/" + urllib.parse.quote(_iniciales_equipo(obj["EquipoLocal"])) + ".svg"
+            elif k == "URLEscudoEquipoVisitante" and not v and obj.get("EquipoVisitante"): v = "/ast-ini/" + urllib.parse.quote(_iniciales_equipo(obj["EquipoVisitante"])) + ".svg"
+            elif k == "URLEscudo" and not v and obj.get("NombreEquipo"): v = "/ast-ini/" + urllib.parse.quote(_iniciales_equipo(obj["NombreEquipo"])) + ".svg"
+            elif k == "e" and not v and obj.get("n"): v = "/ast-ini/" + urllib.parse.quote(_iniciales_equipo(obj["n"])) + ".svg"
+            else: v = _ast_ini(v)
+            res[k] = v
+        return res
+    return obj
+
+@app.get("/ast-ini/{ini}.svg")
+def get_ast_iniciales(ini: str):
+    t = html.escape(ini[:3].upper())
+    if not re.fullmatch(r"[0-9A-ZÁÉÍÓÚÜÑ?]{1,3}", t): raise HTTPException(status_code=404, detail="No existe")
+    tam = 44 if len(t) == 1 else 38 if len(t) == 2 else 30
+    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96"><circle cx="48" cy="48" r="45" fill="#FBEFD5" stroke="#B7791F" stroke-width="4"/>'
+           f'<text x="48" y="48" text-anchor="middle" dominant-baseline="central" font-family="Arial,Helvetica,sans-serif" font-weight="800" font-size="{tam}" fill="#8A5A12">{t}</text></svg>')
+    return Response(content=svg, media_type="image/svg+xml", headers={"Cache-Control": "public, max-age=2592000"})
+
 def cargar_datos_ast():
     return _FUENTE_AST.obtener()
 
@@ -722,7 +755,7 @@ def post_seguir_rffm(req: SeguirRFFM):
 def get_equipos_ast(id_grupo: str, request: Request):
     """Equipos de un grupo de Fútbol Asturias: [{n: nombre, e: escudo}] (solo administrador)."""
     _exigir_admin(request)
-    return ((cargar_datos_ast() or {}).get("equipos") or {}).get(str(id_grupo), [])
+    return _ast_ini(((cargar_datos_ast() or {}).get("equipos") or {}).get(str(id_grupo), []))
 
 @app.get("/api/goleadores/{id_deporte}/{id_competicion}/{id_categoria}/{id_grupo}")
 def get_goleadores(id_deporte: str, id_competicion: str, id_categoria: str, id_grupo: str, request: Request):
@@ -759,12 +792,14 @@ def get_calendario(id_deporte: str, id_competicion: str, id_categoria: str, id_g
     calendario_guardado = datos["calendario"].get(key)
     if not calendario_guardado: return {"jornada": {"Enfrentamientos": []}, "jornadas": []}
     if id_deporte == "5": calendario_guardado = _reescribir_escudos(calendario_guardado)
+    if id_deporte == "6": calendario_guardado = _ast_ini(calendario_guardado)
     if id_jornada == "0": return calendario_guardado
     jornadas = calendario_guardado.get("jornadas", [])
     for j in jornadas:
         if str(j.get("Id")) == id_jornada:
             enfrentamientos = [p for p in datos["resultados"].get(key, []) if str(p.get("NumeroJornada")) == str(j.get("NumeroJornada"))]
             if id_deporte == "5": enfrentamientos = _reescribir_escudos(enfrentamientos)
+            if id_deporte == "6": enfrentamientos = _ast_ini(enfrentamientos)
             j_custom = j.copy()
             j_custom["Enfrentamientos"] = enfrentamientos
             return {"jornada": j_custom, "jornadas": jornadas}
@@ -784,7 +819,7 @@ def get_resultados(id_deporte: str, id_competicion: str, id_categoria: str, id_g
     if not datos: return []
     key = f"{id_deporte}_{id_competicion}_{id_categoria}_{id_grupo}"
     res = datos["resultados"].get(key, [])
-    return _reescribir_escudos(res) if id_deporte == "5" else res
+    return _reescribir_escudos(res) if id_deporte == "5" else _ast_ini(res) if id_deporte == "6" else res
 
 @app.get("/api/clasificacion/{id_deporte}/{id_competicion}/{id_categoria}/{id_grupo}")
 def get_clasificacion(id_deporte: str, id_competicion: str, id_categoria: str, id_grupo: str, request: Request):
@@ -796,7 +831,7 @@ def get_clasificacion(id_deporte: str, id_competicion: str, id_categoria: str, i
     if not datos: return []
     key = f"{id_deporte}_{id_competicion}_{id_categoria}_{id_grupo}"
     res = datos["clasificacion"].get(key, [])
-    return _reescribir_escudos(res) if id_deporte == "5" else res
+    return _reescribir_escudos(res) if id_deporte == "5" else _ast_ini(res) if id_deporte == "6" else res
 
 def _ics_escape(texto):
     """Escapa texto para iCalendar (RFC 5545). También evita que un valor con saltos de línea inyecte campos."""
