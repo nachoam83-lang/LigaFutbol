@@ -16,6 +16,7 @@ import os
 import re
 import sys
 import time
+import traceback
 import urllib.request
 from datetime import date, datetime
 
@@ -154,7 +155,7 @@ def catalogo():
             try:
                 pp = next_data(pedir("/competicion/clasificaciones", temporada=temporada, tipojuego=TIPOJUEGO,
                                      competicion=c["codigo"], grupo=g["codigo"], jornada="1"))
-                filas = pp.get("standings", {}).get("clasificacion", [])
+                filas = (pp.get("standings") or {}).get("clasificacion") or []
                 equipos[gid] = [{"n": f["nombre"].strip(), "e": escudo(f.get("url_img"))} for f in filas if f.get("nombre")]
                 print(f"  {c['nombre']} · {g['nombre']}: {len(equipos[gid])} equipos")
             except Exception as e:
@@ -227,22 +228,26 @@ def extraer_grupo(temporada, comp, grupo, ahora):
     cal = pp.get("calendar") or {}
     rondas = cal.get("rounds") or []
     if not rondas:
-        raise RuntimeError("calendario vacío")
+        raise RuntimeError(f"calendario vacío (claves: {list(pp.keys())}, calendar: {str(cal)[:200]})")
     comp_nombre, grupo_nombre = (cal.get("competicion") or "").strip(), (cal.get("grupo") or "").strip().title()
     jornadas, partidos = [], []
     for r in rondas:
+        if not isinstance(r, dict):
+            continue
         n = num(r.get("codjornada"))
         fj = fecha_de_jornada(r.get("jornada"))
         jornadas.append({"Id": n, "NumeroJornada": n, "Fecha": fj})
         for raw in r.get("equipos") or []:
-            if raw.get("equipo_local") and raw.get("equipo_visitante"):
+            if isinstance(raw, dict) and raw.get("equipo_local") and raw.get("equipo_visitante"):
                 partidos.append(partido(raw, grupo, comp_nombre, grupo_nombre, n, n, fj, ahora))
     jornadas.sort(key=lambda j: j["NumeroJornada"])
     # Clasificación oficial en la última jornada con partidos jugados
     ultima = max([p["NumeroJornada"] for p in partidos if p["Cerrado"]] or [1])
     pc = next_data(pedir("/competicion/clasificaciones", temporada=temporada, tipojuego=TIPOJUEGO, competicion=comp, grupo=grupo, jornada=str(ultima)))
     clasif = []
-    for f in pc.get("standings", {}).get("clasificacion", []):
+    for f in ((pc.get("standings") or {}).get("clasificacion") or []):
+        if not isinstance(f, dict) or not f.get("nombre"):
+            continue
         clasif.append({"NombreEquipo": f["nombre"].strip(), "URLEscudo": escudo(f.get("url_img")),
                        "Puntos": num(f.get("puntos")), "Jugados": num(f.get("jugados")), "PJ": num(f.get("jugados")),
                        "PG": num(f.get("ganados")), "PE": num(f.get("empatados")), "PP": num(f.get("perdidos")),
@@ -279,6 +284,7 @@ def datos():
             fallos += 1
             clave = f"{ID_DEPORTE}_{comp}_0_{grupo}"
             print(f"  ⚠️ {clave}: {e}")
+            print("".join(traceback.format_exc().splitlines(keepends=True)[-6:]))
             for k in ("calendario", "resultados", "clasificacion"):       # se conserva lo último bueno
                 if clave in previo.get(k, {}):
                     out[k][clave] = previo[k][clave]
