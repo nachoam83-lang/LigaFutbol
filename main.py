@@ -462,8 +462,25 @@ _FUENTE_CANAL = _FuenteDatos("datos_canal.json", "datos_canal_backup.json",
                              lambda d: isinstance(d, dict) and len(d.get("partidos", [])) > 0,
                              {"equipos": {}, "partidos": [], "clasificacion": {}})
 
+# Fútbol 7 de la RFFM (deporte "5"): mismo formato que ECM. El catálogo (competiciones, grupos, equipos) es un archivo aparte.
+_FUENTE_RFFM = _FuenteDatos("datos_rffm.json", "datos_rffm_backup.json",
+                            lambda d: isinstance(d, dict) and "resultados" in d,
+                            {"calendario": {}, "resultados": {}, "clasificacion": {}})
+_FUENTE_RFFM_CAT = _FuenteDatos("datos_rffm_catalogo.json", "datos_rffm_catalogo_backup.json",
+                                lambda d: isinstance(d, dict) and bool(d.get("competiciones")),
+                                {"competiciones": [], "equipos": {}})
+
 def cargar_datos():
     return _FUENTE_LIGA.obtener()
+
+def cargar_datos_rffm():
+    return _FUENTE_RFFM.obtener()
+
+def cargar_catalogo_rffm():
+    return _FUENTE_RFFM_CAT.obtener()
+
+def _datos_deporte(id_deporte):
+    return cargar_datos_rffm() if str(id_deporte) == "5" else cargar_datos()
 
 def cargar_datos_canal():
     return _FUENTE_CANAL.obtener()
@@ -472,7 +489,8 @@ def cargar_datos_canal():
 def get_datos_estado():
     """De dónde salen ahora los datos (github / local / backup) y cuándo se comprobó por última vez."""
     return {"desde_github": DATOS_DESDE_GITHUB, "ttl_segundos": DATOS_TTL,
-            "liga": _FUENTE_LIGA.estado(), "canal": _FUENTE_CANAL.estado()}
+            "liga": _FUENTE_LIGA.estado(), "canal": _FUENTE_CANAL.estado(),
+            "rffm": _FUENTE_RFFM.estado(), "rffm_catalogo": _FUENTE_RFFM_CAT.estado()}
 
 def corregir_anio(fecha_str):
     if not fecha_str or len(fecha_str) < 7: return fecha_str
@@ -551,6 +569,8 @@ def calcular_jornadas_canal(partidos, categoria):
 @app.get("/api/competiciones/{id_deporte}")
 def get_competiciones(id_deporte: str):
     if id_deporte == "4": return []
+    if id_deporte == "5":
+        return [{"Id": c["Id"], "IdCategoria": c.get("IdCategoria", 0), "Nombre": c["Nombre"]} for c in (cargar_catalogo_rffm() or {}).get("competiciones", [])]
     datos = cargar_datos()
     if not datos: return []
     return datos["competiciones"].get(str(id_deporte), [])
@@ -558,6 +578,9 @@ def get_competiciones(id_deporte: str):
 @app.get("/api/grupos/{id_categoria}/{id_competicion}")
 def get_grupos(id_categoria: str, id_competicion: str):
     if id_categoria == "99": return []
+    for comp in (cargar_catalogo_rffm() or {}).get("competiciones", []):
+        if str(comp["Id"]) == id_competicion:
+            return [{"Id": g["Id"], "Nombre": g["Nombre"]} for g in comp.get("Grupos", [])]
     datos = cargar_datos()
     if not datos: return []
     for id_dep, lista_comps in datos["competiciones"].items():
@@ -565,6 +588,59 @@ def get_grupos(id_categoria: str, id_competicion: str):
             if str(comp["Id"]) == id_competicion:
                 return comp.get("Grupos", [])
     return []
+
+@app.get("/api/equipos_rffm/{id_grupo}")
+def get_equipos_rffm(id_grupo: str):
+    """Equipos de un grupo de la RFFM: [{n: nombre, e: escudo}]"""
+    return ((cargar_catalogo_rffm() or {}).get("equipos") or {}).get(str(id_grupo), [])
+
+_RFFM_SEGUIDOS = "datos_rffm_seguidos.json"
+_rffm_ultimo_disparo = 0.0
+
+class SeguirRFFM(BaseModel):
+    competicion: str
+    grupo: str
+
+@app.post("/api/seguir-rffm")
+def post_seguir_rffm(req: SeguirRFFM):
+    """Apunta el grupo para que el extractor lo descargue. Solo acepta grupos que existen en el catálogo."""
+    global _rffm_ultimo_disparo
+    comp, grupo = req.competicion.strip(), req.grupo.strip()
+    if not (comp.isdigit() and grupo.isdigit()):
+        raise HTTPException(status_code=400, detail="Datos no válidos")
+    cat = cargar_catalogo_rffm() or {}
+    if not any(str(c["Id"]) == comp and any(str(g["Id"]) == grupo for g in c.get("Grupos", [])) for c in cat.get("competiciones", [])):
+        raise HTTPException(status_code=404, detail="Grupo desconocido")
+    clave = f"5_{comp}_0_{grupo}"
+    if clave in ((cargar_datos_rffm() or {}).get("resultados") or {}):
+        return {"status": "ok", "nuevo": False}
+    with github_lock:
+        res = _github_api("GET", _RFFM_SEGUIDOS)
+        lista, sha = [], None
+        if res and "content" in res:
+            lista, sha = json.loads(base64.b64decode(res["content"]).decode("utf-8")), res["sha"]
+        if any(str(x.get("c")) == comp and str(x.get("g")) == grupo for x in lista):
+            nuevo = False
+        else:
+            lista.append({"c": comp, "g": grupo})
+            data = {"message": "Seguir grupo RFFM", "branch": GITHUB_BRANCH,
+                    "content": base64.b64encode(json.dumps(lista, ensure_ascii=False, indent=1).encode("utf-8")).decode("utf-8")}
+            if sha: data["sha"] = sha
+            _github_api("PUT", _RFFM_SEGUIDOS, data)
+            nuevo = True
+    disparado = False
+    if time.time() - _rffm_ultimo_disparo > 600:       # intenta lanzar la descarga ya (necesita permiso de Actions en el token; si no, espera a la siguiente)
+        _rffm_ultimo_disparo = time.time()
+        try:
+            req_d = urllib.request.Request(f"https://api.github.com/repos/{GITHUB_REPO}/actions/workflows/rffm_datos.yml/dispatches", method="POST",
+                                           data=json.dumps({"ref": GITHUB_BRANCH}).encode("utf-8"),
+                                           headers={"Authorization": f"token {os.getenv('GITHUB_TOKEN')}", "Accept": "application/vnd.github.v3+json",
+                                                    "User-Agent": "LigaFutbol-App", "Content-Type": "application/json"})
+            urllib.request.urlopen(req_d, timeout=10)
+            disparado = True
+        except Exception as e:
+            print(f"ℹ️ No se pudo lanzar la descarga RFFM al momento: {type(e).__name__}")
+    return {"status": "ok", "nuevo": nuevo, "descarga_lanzada": disparado}
 
 @app.get("/api/equipos_canal")
 def get_equipos_canal():
@@ -587,7 +663,7 @@ def get_calendario(id_deporte: str, id_competicion: str, id_categoria: str, id_g
             }
         }
 
-    datos = cargar_datos()
+    datos = _datos_deporte(id_deporte)
     if not datos: raise HTTPException(status_code=500, detail="No hay datos")
     key = f"{id_deporte}_{id_competicion}_{id_categoria}_{id_grupo}"
     calendario_guardado = datos["calendario"].get(key)
@@ -611,7 +687,7 @@ def get_resultados(id_deporte: str, id_competicion: str, id_categoria: str, id_g
         partidos_finales.sort(key=lambda x: (x["NumeroJornada"], x["FechaHora"]))
         return partidos_finales
 
-    datos = cargar_datos()
+    datos = _datos_deporte(id_deporte)
     if not datos: return []
     key = f"{id_deporte}_{id_competicion}_{id_categoria}_{id_grupo}"
     return datos["resultados"].get(key, [])
@@ -621,7 +697,7 @@ def get_clasificacion(id_deporte: str, id_competicion: str, id_categoria: str, i
     if id_deporte == "4":
         datos_canal = cargar_datos_canal()
         return datos_canal.get("clasificacion", {}).get(id_categoria, [])
-    datos = cargar_datos()
+    datos = _datos_deporte(id_deporte)
     if not datos: return []
     key = f"{id_deporte}_{id_competicion}_{id_categoria}_{id_grupo}"
     return datos["clasificacion"].get(key, [])
@@ -667,6 +743,10 @@ def get_ics(titulo: str, fecha: str, lugar: str, deporte: str = "2", alarmas: st
             hora_inicio_evento = fecha_dt
             hora_fin_evento = fecha_dt + timedelta(minutes=60)
             descripcion = "Partido de Liga Interna (Escuela Canal)."
+        elif deporte == "5":
+            hora_inicio_evento = fecha_dt - timedelta(minutes=margen)
+            hora_fin_evento = fecha_dt + timedelta(minutes=70)
+            descripcion = f"Convocatoria {margen} min antes.\nEl partido comienza a las {fecha_dt.strftime('%H:%M')}h."
         else:
             hora_inicio_evento = fecha_dt - timedelta(minutes=margen)
             hora_fin_evento = hora_inicio_evento + timedelta(minutes=75 + margen)

@@ -51,6 +51,7 @@
             --header-bg: #2F3640; 
         }
         .theme-canal { --primary-color: #00509E; --secondary-color: #E0F0FF; }
+        .theme-rffm { --primary-color: #D10002; --secondary-color: #FDE8E8; }
         
         html, body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background-color: var(--bg-color); overscroll-behavior-y: none; overflow-x: clip; color: var(--text-main); }
         .hide { display: none !important; }
@@ -303,6 +304,7 @@
         .mcard.otro { border-left-color: #CBD5DB; box-shadow: none; }
         .mcard.fav { background: linear-gradient(0deg, rgba(0,109,111,.05), rgba(0,109,111,.05)), #fff; }
         body.theme-canal .mcard.fav { background: linear-gradient(0deg, rgba(0,80,158,.06), rgba(0,80,158,.06)), #fff; }
+        body.theme-rffm .mcard.fav { background: linear-gradient(0deg, rgba(209,0,2,.06), rgba(209,0,2,.06)), #fff; }
         .mcard.fav { border-left-color: var(--primary-color); }
         .mcard.sin-ficha { cursor: default; }
         .mc-gol { margin-left: auto; font-size: 22px; font-weight: 900; color: #6B7780; font-variant-numeric: tabular-nums; min-width: 28px; text-align: right; }
@@ -532,6 +534,7 @@
             --amber-bg: #3A2D0F; --amber-fg: #F4D58A; --rain-bg: #14304A; --rain-fg: #8FC2F2;
             --red-bg: #3D1C1C; --red-fg: #F5A3A3; --green-bg: #15341F; --green-fg: #8EDCA3; }
         html[data-theme="dark"] .theme-canal { --primary-color: #3B82C4; --secondary-color: #14304A; }
+        html[data-theme="dark"] .theme-rffm { --primary-color: #E0555A; --secondary-color: #3D1C1C; }
         html[data-theme="dark"] body { background-color: var(--bg-color); color: var(--text-main); }
         html[data-theme="dark"] .ag-chip, html[data-theme="dark"] .ag-ir button, html[data-theme="dark"] .ag-filter-sheet,
         html[data-theme="dark"] .cf-caja, html[data-theme="dark"] .ag-resumen .r, html[data-theme="dark"] .mcard,
@@ -595,6 +598,7 @@
         html[data-theme="dark"] .detalle-tabs { background: var(--header-bg); }
         html[data-theme="dark"] .mcard.fav { background: linear-gradient(0deg, rgba(14,148,150,.10), rgba(14,148,150,.10)), var(--card-bg) !important; }
         html[data-theme="dark"] body.theme-canal .mcard.fav { background: linear-gradient(0deg, rgba(59,130,196,.12), rgba(59,130,196,.12)), var(--card-bg) !important; }
+        html[data-theme="dark"] body.theme-rffm .mcard.fav { background: linear-gradient(0deg, rgba(224,85,90,.14), rgba(224,85,90,.14)), var(--card-bg) !important; }
     
         /* Filtro de deporte: icono del deporte sobre fondo de color + iniciales */
         html:root .ag-chip.ag-dep { min-width: 64px; height: 46px; min-height: 46px; padding: 0 12px; gap: 7px; justify-content: center; border-radius: 14px; border: 2px solid var(--c); background: var(--c); color: #fff; font-size: 14px; font-weight: 900; letter-spacing: .2px; opacity: .55; box-shadow: none; }
@@ -996,6 +1000,7 @@
                         <option value="2" selected>Fútbol Sala</option>
                         <option value="3">Voleibol</option>
                         <option value="4">Escuela Canal</option>
+                        <option value="5">Fútbol 7 (RFFM)</option>
                     </select>
                 </div>
                 <div id="div-competicion">
@@ -1618,12 +1623,15 @@
         
         function esCampoExterior(p) { const texto = ((p.Campo || '') + ' ' + (p.CampoJuego?.Nombre || '')).toUpperCase(); return (texto.includes('EXTERIOR') || texto.includes('AIRE LIBRE')); }
         function isCanal() { return equipoActual && equipoActual.idDeporte === "4"; }
+        // Color propio de cada deporte: ECM verde, Canal azul, Fútbol 7 RFFM rojo. Canal y RFFM puntúan 3-1-0 (ECM 2-1-0).
+        function colorDep(id) { return { '4': '#00509E', '5': '#D10002' }[String(id)] || '#006D6F'; }
+        function ptsVictoria(eq) { return eq && (String(eq.idDeporte) === '4' || String(eq.idDeporte) === '5') ? 3 : 2; }
         
         function getDeporteIcon(idDeporte) {
             if (idDeporte === "1") return '<i class="fas fa-basketball-ball text-white text-xl"></i>';
             if (idDeporte === "2") return '<i class="fas fa-futbol text-white text-xl"></i>';
             if (idDeporte === "3") return '<i class="fas fa-volleyball-ball text-white text-xl"></i>';
-            if (idDeporte === "4") return '<i class="fas fa-futbol text-white text-xl"></i>';
+            if (idDeporte === "4" || idDeporte === "5") return '<i class="fas fa-futbol text-white text-xl"></i>';
             return '<i class="fas fa-running text-white text-xl"></i>';
         }
 
@@ -2125,7 +2133,7 @@
 
             equipos.forEach((eq, index) => {
                 const esCanal = (eq.idDeporte === "4");
-                const colorFondo = esCanal ? '#00509E' : '#006D6F';
+                const colorFondo = colorDep(eq.idDeporte);
                 const deporteNombre = eq.nombreDeporte || (esCanal ? 'Fútbol Sala' : 'Deporte');
                 
                 let categoriaNombre = eq.nombreCompeticion || '';
@@ -2181,7 +2189,7 @@
 
         // <agenda-ui>
         const COLORES_HIJO = ['#006D6F', '#8A3A6B', '#B45309', '#1D4ED8', '#4D7C0F', '#BE123C'];
-        const NOMBRES_DEPORTE = { '1': 'Baloncesto', '2': 'Fútbol sala', '3': 'Voleibol', '4': 'Escuela Canal' };
+        const NOMBRES_DEPORTE = { '1': 'Baloncesto', '2': 'Fútbol sala', '3': 'Voleibol', '4': 'Escuela Canal', '5': 'Fútbol 7 (RFFM)' };
         const VISTAS_AGENDA = [['semana', 'Semana'], ['mes', 'Mes']];
         let vistaAgenda = 'mes';   // la agenda abre en los próximos 30 días (no queda vacía entre jornadas)
         let filtroHijo = '';
@@ -2267,7 +2275,7 @@
         }
         function cambiarFiltroHijo(n) { filtroHijo = n; if (window._ultimaAgenda) renderAgendaDesdeDatos(window._ultimaAgenda[0], window._ultimaAgenda[1]); }
         function cambiarFiltroDeporte(d) { filtroDeporte = d; if (window._ultimaAgenda) renderAgendaDesdeDatos(window._ultimaAgenda[0], window._ultimaAgenda[1]); }
-        function colorEquipoAgenda(eq) { return eq && String(eq.idDeporte) === '4' ? '#00509E' : '#006D6F'; }
+        function colorEquipoAgenda(eq) { return colorDep(eq && eq.idDeporte); }
 
         function textoCambio(a) {
             if (!a) return '';
@@ -2300,12 +2308,12 @@
             if (deportes.length > 1) {
                 const info = d => ({
                     '1': ['fa-basketball-ball', 'Baloncesto', 'B'], '2': ['fa-futbol', 'Fútbol sala', 'FS'],
-                    '3': ['fa-volleyball-ball', 'Voleibol', 'V'], '4': ['fa-futbol', 'Fútbol Canal', 'F']
+                    '3': ['fa-volleyball-ball', 'Voleibol', 'V'], '4': ['fa-futbol', 'Fútbol Canal', 'F'], '5': ['fa-futbol', 'Fútbol 7 RFFM', 'F7']
                 }[d] || ['fa-running', NOMBRES_DEPORTE[d] || 'Deporte', (NOMBRES_DEPORTE[d] || 'D').slice(0, 2).toUpperCase()]);
                 const chips = [`<button type="button" class="ag-chip todos" aria-pressed="${filtroDeporte === ''}" onclick="cambiarFiltroDeporte('')">Todos</button>`];
                 deportes.forEach(d => {
                     const [ic, nom, ini] = info(d);
-                    const color = d === '4' ? '#00509E' : '#006D6F';
+                    const color = colorDep(d);
                     chips.push(`<button type="button" class="ag-chip ag-dep" style="--c:${color}" aria-label="${escHtml(nom)}" title="${escHtml(nom)}" aria-pressed="${String(filtroDeporte) === d}" onclick="cambiarFiltroDeporte('${escHtml(d)}')"><i class="fas ${ic}" aria-hidden="true"></i><span>${escHtml(ini)}</span></button>`);
                 });
                 html += `<div class="ag-fila ag-fila-deportes"><div class="ag-chips" role="group" aria-label="Filtrar por deporte">${chips.join('')}</div></div>`;
@@ -2335,7 +2343,7 @@
             const esVisFav = p.EquipoVisitante === eq.equipoFavorito;
             const esCanal = (eq.idDeporte === "4");
             const esPartidoEnCasa = esLocalFav || esCanal;
-            const colorDeporte = esCanal ? '#00509E' : '#006D6F';
+            const colorDeporte = colorDep(eq.idDeporte);
             const dateObj = new Date(p.FechaHora);
             const horaStr = dateObj.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit', hour12: false });
             const descansa = !p.EquipoLocal || !p.EquipoVisitante;
@@ -2365,9 +2373,9 @@
 
             const campo = esCanal
                 ? `<span class="mc-campo" style="background:${colorDeporte};color:#fff">${escHtml(p.Campo || 'Campo')}</span>`
-                : (esCampoExterior(p)
+                : (eq.idDeporte === '5' ? '' : (esCampoExterior(p)
                     ? `<span class="mc-campo" style="background:#FFEDD5;color:#9A3412">Exterior</span>`
-                    : `<span class="mc-campo" style="background:#DBEAFE;color:#1E40AF">Pabellón</span>`);
+                    : `<span class="mc-campo" style="background:#DBEAFE;color:#1E40AF">Pabellón</span>`));
 
             const claveF = registrarFicha(p, eq);
             const iconoRuta = iconoModo(modoViaje(p, eq));
@@ -2804,7 +2812,7 @@
         // Frase destacada del partido, calculada con los resultados del grupo (mínimo 3 partidos jugados por equipo).
         function frasePartido(p, eq, cache) {
             const a = p.EquipoLocal, c = p.EquipoVisitante;
-            const ptsV = eq.idDeporte === '4' ? 3 : 2;
+            const ptsV = ptsVictoria(eq);
             const jug = r => r && r.EquipoLocal && r.EquipoVisitante && (/disputado|jugado|finalizado/i.test(r.EstadoPartido || '') || r.ResultadoEquipoLocal > 0 || r.ResultadoEquipoVisitante > 0);
             const T = {};
             const get = t => T[t] || (T[t] = { pj: 0, gf: 0, gc: 0, pts: 0, sec: [] });
@@ -2915,7 +2923,7 @@
             }
 
             const campoTxt = esCanal ? escHtml(p.Campo || 'Campo') : escHtml((p.CampoJuego?.Nombre || p.Campo || 'Campo por confirmar'));
-            const tipo = esCanal ? '' : (esCampoExterior(p) ? '<span class="fi-etq" style="background:#FFEDD5;color:#9A3412;margin:0 0 0 6px">Exterior</span>' : '<span class="fi-etq" style="background:#DBEAFE;color:#1E40AF;margin:0 0 0 6px">Pabellón</span>');
+            const tipo = (esCanal || eq.idDeporte === '5') ? '' : (esCampoExterior(p) ? '<span class="fi-etq" style="background:#FFEDD5;color:#9A3412;margin:0 0 0 6px">Exterior</span>' : '<span class="fi-etq" style="background:#DBEAFE;color:#1E40AF;margin:0 0 0 6px">Pabellón</span>');
 
             const lineasAviso = [];
             if (aviso) {
@@ -3594,13 +3602,18 @@
             try {
                 const idComp = document.getElementById('select-competicion').value;
                 const idCat = document.getElementById('select-competicion').options[document.getElementById('select-competicion').selectedIndex].getAttribute('data-cat');
-                const res = await fetchWithTimeout(`/api/resultados/${idDep}/${idComp}/${idCat}/${idGrupo}`);
-                const partidos = await res.json();
                 let equiposMap = {};
-                if(Array.isArray(partidos) && partidos.length > 0) partidos.forEach(p => {
-                    if (p.EquipoLocal) equiposMap[p.EquipoLocal] = p.URLEscudoEquipoLocal;
-                    if (p.EquipoVisitante) equiposMap[p.EquipoVisitante] = p.URLEscudoEquipoVisitante;
-                });
+                if (idDep === "5") {   // RFFM: la lista de equipos sale del catálogo del grupo
+                    const lista = await (await fetchWithTimeout(`/api/equipos_rffm/${idGrupo}`)).json();
+                    if (Array.isArray(lista)) lista.forEach(e => { equiposMap[e.n] = e.e; });
+                } else {
+                    const res = await fetchWithTimeout(`/api/resultados/${idDep}/${idComp}/${idCat}/${idGrupo}`);
+                    const partidos = await res.json();
+                    if(Array.isArray(partidos) && partidos.length > 0) partidos.forEach(p => {
+                        if (p.EquipoLocal) equiposMap[p.EquipoLocal] = p.URLEscudoEquipoLocal;
+                        if (p.EquipoVisitante) equiposMap[p.EquipoVisitante] = p.URLEscudoEquipoVisitante;
+                    });
+                }
                 
                 let equiposLista = Object.keys(equiposMap).map(nombre => ({ nombre: nombre, escudo: equiposMap[nombre] })).sort((a, b) => a.nombre.localeCompare(b.nombre));
                 grid.innerHTML = '';
@@ -3716,6 +3729,10 @@
             try { localStorage.setItem('cache_proximo_partido', JSON.stringify(cacheProximoPartido)); } catch {}
             editandoEquipoId = null; 
             vibrar(50);
+            if (idDep === "5") {   // Fútbol 7 RFFM: se apunta el grupo para que el servidor lo descargue
+                fetchWithTimeout('/api/seguir-rffm', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ competicion: String(idComp), grupo: String(selGrupo.value) }), timeout: 15000 })
+                    .then(r => r.json()).then(j => { if (j && j.nuevo) avisar('Grupo nuevo: sus partidos aparecerán en unos minutos (máximo 3 horas).'); }).catch(() => {});
+            }
             syncPush(false);
             volverInicio();
             setTimeout(ofrecerPush, 800);
@@ -3726,8 +3743,8 @@
         async function abrirEquipo(index, tabInicial = 'calendario') {
             cerrarFiltrosAgenda();
             equipoActual = equipos[index];
-            if (equipoActual.idDeporte === "4") document.body.classList.add('theme-canal');
-            else document.body.classList.remove('theme-canal');
+            document.body.classList.toggle('theme-canal', equipoActual.idDeporte === "4");
+            document.body.classList.toggle('theme-rffm', equipoActual.idDeporte === "5");
 
             document.getElementById('titulo-detalle-nombre').innerText = equipoActual.nombre;
             document.getElementById('titulo-detalle-categoria').innerText = equipoActual.nombreCompeticion;
@@ -4045,7 +4062,7 @@
             let campo = '';
             if (!esResultado) {
                 campo = esCanal ? `<span class="mc-campo" style="background:#00509E;color:#fff">${escHtml(p.Campo || 'Campo')}</span>`
-                    : (esCampoExterior(p) ? '<span class="mc-campo" style="background:#FFEDD5;color:#9A3412">Exterior</span>' : '<span class="mc-campo" style="background:#DBEAFE;color:#1E40AF">Pabellón</span>');
+                    : ((equipoActual && equipoActual.idDeporte === '5') ? '' : (esCampoExterior(p) ? '<span class="mc-campo" style="background:#FFEDD5;color:#9A3412">Exterior</span>' : '<span class="mc-campo" style="background:#DBEAFE;color:#1E40AF">Pabellón</span>'));
             }
 
             const mostrarDir = !esResultado && !esJugado && dirCompleta;
@@ -4191,7 +4208,7 @@
                 cont.innerHTML = '<div class="pv-aviso"><i class="fas fa-chart-line"></i> Todavía no hay partidos jugados suficientes para hacer una previsión fiable. Aparecerá en cuanto se jueguen unas jornadas.</div>';
                 return;
             }
-            const ptsV = isCanal() ? 3 : 2;
+            const ptsV = ptsVictoria(equipoActual);
             const pts = {}; equiposN.forEach(t => pts[t] = 0);
             const jugado = r => /disputado|jugado|finalizado/i.test(r.EstadoPartido || '') || r.ResultadoEquipoLocal > 0 || r.ResultadoEquipoVisitante > 0;
             const pend = [];
@@ -4319,7 +4336,7 @@
             
             const btnComp = document.getElementById('btn-compartir-clasificacion');
             if(btnComp) {
-                const primaryRgb = isCanal() ? '0, 80, 158' : '0, 109, 111';
+                const primaryRgb = isCanal() ? '0, 80, 158' : (equipoActual.idDeporte === '5' ? '209, 0, 2' : '0, 109, 111');
                 btnComp.style.backgroundColor = `rgba(${primaryRgb}, 0.05)`;
                 btnComp.style.borderColor = `rgba(${primaryRgb}, 0.2)`;
                 btnComp.style.color = 'var(--primary-color)';
@@ -4376,15 +4393,15 @@
 
                 let rowStyle = "border-color: var(--border-color);";
                 let posColor = esPrimero ? 'text-[#A67C00] font-black' : 'text-gray-600';
-                let ptsColor = esPrimero ? 'text-[#A67C00]' : (isCanal() ? 'text-[#00509E]' : 'text-[#006D6F]');
-                let nameColor = esPrimero ? 'style="color: #A67C00; font-weight: 900;"' : (esFavorito ? `style="color: ${isCanal() ? '#00509E' : '#006D6F'}; font-weight: 900;"` : 'style="color: var(--text-main);"');
+                let ptsColor = esPrimero ? 'text-[#A67C00]' : (isCanal() ? 'text-[#00509E]' : (equipoActual.idDeporte === '5' ? 'text-[#D10002]' : 'text-[#006D6F]'));
+                let nameColor = esPrimero ? 'style="color: #A67C00; font-weight: 900;"' : (esFavorito ? `style="color: ${colorDep(equipoActual.idDeporte)}; font-weight: 900;"` : 'style="color: var(--text-main);"');
                 let crownIcon = esPrimero ? ' <i class="fas fa-crown text-[#A67C00] text-xs ml-1"></i>' : '';
                 let rowClass = '';
 
                 if (esPrimero) {
                     rowStyle = "background-color: rgba(166, 124, 0, 0.15); border-left: 4px solid #A67C00;";
                 } else if (esFavorito) {
-                    rowClass = isCanal() ? 'bg-[#E0F0FF]' : 'bg-[#e6f2f2]';
+                    rowClass = isCanal() ? 'bg-[#E0F0FF]' : (equipoActual.idDeporte === '5' ? 'bg-[#FDE8E8]' : 'bg-[#e6f2f2]');
                 }
 
                 const bal = balance(f);

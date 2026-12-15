@@ -27,6 +27,17 @@ def cargar(ruta):
         return None
 
 
+def cargar_liga(carpeta="."):
+    """datos_liga.json (ECM) + datos_rffm.json (RFFM) fusionados: las claves no chocan (el deporte RFFM es el '5')."""
+    liga, rffm = cargar(os.path.join(carpeta, "datos_liga.json")), cargar(os.path.join(carpeta, "datos_rffm.json"))
+    if not rffm:
+        return liga
+    res = dict(liga or {})
+    for k in ("calendario", "resultados", "clasificacion"):
+        res[k] = {**(res.get(k) or {}), **(rffm.get(k) or {})}
+    return res
+
+
 def parse_fecha(txt):
     try:
         return datetime.fromisoformat(str(txt)[:19])
@@ -279,19 +290,19 @@ def main(argv):
         return 0
 
     if "--recordatorio" in argv:
-        liga, canal = cargar("datos_liga.json"), cargar("datos_canal.json")
+        liga, canal = cargar_liga(), cargar("datos_canal.json")
         ahora = datetime.now(ZoneInfo("Europe/Madrid")).replace(tzinfo=None)
         eventos_por_sub = [(s, resumir(recordatorios_para(s, liga, canal, ahora))) for s in subs]
     elif "--resumen" in argv:
-        liga, canal = cargar("datos_liga.json"), cargar("datos_canal.json")
+        liga, canal = cargar_liga(), cargar("datos_canal.json")
         ahora = datetime.now()
         eventos_por_sub = [(s, resumir(resumenes_para(s, liga, canal, ahora))) for s in subs]
     elif prueba:
         eventos_por_sub = [(s, [{"title": "🔔 Avisos activados", "body": "Esto es una notificación de prueba de Ligas Infantiles.", "tag": "prueba", "url": "/"}]) for s in subs]
     else:
         carpeta = args[0] if args else "."
-        ant_liga, ant_canal = cargar(os.path.join(carpeta, "datos_liga.json")), cargar(os.path.join(carpeta, "datos_canal.json"))
-        nue_liga, nue_canal = cargar("datos_liga.json"), cargar("datos_canal.json")
+        ant_liga, ant_canal = cargar_liga(carpeta), cargar(os.path.join(carpeta, "datos_canal.json"))
+        nue_liga, nue_canal = cargar_liga(), cargar("datos_canal.json")
         if not (ant_liga or ant_canal):
             print("ℹ️ Push: no hay copia anterior; no se compara.")
             return 0

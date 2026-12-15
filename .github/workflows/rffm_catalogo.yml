@@ -1,0 +1,31 @@
+name: Catálogo RFFM (Fútbol 7)
+
+on:
+  schedule:
+    - cron: '40 3 * * 1'   # lunes de madrugada
+  workflow_dispatch:       # botón para lanzarlo a mano (tarda unos 10-15 minutos)
+
+jobs:
+  catalogo:
+    runs-on: ${{ vars.RUNNER || 'ubuntu-24.04' }}
+    timeout-minutes: 45
+    concurrency:
+      group: rffm-catalogo
+      cancel-in-progress: false
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v3
+      - run: python3 -m venv ~/v && ~/v/bin/pip install -q requests
+      - name: Leer competiciones, grupos y equipos
+        env:
+          PYTHONUNBUFFERED: "1"
+        run: ~/v/bin/python extractor_rffm.py --catalogo
+      - name: Guardar en GitHub
+        run: |
+          git config --local user.email "bot@ligafutbol.com"
+          git config --local user.name "LigaFutbol Bot"
+          git add datos_rffm_catalogo.json
+          git diff --staged --quiet || git commit -m "🤖 Catálogo RFFM"
+          git pull --rebase --autostash origin main || true
+          git push
