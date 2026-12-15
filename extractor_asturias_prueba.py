@@ -1,31 +1,28 @@
-"""Prueba de acceso a asturfutbol.es (RFFPA). SOLO LECTURA, pocas peticiones y con pausas.
-Guarda estados HTTP, robots.txt y fragmentos de HTML en datos_asturias_muestra.json. No toca nada más."""
+"""Prueba de acceso a futbolasturiano.es (robots.txt: permitido a todos). SOLO LECTURA, pocas peticiones y con pausas.
+Guarda estados HTTP y el HTML (sin scripts ni estilos) en datos_asturias_muestra.json. No toca nada más."""
 import json
 import re
 import time
 
 import requests
 
-BASE = "https://www.asturfutbol.es"
+BASE = "https://www.futbolasturiano.es"
 UA = {"User-Agent": "Mozilla/5.0 (compatible; LigaFutbol-prueba; uso personal, pocas peticiones)", "Accept-Language": "es-ES,es;q=0.9"}
-RUTAS = [
-    "/robots.txt",
-    "/pnfg/NPcd/NFG_Mov_LstCompeticiones?cod_primaria=&competicion=1&rt=1",
-    "/pnfg/NPcd/NFG_Mov_LstGruposCompeticion?cod_primaria=&buscar=1&codcompeticion=22880347&rt=1",
-    "/pnfg/NPcd/NFG_LstCompeticiones_Vis?NPcd_Page=&cod_primaria=1000123&proxima_vez=1",
-    "/pnfg/NPcd/NFG_VisClasificacion?cod_primaria=1000120&codgrupo=21752238&codcompeticion=9946996",
-    "/pnfg/NPcd/NFG_CmpJornada?cod_primaria=1000120&CodCompeticion=22191385&CodGrupo=22345308&CodTemporada=21&cod_agrupacion=1&CodJornada=1&Sch_Tipo_Juego=1",
-]
+RUTAS = ["/robots.txt", "/sitemap_index.xml", "/categoria/1asturfutbol/", "/categoria/2asturfutbol/", "/categoria/3asturfutbol/"]
 out = {"peticiones": []}
+paginas = {}
 for ruta in RUTAS:
     time.sleep(2)
     r = {"ruta": ruta}
     try:
         resp = requests.get(BASE + ruta, headers=UA, timeout=30)
         txt = resp.text
-        r.update(estado=resp.status_code, tipo=resp.headers.get("content-type"), bytes=len(resp.content), servidor=resp.headers.get("server"),
-                 enlaces=sorted(set(re.findall(r'href="([^"]*(?:codcompeticion|CodCompeticion|codgrupo|CodGrupo|cod_primaria)[^"]*)"', txt, flags=re.I)))[:60],
-                 inicio=txt[:6000] if ruta == "/robots.txt" else re.sub(r"\s+", " ", txt)[:9000])
+        r.update(estado=resp.status_code, tipo=resp.headers.get("content-type"), bytes=len(resp.content))
+        limpio = re.sub(r"<(script|style|svg|noscript)\b.*?</\1>", "", txt, flags=re.S | re.I)
+        limpio = re.sub(r"<!--.*?-->", "", limpio, flags=re.S)
+        limpio = re.sub(r"\s+", " ", limpio)
+        r["html"] = limpio[:120000]
+        r["enlaces"] = sorted(set(re.findall(r'href="(https://www\.futbolasturiano\.es/(?:equipo|evento|jugador)[^"]*)"', txt)))[:40]
     except Exception as e:
         r["error"] = str(e)[:200]
     out["peticiones"].append(r)

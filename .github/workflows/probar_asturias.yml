@@ -1,4 +1,4 @@
-name: Probar acceso a la federación asturiana
+name: Probar acceso a futbolasturiano.es
 
 on:
   workflow_dispatch: # Botón para lanzarlo a mano: hace pocas peticiones de lectura y guarda una muestra
@@ -10,7 +10,7 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v3
-      - name: Leer asturfutbol.es (pocas peticiones, con pausas)
+      - name: Leer futbolasturiano.es (pocas peticiones, con pausas)
         run: |
           python3 -m venv ~/v && ~/v/bin/pip install -q requests
           ~/v/bin/python extractor_asturias_prueba.py
