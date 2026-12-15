@@ -2341,8 +2341,11 @@
         function renderControlesAgenda(conteos) {
             const cont = document.getElementById('agenda-controles');
             if (!cont) return;
-            const nombres = [...new Set(equipos.map(e => e.nombre))];
-            const deportes = [...new Set(equipos.map(e => String(e.idDeporte)))];
+            const visibles = equipos.filter(e => !e.oculto);
+            const nombres = [...new Set(visibles.map(e => e.nombre))];
+            const deportes = [...new Set(visibles.map(e => String(e.idDeporte)))];
+            if (filtroHijo && !nombres.includes(filtroHijo)) filtroHijo = '';
+            if (filtroDeporte && !deportes.includes(String(filtroDeporte))) filtroDeporte = '';
             let html = `<div class="ag-seg" role="group" aria-label="Periodo">` + VISTAS_AGENDA.map(([k, t]) =>
                 `<button type="button" aria-pressed="${vistaAgenda === k}" onclick="cambiarVistaAgenda('${k}')">${t}<span class="n">${conteos[k] ?? 0}</span></button>`).join('') + `</div>`;
 
@@ -2350,7 +2353,7 @@
             if (nombres.length > 1) {
                 const chips = [`<button type="button" class="ag-chip todos" aria-pressed="${filtroHijo === ''}" onclick="cambiarFiltroHijo('')">Todos</button>`];
                 nombres.forEach(n => {
-                    const grupo = equipos.filter(e => e.nombre === n);
+                    const grupo = visibles.filter(e => e.nombre === n);
                     const eq = grupo[0];
                     const avatar = grupo.find(e => (e.escudoFavorito || '').startsWith('data:')) || eq;
                     const custom = (avatar.escudoFavorito || '').startsWith('data:');
@@ -2374,7 +2377,7 @@
                 html += `<div class="ag-fila ag-fila-deportes"><div class="ag-chips" role="group" aria-label="Filtrar por deporte">${chips.join('')}</div></div>`;
             }
 
-            const enAmbito = equipos.filter(e => (!filtroHijo || e.nombre === filtroHijo) && (!filtroDeporte || String(e.idDeporte) === String(filtroDeporte)));
+            const enAmbito = visibles.filter(e => (!filtroHijo || e.nombre === filtroHijo) && (!filtroDeporte || String(e.idDeporte) === String(filtroDeporte)));
             if (enAmbito.length) {
                 html += `<div class="ag-ir-cap">Ir al equipo</div><div class="ag-equipos-ir">` + enAmbito.map(e => `
                     <div class="ag-eq-ir">
