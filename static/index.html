@@ -3731,7 +3731,7 @@
             vibrar(50);
             if (idDep === "5") {   // Fútbol 7 RFFM: se apunta el grupo para que el servidor lo descargue
                 fetchWithTimeout('/api/seguir-rffm', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ competicion: String(idComp), grupo: String(selGrupo.value) }), timeout: 15000 })
-                    .then(r => r.json()).then(j => { if (j && j.nuevo) avisar('Grupo nuevo: sus partidos aparecerán en unos minutos (máximo 3 horas).'); }).catch(() => {});
+                    .then(r => r.json()).then(j => { if (j && j.nuevo) { avisar('Grupo nuevo: sus partidos aparecerán en unos minutos (máximo 3 horas).'); fetch(PUSH_API + '/rffm/lanzar', { method: 'POST' }).catch(() => {}); } }).catch(() => {});
             }
             syncPush(false);
             volverInicio();

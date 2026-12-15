@@ -595,7 +595,6 @@ def get_equipos_rffm(id_grupo: str):
     return ((cargar_catalogo_rffm() or {}).get("equipos") or {}).get(str(id_grupo), [])
 
 _RFFM_SEGUIDOS = "datos_rffm_seguidos.json"
-_rffm_ultimo_disparo = 0.0
 
 class SeguirRFFM(BaseModel):
     competicion: str
@@ -604,7 +603,6 @@ class SeguirRFFM(BaseModel):
 @app.post("/api/seguir-rffm")
 def post_seguir_rffm(req: SeguirRFFM):
     """Apunta el grupo para que el extractor lo descargue. Solo acepta grupos que existen en el catálogo."""
-    global _rffm_ultimo_disparo
     comp, grupo = req.competicion.strip(), req.grupo.strip()
     if not (comp.isdigit() and grupo.isdigit()):
         raise HTTPException(status_code=400, detail="Datos no válidos")
@@ -628,19 +626,7 @@ def post_seguir_rffm(req: SeguirRFFM):
             if sha: data["sha"] = sha
             _github_api("PUT", _RFFM_SEGUIDOS, data)
             nuevo = True
-    disparado = False
-    if time.time() - _rffm_ultimo_disparo > 600:       # intenta lanzar la descarga ya (necesita permiso de Actions en el token; si no, espera a la siguiente)
-        _rffm_ultimo_disparo = time.time()
-        try:
-            req_d = urllib.request.Request(f"https://api.github.com/repos/{GITHUB_REPO}/actions/workflows/rffm_datos.yml/dispatches", method="POST",
-                                           data=json.dumps({"ref": GITHUB_BRANCH}).encode("utf-8"),
-                                           headers={"Authorization": f"token {os.getenv('GITHUB_TOKEN')}", "Accept": "application/vnd.github.v3+json",
-                                                    "User-Agent": "LigaFutbol-App", "Content-Type": "application/json"})
-            urllib.request.urlopen(req_d, timeout=10)
-            disparado = True
-        except Exception as e:
-            print(f"ℹ️ No se pudo lanzar la descarga RFFM al momento: {type(e).__name__}")
-    return {"status": "ok", "nuevo": nuevo, "descarga_lanzada": disparado}
+    return {"status": "ok", "nuevo": nuevo}
 
 @app.get("/api/equipos_canal")
 def get_equipos_canal():

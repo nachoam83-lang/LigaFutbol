@@ -6,6 +6,8 @@
 // 2) scheduled -> Cron Triggers (hora UTC):
 //    · "*/20 6-20 * * SAT,SUN"   lanza el workflow de extracción (fin de semana, cada 20 min)
 //    · "7 6-20/2 * * MON-FRI"    lanza el workflow de extracción (entre semana, cada 2 h)
+//    Con los mismos cron también se lanza el de la RFFM (rffm_datos.yml), pero solo una vez por hora como máximo (minuto < 20).
+//    · POST /rffm/lanzar (desde la app) lanza ya el workflow de la RFFM al apuntar un grupo nuevo (máximo 1 vez cada 5 min)
 //
 // 3) Avisos push: rutas /push/* que guardan las suscripciones de los móviles en un KV PRIVADO (binding "SUBS").
 //    · POST /push/sub    (desde la app)   guarda/renueva una suscripción y los equipos que sigue
@@ -19,6 +21,7 @@
 //    GH_REPO     (texto)   nachoam83-lang/LigaFutbol
 const HOST = "juegosdeportivos.ecmadrid.org";
 const WORKFLOW = "extractor.yml";
+const WORKFLOW_RFFM = "rffm_datos.yml";
 const ORIGENES = ["https://ligapsj.onrender.com", "http://localhost:8000"];
 const TTL_SUB = 60 * 24 * 3600; // 60 días; la app la renueva cada vez que se abre
 
@@ -89,9 +92,9 @@ async function rutaPush(request, env, url) {
   return new Response("not found", { status: 404, headers: c });
 }
 
-async function lanzarWorkflow(env) {
+async function lanzarWorkflow(env, workflow = WORKFLOW) {
   if (!env.GH_TOKEN || !env.GH_REPO) { console.log("Faltan GH_TOKEN o GH_REPO"); return; }
-  const r = await fetch(`https://api.github.com/repos/${env.GH_REPO}/actions/workflows/${WORKFLOW}/dispatches`, {
+  const r = await fetch(`https://api.github.com/repos/${env.GH_REPO}/actions/workflows/${workflow}/dispatches`, {
     method: "POST",
     headers: {
       "Authorization": `Bearer ${env.GH_TOKEN}`,
@@ -108,11 +111,22 @@ async function lanzarWorkflow(env) {
 export default {
   async scheduled(event, env, ctx) {
     ctx.waitUntil(lanzarWorkflow(env));
+    if (new Date(event.scheduledTime).getUTCMinutes() < 20) ctx.waitUntil(lanzarWorkflow(env, WORKFLOW_RFFM));
   },
 
   async fetch(request, env) {
     const url = new URL(request.url);
     if (url.pathname.startsWith("/push/")) return rutaPush(request, env, url);
+    if (url.pathname === "/rffm/lanzar") {
+      const c = cors(request);
+      if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: c });
+      if (request.method !== "POST") return new Response("not found", { status: 404, headers: c });
+      // Solo lanza un workflow fijo y como mucho 1 vez cada 5 minutos (la marca vive en el KV privado)
+      if (env.SUBS && await env.SUBS.get("rffm-lanzar")) return json({ ok: true, omitido: true }, 200, c);
+      if (env.SUBS) await env.SUBS.put("rffm-lanzar", "1", { expirationTtl: 300 });
+      await lanzarWorkflow(env, WORKFLOW_RFFM);
+      return json({ ok: true }, 200, c);
+    }
     if (!env.KEY || request.headers.get("X-Key") !== env.KEY) {
       return new Response("forbidden", { status: 403 });
     }
