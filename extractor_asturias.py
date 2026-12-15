@@ -187,18 +187,12 @@ DEPURAR = [0]
 def datos_de_equipo(slug):
     """Una sola lectura de la página del equipo: escudo (80x80) y estadio/superficie de la sección 'Instalaciones'."""
     h = pedir(f"/equipo/{slug}/")
-    texto = limpio(h)
-    mc = re.search(r"Estadio:?\s*(.+?)\s+Superficie:?\s*(.+?)(?:\s+Iluminaci|\s+Aforo|$)", texto[(texto.find("Instalaciones") if "Instalaciones" in texto else 0):])
-    campo = {"e": mc.group(1).strip()[:80], "s": mc.group(2).strip()[:30]} if mc else {"e": "", "s": ""}
-    if not mc and DEPURAR[0] < 3:   # ayuda para ajustar la lectura si la web cambia
+    sec = re.search(r'id="fa-instalaciones".*?</section>', h, flags=re.S)
+    pares = {limpio(k).lower(): limpio(v) for k, v in re.findall(r'fa-club-table__label">(.*?)</th><td[^>]*>(.*?)</td>', sec.group(0), flags=re.S)} if sec else {}
+    campo = {"e": pares.get("estadio", "")[:80], "s": pares.get("superficie", "")[:30]}
+    if not campo["e"] and DEPURAR[0] < 3 and sec:   # ayuda para ajustar la lectura si la web cambia
         DEPURAR[0] += 1
-        for pal in ("Instalaciones", "Estadio", "estadio"):
-            i = h.find(pal)
-            if i >= 0:
-                print(f"  DEBUG {slug} [{pal}]: {re.sub(chr(10), ' ', h[max(0, i - 200):i + 500])}")
-                break
-        else:
-            print(f"  DEBUG {slug}: sin 'Instalaciones' ni 'Estadio' en el HTML ({len(h)} bytes)")
+        print(f"  DEBUG {slug}: {sec.group(0)[:600]}")
     nombre = ""
     m = re.search(r'class="el-image"[^>]*aspect-ratio: 80 / 80;"[^>]*src="([^"]+)"', h) or re.search(r'property="og:image" content="([^"]+)"', h)
     if m:
