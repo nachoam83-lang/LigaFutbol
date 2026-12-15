@@ -2936,7 +2936,7 @@
                 const fr = frasePartido(p, eq, cache);
                 return `<div class="fi-prev" onclick="cerrarFicha(); irAEquipo(${eq.id}, 'prevision')" role="button" aria-label="Ver la previsión completa del grupo"><h5><span><i class="fas fa-chart-line"></i> Previsión</span><i class="fas fa-chevron-right fi-prev-go" aria-hidden="true"></i></h5>${fr ? `<div class="fi-prev-fr"><span aria-hidden="true">${fr[0]}</span>${escHtml(fr[1])}</div>` : ''}
                     <div class="fi-prev-bar"><b style="width:${wa}%;background:#3E9B6A"></b><b style="width:${emp}%;background:#8A96A3"></b><b style="width:${wc}%;background:#C9A227"></b></div>
-                    <div class="fi-prev-lg"><span>${wa}%<small>${escHtml(acortarNombre(a))}</small></span><span style="text-align:center;align-items:center">${emp}%<small>&nbsp;</small></span><span style="text-align:right;align-items:flex-end">${wc}%<small>${escHtml(acortarNombre(c))}</small></span></div></div>`;
+                    <div class="fi-prev-lg"><span>${wa}%<small>LOCAL</small></span><span style="text-align:center;align-items:center">${emp}%<small>EMPATE</small></span><span style="text-align:right;align-items:flex-end">${wc}%<small>VISITANTE</small></span></div></div>`;
             } catch (e) { return ''; }
         }
         function abrirFicha(clave, desdeEquipo = false) {
