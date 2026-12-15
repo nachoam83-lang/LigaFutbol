@@ -295,8 +295,9 @@
 "t": 2
 },
 "cd-praviano-b": {
-"e": "Santa Catalina",
-"s": "Hierba natural",
+"e": "La Figalona 2",
+"m": 1,
+"s": "Sintético",
 "t": 2
 },
 "cd-raices": {
@@ -440,9 +441,10 @@
 "t": 1
 },
 "condal-club-b": {
-"e": "Alejandro Ortea",
-"s": "Hierba natural",
-"t": 1
+"e": "José Isidoro García Nicieza \"Güelito\"",
+"m": 1,
+"s": "Sintético",
+"t": 2
 },
 "cordoba-cf": {
 "e": "Nuevo Arcángel",
