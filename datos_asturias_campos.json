@@ -598,5 +598,305 @@
 "e": "La Veigona",
 "s": "Hierba natural",
 "t": 1
+},
+"madalena-morcin": {
+"e": "Santa Eulalia",
+"s": "Sintético",
+"t": 1
+},
+"marina-norte-gijon-sports-club": {
+"e": "Braña Sur",
+"s": "Sintético",
+"t": 1
+},
+"marino-de-cudillero": {
+"e": "La Roja",
+"s": "Sintético",
+"t": 1
+},
+"maritimo-rc": {
+"e": "El Pico",
+"s": "Hierba natural",
+"t": 1
+},
+"nalon-cf": {
+"e": "Fumea – Lolo Rodríguez",
+"s": "Hierba natural",
+"t": 1
+},
+"navarro-cf": {
+"e": "Tabiella",
+"s": "Hierba natural",
+"t": 1
+},
+"navia-cf": {
+"e": "El Pardo",
+"s": "Hierba ntural",
+"t": 1
+},
+"ourense-cf": {
+"e": "O Couto",
+"s": "Hierba natural",
+"t": 1
+},
+"oviedo-city-fc": {
+"e": "Díaz Vega",
+"s": "",
+"t": 1
+},
+"podes-cf": {
+"e": "Buylla",
+"s": "Hierba natural",
+"t": 1
+},
+"pontevedra-cf": {
+"e": "Pasarón",
+"s": "",
+"t": 1
+},
+"posada-1949": {
+"e": "La Corredoria",
+"s": "Sintético",
+"t": 1
+},
+"puerto-vega-cf": {
+"e": "El campón",
+"s": "Hierba natural",
+"t": 1
+},
+"pumarin-cf": {
+"e": "Luis Oliver",
+"s": "Sintético",
+"t": 1
+},
+"quintueles-cf": {
+"e": "Les Mariñes",
+"s": "Hierba natural",
+"t": 1
+},
+"racing-club-de-ferrol": {
+"e": "A Malata",
+"s": "Hierba natural",
+"t": 1
+},
+"rayo-cantabria": {
+"e": "El Sardinero",
+"s": "",
+"t": 1
+},
+"rayo-carbayin": {
+"e": "El Terreru",
+"s": "Hierba natural",
+"t": 1
+},
+"rayo-gijones": {
+"e": "Maximino Martínez Suárez",
+"s": "",
+"t": 1
+},
+"rayo-mercadin": {
+"e": "Matalablima",
+"s": "",
+"t": 1
+},
+"rc-celta-fortuna": {
+"e": "Balaídos",
+"s": "",
+"t": 1
+},
+"rc-deportivo-fabril-2": {
+"e": "Abegondo",
+"s": "",
+"t": 1
+},
+"rcd-mallorca": {
+"e": "Son Moix",
+"s": "",
+"t": 1
+},
+"real-aviles-industrial": {
+"e": "Román Suárez Puerta",
+"s": "Hierba natural",
+"t": 1
+},
+"real-aviles-industrial-b": {
+"e": "La Toba II",
+"s": "Sintético",
+"t": 1
+},
+"real-juvencia": {
+"e": "Quintana",
+"s": "Hierba natural",
+"t": 1
+},
+"real-juvencia-b": {
+"e": "Quintana",
+"s": "Hierba natural",
+"t": 1
+},
+"real-oviedo": {
+"e": "Nuevo Carlos Tartiere",
+"s": "Hierba natural",
+"t": 1
+},
+"real-oviedo-vetusta": {
+"e": "El Requexón",
+"s": "Hierba natural",
+"t": 1
+},
+"real-sociedad-b": {
+"e": "Anoeta",
+"s": "",
+"t": 1
+},
+"real-sporting": {
+"e": "El Molinón – Enrique Castro «Quini»",
+"s": "Hierba natural",
+"t": 1
+},
+"real-tapia": {
+"e": "A Xungueira",
+"s": "Hierba natural",
+"t": 1
+},
+"real-titanico": {
+"e": "Las Tolvas",
+"s": "Hierba natural",
+"t": 1
+},
+"real-titanico-b": {
+"e": "Las Tolvas",
+"s": "Hierba natural",
+"t": 1
+},
+"real-union-club": {
+"e": "Stadium Gal",
+"s": "",
+"t": 1
+},
+"real-valladolid-cf": {
+"e": "José Zorrilla",
+"s": "",
+"t": 1
+},
+"ribadesella-cf": {
+"e": "Oreyana",
+"s": "Sintético",
+"t": 1
+},
+"rosal-cf": {
+"e": "La Pixarra",
+"s": "",
+"t": 1
+},
+"rs-gimnastica-de-torrelavega": {
+"e": "El Malecón",
+"s": "Hierba natural",
+"t": 1
+},
+"salas-cd": {
+"e": "El Zaguán",
+"s": "Hierba natural",
+"t": 1
+},
+"santiago-de-aller": {
+"e": "Federico Mulas",
+"s": "Hierba natural",
+"t": 1
+},
+"scd-campomanes": {
+"e": "El Molín",
+"s": "Hierba natural",
+"t": 1
+},
+"scdr-la-corredoria": {
+"e": "Díaz Vega",
+"s": "Sintético",
+"t": 1
+},
+"sd-amorebieta": {
+"e": "Urritxe",
+"s": "Hierba natural",
+"t": 1
+},
+"sd-at-camocha": {
+"e": "Vega",
+"s": "Sintético",
+"t": 1
+},
+"sd-colloto": {
+"e": "El Nora",
+"s": "Hierba natural",
+"t": 1
+},
+"sd-colloto-b": {
+"e": "El Nora",
+"s": "Hierba natural",
+"t": 1
+},
+"sd-compostela": {
+"e": "Vero Boquete",
+"s": "",
+"t": 1
+},
+"sd-eibar": {
+"e": "Ipurua",
+"s": "",
+"t": 1
+},
+"sd-eibar-b": {
+"e": "Ciudad Deportiva Areitio",
+"s": "",
+"t": 1
+},
+"sd-gernika": {
+"e": "Urbieta",
+"s": "Sintético",
+"t": 1
+},
+"sd-lenense": {
+"e": "El Sotón",
+"s": "Sintético",
+"t": 1
+},
+"sd-lenense-b": {
+"e": "El Sotón",
+"s": "Sintético",
+"t": 1
+},
+"sd-narcea": {
+"e": "El Reguerón",
+"s": "Sintético",
+"t": 1
+},
+"sd-ponferradina": {
+"e": "El Toralín",
+"s": "",
+"t": 1
+},
+"sestao-river": {
+"e": "Las Llanas",
+"s": "",
+"t": 1
+},
+"siderurgico-cf": {
+"e": "Santo Domingo",
+"s": "Sintético",
+"t": 1
+},
+"sporting-atletico": {
+"e": "Mareo",
+"s": "",
+"t": 1
+},
+"sporting-c": {
+"e": "Mareo",
+"s": "",
+"t": 1
+},
+"triple-a-gijon": {
+"e": "Colegio Inmaculada",
+"s": "Sintético",
+"t": 1
 }
 }
