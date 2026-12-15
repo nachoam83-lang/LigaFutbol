@@ -1153,6 +1153,26 @@
         });
         if (equiposModificados) localStorage.setItem('equipos_liga', JSON.stringify(equipos));
 
+        // Fútbol 7 RFFM: los equipos guardados antes de arreglar los escudos tienen una dirección antigua; se renueva desde el catálogo.
+        async function repararEscudosRFFM() {
+            const valido = u => /^\/rffm-escudo\/[0-9a-f]{16}\.png$/.test(u || '');
+            const malos = equipos.filter(e => e.idDeporte === '5' && (!valido(e.escudoOficial) || (!valido(e.escudoFavorito) && !String(e.escudoFavorito || '').startsWith('data:'))));
+            if (!malos.length) return false;
+            let cambio = false;
+            for (const e of malos) {
+                try {
+                    const lista = await (await fetch(`/api/equipos_rffm/${e.idGrupo}`)).json();
+                    const f = (lista || []).find(x => x.n === e.equipoFavorito);
+                    if (!f || !valido(f.e)) continue;
+                    e.escudoOficial = f.e;
+                    if (!String(e.escudoFavorito || '').startsWith('data:')) e.escudoFavorito = f.e;
+                    cambio = true;
+                } catch (err) {}
+            }
+            if (cambio) try { localStorage.setItem('equipos_liga', JSON.stringify(equipos)); } catch (err) {}
+            return cambio;
+        }
+
         let userSettings = JSON.parse(localStorage.getItem('user_settings')) || { 
             homeAddress: '', 
             homeLat: null, 
@@ -2170,6 +2190,7 @@
         document.addEventListener('DOMContentLoaded', () => {
             actualizarEtiquetaDesplegableAgenda();
             cargarAgendaFamiliar();
+            repararEscudosRFFM().then(c => { if (c) cargarAgendaFamiliar(); });
             cargarGrupos();
             comprobarAvisosAdmin();
 
