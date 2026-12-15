@@ -1,0 +1,24 @@
+name: Probar acceso a la federación asturiana
+
+on:
+  workflow_dispatch: # Botón para lanzarlo a mano: hace pocas peticiones de lectura y guarda una muestra
+
+jobs:
+  probar:
+    runs-on: ${{ vars.RUNNER || 'ubuntu-24.04' }}
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v3
+      - name: Leer asturfutbol.es (pocas peticiones, con pausas)
+        run: |
+          python3 -m venv ~/v && ~/v/bin/pip install -q requests
+          ~/v/bin/python extractor_asturias_prueba.py
+      - name: Guardar la muestra en GitHub
+        run: |
+          git config --local user.email "bot@ligafutbol.com"
+          git config --local user.name "LigaFutbol Bot"
+          git add datos_asturias_muestra.json
+          git diff --staged --quiet || git commit -m "🤖 Muestra de datos Asturias (prueba)"
+          git pull --rebase --autostash origin main || true
+          git push
