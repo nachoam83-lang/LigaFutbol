@@ -219,6 +219,15 @@ WIKI_ESCUDOS = {
     "cordoba-cf": "Córdoba CF", "ud-las-palmas": "UD Las Palmas", "real-valladolid-cf": "Real Valladolid", "cd-tenerife": "CD Tenerife",
     "cd-eldense": "CD Eldense", "cd-leganes": "CD Leganés", "albacete-balompie": "Albacete Balompié", "real-sociedad-b": "Real Sociedad",
     "cadiz-cf": "Cádiz CF", "ad-ceuta-fc": "AD Ceuta FC",
+    # Primera/Segunda/Tercera RFEF y otros clubes con artículo propio (los filiales usan el escudo del primer equipo)
+    "ad-merida": "AD Mérida", "arenas-club": "Arenas Club de Getxo", "arosa-sc": "Arosa SC", "athletic-club-b": "Athletic Bilbao",
+    "barakaldo-cf": "Barakaldo CF", "bergantinos-cf": "Bergantiños FC", "cd-coria": "CD Coria", "cd-mirandes": "CD Mirandés",
+    "coruxo-fc": "Coruxo FC", "cp-cacereno": "CP Cacereño", "cultural-leonesa": "Cultural y Deportiva Leonesa",
+    "dep-alaves-b": "Deportivo Alavés", "rc-deportivo-fabril-2": "Deportivo Fabril", "sd-gernika": "SD Gernika Club",
+    "sestao-river": "Sestao River Club", "ourense-cf": "Ourense CF", "pontevedra-cf": "Pontevedra CF",
+    "racing-club-de-ferrol": "Racing de Ferrol", "real-union-club": "Real Unión", "rs-gimnastica-de-torrelavega": "Gimnástica de Torrelavega",
+    "sd-compostela": "SD Compostela", "sd-eibar-b": "SD Eibar", "ud-logrones": "UD Logroñés", "ud-ourense-2": "UD Ourense",
+    "unionistas-de-salamanca-cf": "Unionistas de Salamanca CF", "zamora-cf": "Zamora CF", "club-portugalete": "Club Portugalete",
 }
 
 
