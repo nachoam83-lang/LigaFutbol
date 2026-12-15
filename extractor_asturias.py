@@ -23,7 +23,7 @@ MAX_GOLEADORES = 40
 DIR_ESC = "static/escudos/ast"
 ARCH_ESC = "datos_asturias_escudos.json"   # slug del equipo -> nombre del archivo de su escudo ("" si no tiene)
 ARCH_CAMPOS = "datos_asturias_campos.json" # slug del equipo -> {"e": estadio, "s": superficie} (el campo de sus partidos en casa)
-ZONA = {70001: "Asturias, España", 70002: "Asturias, España", 70003: "Asturias, España"}   # para acotar la búsqueda del mapa; el resto, "España"
+ZONA = {70001: "Asturias, España", 70002: "Asturias, España", 70003: "Asturias, España", 70004: "Asturias, España"}   # para acotar la búsqueda del mapa; el resto, "España"
 MAX_ESCUDOS_POR_VUELTA = 60                # límite de páginas de equipo por ejecución (se completa en las siguientes)
 # (id competición, nombre, ruta). De mejor a peor nivel. Cada página puede traer varios grupos.
 COMPETICIONES = [
@@ -295,10 +295,35 @@ def completar_equipos(slugs, escudos, campos):
             print(f"  ⚠️ {slug}: {str(e)[:120]}")
 
 
+# Municipio de los equipos de fuera de Asturias (o de Asturias con campo ambiguo): evita que el mapa busque "Pasarón" en cualquier sitio de España
+MUNICIPIO = {
+    "cd-castellon": "Castellón de la Plana", "ud-almeria-2": "Almería", "granada-cf": "Granada", "girona-fc": "Girona", "rcd-mallorca": "Palma de Mallorca",
+    "burgos-cf": "Burgos", "sd-eibar": "Eibar", "cordoba-cf": "Córdoba", "ud-las-palmas": "Las Palmas de Gran Canaria", "real-valladolid-cf": "Valladolid",
+    "real-oviedo": "Oviedo, Asturias", "real-sporting": "Gijón, Asturias", "cd-tenerife": "Santa Cruz de Tenerife", "ce-sabadell-fc": "Sabadell", "cd-eldense": "Elda, Alicante",
+    "fc-andorra": "Encamp, Andorra", "cd-leganes": "Leganés, Madrid", "albacete-balompie": "Albacete", "rc-celta-fortuna": "Vigo", "real-sociedad-b": "San Sebastián",
+    "cadiz-cf": "Cádiz", "ad-ceuta-fc": "Ceuta", "cd-lugo": "Lugo", "ud-logrones": "Logroño", "athletic-club-b": "Lezama, Bizkaia", "real-aviles-industrial": "Avilés, Asturias",
+    "ad-merida": "Mérida, Badajoz", "real-union-club": "Irún", "cd-mirandes": "Miranda de Ebro", "pontevedra-cf": "Pontevedra", "cd-extremadura": "Almendralejo, Badajoz",
+    "sd-ponferradina": "Ponferrada", "racing-club-de-ferrol": "Ferrol", "barakaldo-cf": "Barakaldo", "cultural-leonesa": "León", "zamora-cf": "Zamora", "cp-cacereno": "Cáceres",
+    "cd-coria": "Coria, Cáceres", "unionistas-de-salamanca-cf": "Salamanca", "rc-deportivo-fabril-2": "Abegondo, A Coruña", "arenas-club": "Getxo", "ud-ourense-2": "Ourense",
+    "sestao-river": "Sestao", "dep-alaves-b": "Vitoria-Gasteiz", "sd-eibar-b": "Eibar", "real-oviedo-vetusta": "Oviedo, Asturias", "sd-compostela": "Santiago de Compostela",
+    "club-portugalete": "Portugalete", "bergantinos-cf": "Carballo, A Coruña", "cd-basconia": "Basauri", "coruxo-fc": "Vigo", "ourense-cf": "Ourense", "sd-amorebieta": "Amorebieta-Etxano",
+    "sd-gernika": "Gernika-Lumo", "rayo-cantabria": "Santander", "ud-llanera": "Llanera, Asturias", "arosa-sc": "Vilagarcía de Arousa", "rs-gimnastica-de-torrelavega": "Torrelavega",
+    "club-marino-de-luanco": "Luanco, Asturias", "atletico-astorga-fc": "Astorga, León",
+}
+PROFESIONALES = {s for s in list(MUNICIPIO)[:23]} | {"cd-lugo", "ud-logrones", "athletic-club-b", "ad-merida", "real-union-club", "cd-mirandes", "pontevedra-cf", "cd-extremadura",
+    "sd-ponferradina", "racing-club-de-ferrol", "barakaldo-cf", "cultural-leonesa", "zamora-cf", "cp-cacereno", "unionistas-de-salamanca-cf"}
+
+
 def aplicar_campo(p, campos, zona):
-    c = (campos.get(p.get("SlugLocal")) or {}).get("e", "")
+    slug = p.get("SlugLocal")
+    c = (campos.get(slug) or {}).get("e", "")
+    muni = MUNICIPIO.get(slug)
+    zona = (muni if muni and "Andorra" in muni else f"{muni}, España") if muni else zona
+    d = c
+    if c and slug in PROFESIONALES and not re.search(r"estadio|stadium|ciudad|campo|complejo|instalaciones|municipal", c, re.I):
+        d = "Estadio " + c
     p["Campo"] = c
-    p["CampoJuego"] = {"Nombre": c, "Direccion": c, "CP": "", "Municipio": zona if c else ""}
+    p["CampoJuego"] = {"Nombre": c, "Direccion": d, "CP": "", "Municipio": zona if c else ""}
 
 
 def main():
