@@ -603,10 +603,19 @@ def _esc_rffm(url):
 
 _RE_COD_CAMPO = re.compile(r"\s*\((?:[A-Z]{1,3})\)")
 
+# Campos cuyo nombre solo no basta para Google Maps (dirección oficial: Comunidad de Madrid, centros educativos).
+_DIRECCIONES_CAMPO_RFFM = {
+    "COLEGIO NUESTRA SEÑORA DEL RECUERDO": "Colegio Nuestra Señora del Recuerdo, Plaza del Duque de Pastrana 5, 28036",
+}
+
 def _campo_rffm(nombre):
     """La RFFM solo da el nombre del campo ('EL PARDO - MINGORRUBIO (HA)(HA)'): se limpia y se acota a Madrid para que el mapa no lo busque en otro país."""
     n = _RE_COD_CAMPO.sub("", nombre or "")
-    return re.sub(r"\s+", " ", n.replace(" - ", ", ")).strip(" ,")
+    n = re.sub(r"\bNTRA\.?", "NUESTRA", n, flags=re.I)
+    n = re.sub(r"\bSRA\.?", "SEÑORA", n, flags=re.I)
+    n = re.sub(r"\bCOL\.(?=\s)", "COLEGIO", n, flags=re.I)
+    n = re.sub(r"\s+", " ", n.replace(" - ", ", ")).strip(" ,")
+    return _DIRECCIONES_CAMPO_RFFM.get(n.upper(), n)
 
 def _reescribir_escudos(obj):
     if isinstance(obj, list): return [_reescribir_escudos(x) for x in obj]
