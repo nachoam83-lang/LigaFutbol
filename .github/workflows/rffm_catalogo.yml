@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: '40 3 * * 1'   # lunes de madrugada
   workflow_dispatch:       # botón para lanzarlo a mano (tarda unos 10-15 minutos)
+    inputs:
+      solo_escudos:
+        description: 'Solo descargar escudos (rápido, usa el catálogo ya guardado)'
+        type: boolean
+        default: false
 
 jobs:
   catalogo:
@@ -16,16 +21,16 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v3
-      - run: python3 -m venv ~/v && ~/v/bin/pip install -q requests
+      - run: python3 -m venv ~/v && ~/v/bin/pip install -q requests pillow
       - name: Leer competiciones, grupos y equipos
         env:
           PYTHONUNBUFFERED: "1"
-        run: ~/v/bin/python extractor_rffm.py --catalogo
+        run: ~/v/bin/python extractor_rffm.py ${{ inputs.solo_escudos && '--escudos' || '--catalogo' }}
       - name: Guardar en GitHub
         run: |
           git config --local user.email "bot@ligafutbol.com"
           git config --local user.name "LigaFutbol Bot"
-          git add datos_rffm_catalogo.json
+          git add datos_rffm_catalogo.json static/escudos/rffm
           git diff --staged --quiet || git commit -m "🤖 Catálogo RFFM"
           git pull --rebase --autostash origin main || true
           git push

@@ -2,12 +2,15 @@
 
 Dos modos:
   python extractor_rffm.py --catalogo   -> datos_rffm_catalogo.json (competiciones, grupos y equipos de cada grupo). Lento (~10 min), 1 vez por semana.
+  python extractor_rffm.py --escudos    -> solo descarga los escudos del catálogo ya guardado (~5 min).
   python extractor_rffm.py              -> datos_rffm.json (calendario, resultados y clasificación SOLO de los grupos seguidos).
 
 Los grupos seguidos salen de datos_rffm_seguidos.json (lo rellena la app al guardar un equipo) y de las suscripciones push (Worker).
 Usa solo páginas permitidas por robots.txt (calendario y clasificaciones). No toca fichaequipo, fichajugador ni acta-partido.
 Los datos se guardan en el mismo formato que ECM (deporte "5") para reutilizar la app.
 """
+import hashlib
+import io
 import json
 import os
 import re
@@ -24,6 +27,7 @@ TIPOJUEGO = "2"          # Fútbol-7
 ID_DEPORTE = "5"         # id interno de la app para "Fútbol 7 (RFFM)"
 PAUSA = 1.5
 ARCH_CATALOGO, ARCH_DATOS, ARCH_SEGUIDOS = "datos_rffm_catalogo.json", "datos_rffm.json", "datos_rffm_seguidos.json"
+DIR_ESC = os.path.join("static", "escudos", "rffm")   # carpeta ya ignorada por Render (static/escudos/**)
 SESION = requests.Session()
 SESION.headers.update(UA)
 
@@ -75,6 +79,42 @@ def escudo(ruta):
     return ruta if ruta.startswith("http") else BASE + ruta
 
 
+def nombre_escudo(url):
+    """Nombre del archivo local de un escudo. La app calcula el mismo nombre (main.py) a partir de la URL original."""
+    return hashlib.sha1(url.split("?")[0].encode("utf-8")).hexdigest()[:16] + ".png"
+
+
+def bajar_escudos(urls, maximo=80):
+    """Descarga los escudos que faltan (reducidos a 96 px, PNG) a static/escudos/rffm. Desde la web de la RFFM no se pueden enlazar directamente."""
+    try:
+        from PIL import Image
+    except ImportError:
+        print("⚠️ Falta Pillow: no se guardan escudos.")
+        return
+    os.makedirs(DIR_ESC, exist_ok=True)
+    nuevos = fallos = 0
+    for u in sorted({u for u in urls if u and u.startswith(BASE + "/pnfg/pimg/")}):
+        ruta = os.path.join(DIR_ESC, nombre_escudo(u))
+        if os.path.exists(ruta):
+            continue
+        if nuevos + fallos >= maximo:
+            print(f"ℹ️ Límite de {maximo} escudos por pasada; el resto en la siguiente.")
+            break
+        try:
+            time.sleep(0.5)
+            r = SESION.get(u, timeout=30)
+            if r.status_code != 200 or not r.headers.get("content-type", "").startswith("image/"):
+                raise RuntimeError(f"HTTP {r.status_code} {r.headers.get('content-type')}")
+            im = Image.open(io.BytesIO(r.content)).convert("RGBA")
+            im.thumbnail((96, 96))
+            im.save(ruta, "PNG", optimize=True)
+            nuevos += 1
+        except Exception as e:
+            fallos += 1
+            print(f"⚠️ Escudo {u.split('/')[-1]}: {e}")
+    print(f"🛡️ Escudos nuevos: {nuevos} · fallidos: {fallos}")
+
+
 def fecha_iso(fecha, hora):
     """'07-10-2026' + '19:00' -> '2026-10-07T19:00:00' (sin hora -> 00:00, la app lo toma como 'sin hora')."""
     try:
@@ -121,6 +161,7 @@ def catalogo():
                 equipos[gid] = previo.get(gid, [])
                 print(f"⚠️ {c['nombre']} · {g['nombre']}: {e}")
     res = {"temporada": temporada, "generado": datetime.now().isoformat(timespec="seconds"), "competiciones": salida, "equipos": equipos}
+    bajar_escudos([e["e"] for v in equipos.values() for e in v], maximo=600)
     if len(salida) < 5 or len(equipos) < 50:
         print("❌ Catálogo sospechosamente pequeño; no se guarda.")
         return 1
@@ -244,6 +285,9 @@ def datos():
     if seg and fallos == len(seg) and not out["resultados"]:
         print("❌ Todas las peticiones fallaron; no se sobrescribe el archivo.")
         return 1
+    urls = [p.get(k) for l in out["resultados"].values() for p in l for k in ("URLEscudoEquipoLocal", "URLEscudoEquipoVisitante")]
+    urls += [f.get("URLEscudo") for l in out["clasificacion"].values() for f in l]
+    bajar_escudos(urls)
     nuevo = json.dumps(out, ensure_ascii=False, separators=(",", ":"))
     ant = {k: v for k, v in previo.items() if k != "generado"}
     if json.dumps({k: v for k, v in out.items() if k != "generado"}, ensure_ascii=False, separators=(",", ":")) == json.dumps(ant, ensure_ascii=False, separators=(",", ":")):
@@ -255,5 +299,13 @@ def datos():
     return 0
 
 
+def solo_escudos():
+    """Descarga los escudos del catálogo ya guardado (sin volver a leer los 301 grupos)."""
+    with open(ARCH_CATALOGO, encoding="utf-8") as f:
+        cat = json.load(f)
+    bajar_escudos([e["e"] for v in cat["equipos"].values() for e in v], maximo=600)
+    return 0
+
+
 if __name__ == "__main__":
-    sys.exit(catalogo() if "--catalogo" in sys.argv else datos())
+    sys.exit(catalogo() if "--catalogo" in sys.argv else solo_escudos() if "--escudos" in sys.argv else datos())

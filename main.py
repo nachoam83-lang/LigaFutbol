@@ -590,17 +590,16 @@ def get_grupos(id_categoria: str, id_competicion: str):
                 return comp.get("Grupos", [])
     return []
 
-# Escudos de la RFFM: se sirven desde nuestro dominio (la RFFM no deja enlazarlos desde otras webs) y se guardan en disco temporal,
-# no en el repositorio. Los JSON conservan la URL original; aquí se reescribe al servirla.
-_RFFM_ESC_BASE = "https://www.rffm.es/pnfg/pimg/Clubes/"
+# Escudos de la RFFM: la web de la RFFM no deja enlazarlos desde otras webs, así que el extractor los guarda reducidos (96 px) en
+# static/escudos/rffm/<hash>.png. Aquí se reescribe la URL original a /rffm-escudo/<hash>.png al servir los datos.
+_RFFM_ESC_BASE = "https://www.rffm.es/pnfg/pimg/"
 _RFFM_ESC_DIR = os.path.join(tempfile.gettempdir(), "rffm_escudos")
-_RFFM_ESC_TIPOS = {".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".gif": "image/gif", ".bmp": "image/bmp", ".webp": "image/webp"}
+_RE_ESC_RFFM = re.compile(r"[0-9a-f]{16}\.png")
 
 def _esc_rffm(url):
     if not isinstance(url, str) or not url.startswith("https://www.rffm.es"): return url
     if not url.startswith(_RFFM_ESC_BASE): return ""
-    nombre = url[len(_RFFM_ESC_BASE):].split("?")[0]
-    return "/rffm-escudo/" + urllib.parse.quote(nombre) if nombre else ""
+    return "/rffm-escudo/" + hashlib.sha1(url.split("?")[0].encode("utf-8")).hexdigest()[:16] + ".png"
 
 def _reescribir_escudos(obj):
     if isinstance(obj, list): return [_reescribir_escudos(x) for x in obj]
@@ -628,6 +627,26 @@ def get_escudo_rffm(nombre: str):
         raise HTTPException(status_code=404, detail="No disponible")
     with open(ruta, "wb") as f: f.write(datos)
     return Response(content=datos, media_type=_RFFM_ESC_TIPOS[ext], headers=cab)
+
+@app.get("/rffm-escudo/{nombre}")
+def get_escudo_rffm(nombre: str):
+    """Sirve un escudo: 1) el desplegado con la app, 2) caché en disco temporal, 3) GitHub (los escudos nuevos llegan sin nuevo despliegue)."""
+    if not _RE_ESC_RFFM.fullmatch(nombre):
+        raise HTTPException(status_code=404, detail="No existe")
+    cab = {"Cache-Control": "public, max-age=2592000"}
+    os.makedirs(_RFFM_ESC_DIR, exist_ok=True)
+    for ruta in (os.path.join("static", "escudos", "rffm", nombre), os.path.join(_RFFM_ESC_DIR, nombre)):
+        if os.path.exists(ruta):
+            with open(ruta, "rb") as f: return Response(content=f.read(), media_type="image/png", headers=cab)
+    try:
+        req = urllib.request.Request(RAW_BASE + "static/escudos/rffm/" + nombre, headers={"User-Agent": "LigaFutbol-App"})
+        with urllib.request.urlopen(req, timeout=10) as r:
+            datos = r.read(300 * 1024 + 1)
+        if not datos.startswith(b"\x89PNG") or len(datos) > 300 * 1024: raise ValueError("no es un PNG válido")
+    except Exception as e:
+        raise HTTPException(status_code=404, detail="No disponible")
+    with open(os.path.join(_RFFM_ESC_DIR, nombre), "wb") as f: f.write(datos)
+    return Response(content=datos, media_type="image/png", headers=cab)
 
 @app.get("/api/equipos_rffm/{id_grupo}")
 def get_equipos_rffm(id_grupo: str):
