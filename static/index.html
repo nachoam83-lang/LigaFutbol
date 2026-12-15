@@ -7,7 +7,7 @@
     <!-- ═══════════════════════════════════════════════════════════════════ -->
     <!--  #Indice_de_version                                                -->
     <!--  Versión actual: v1.07.00                                           -->
-    <!--  Fecha: 15/12/2026                                                 -->
+    <!--  Fecha: 17/12/2026                                                 -->
     <!--  Cambios: Incorporación de nuevas competiciones (Fútbol 7 RFFM)  -->
     <!-- ═══════════════════════════════════════════════════════════════════ -->
     <link rel="apple-touch-icon" href="/static/logo.png">
@@ -52,6 +52,7 @@
         }
         .theme-canal { --primary-color: #00509E; --secondary-color: #E0F0FF; }
         .theme-rffm { --primary-color: #D10002; --secondary-color: #FDE8E8; }
+        .theme-ast { --primary-color: #6D28D9; --secondary-color: #EDE9FE; }
         
         html, body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background-color: var(--bg-color); overscroll-behavior-y: none; overflow-x: clip; color: var(--text-main); }
         .hide { display: none !important; }
@@ -304,6 +305,7 @@
         .mcard.otro { border-left-color: #CBD5DB; box-shadow: none; }
         .mcard.fav { background: linear-gradient(0deg, rgba(0,109,111,.05), rgba(0,109,111,.05)), #fff; }
         body.theme-canal .mcard.fav { background: linear-gradient(0deg, rgba(0,80,158,.06), rgba(0,80,158,.06)), #fff; }
+        body.theme-ast .mcard.fav { background: linear-gradient(0deg, rgba(109,40,217,.06), rgba(109,40,217,.06)), #fff; }
         body.theme-rffm .mcard.fav { background: linear-gradient(0deg, rgba(209,0,2,.06), rgba(209,0,2,.06)), #fff; }
         .mcard.fav { border-left-color: var(--primary-color); }
         .mcard.sin-ficha { cursor: default; }
@@ -535,6 +537,7 @@
             --amber-bg: #3A2D0F; --amber-fg: #F4D58A; --rain-bg: #14304A; --rain-fg: #8FC2F2;
             --red-bg: #3D1C1C; --red-fg: #F5A3A3; --green-bg: #15341F; --green-fg: #8EDCA3; }
         html[data-theme="dark"] .theme-canal { --primary-color: #3B82C4; --secondary-color: #14304A; }
+        html[data-theme="dark"] .theme-ast { --primary-color: #A78BFA; --secondary-color: #2E1F4F; }
         html[data-theme="dark"] .theme-rffm { --primary-color: #E0555A; --secondary-color: #3D1C1C; }
         html[data-theme="dark"] body { background-color: var(--bg-color); color: var(--text-main); }
         html[data-theme="dark"] .ag-chip, html[data-theme="dark"] .ag-ir button, html[data-theme="dark"] .ag-filter-sheet,
@@ -599,6 +602,7 @@
         html[data-theme="dark"] .detalle-tabs { background: var(--header-bg); }
         html[data-theme="dark"] .mcard.fav { background: linear-gradient(0deg, rgba(14,148,150,.10), rgba(14,148,150,.10)), var(--card-bg) !important; }
         html[data-theme="dark"] body.theme-canal .mcard.fav { background: linear-gradient(0deg, rgba(59,130,196,.12), rgba(59,130,196,.12)), var(--card-bg) !important; }
+        html[data-theme="dark"] body.theme-ast .mcard.fav { background: linear-gradient(0deg, rgba(167,139,250,.14), rgba(167,139,250,.14)), var(--card-bg) !important; }
         html[data-theme="dark"] body.theme-rffm .mcard.fav { background: linear-gradient(0deg, rgba(224,85,90,.14), rgba(224,85,90,.14)), var(--card-bg) !important; }
     
         /* Filtro de deporte: icono del deporte sobre fondo de color + iniciales */
@@ -673,7 +677,7 @@
 
                 <div class="p-3 bg-gray-50 rounded-lg border border-gray-100">
                     <h4 class="font-bold text-gray-900 mb-1 text-xs">🏆 Competiciones disponibles</h4>
-                    <p class="text-xs text-gray-600">Puedes seguir equipos de <b>Escuelas Deportivas (ECM)</b>, <b>Escuela Canal</b> y, desde la v1.07, <b>Fútbol 7 de la RFFM</b> (Comunidad de Madrid). Para añadir uno: elige deporte, competición, grupo y equipo. Cada deporte tiene su color (verde, azul y rojo).</p>
+                    <p class="text-xs text-gray-600">Puedes seguir equipos de <b>Escuelas Deportivas (ECM)</b>, <b>Escuela Canal</b> y, desde la v1.07, <b>Fútbol 7 de la RFFM</b> (Comunidad de Madrid). Para añadir uno: elige deporte, competición, grupo y equipo. Cada deporte tiene su color (verde, azul y rojo). En modo administrador aparece además <b>Fútbol Asturias</b> (1ª Asturfútbol, con clasificación, calendario y goleadores dentro de Clasificación).</p>
                 </div>
 
                 <div class="p-3 bg-gray-50 rounded-lg border border-gray-100">
@@ -1007,7 +1011,7 @@
 
             <div class="text-center pt-6 pb-4">
                 <p onclick="activarHuevodePascuaAdmin()" class="text-[11px] font-bold text-gray-400 uppercase tracking-widest cursor-pointer select-none">v1.07.00</p>
-                <p class="text-[11px] text-gray-400 mt-0.5">14/12/2026 · Previsión estadística de partidos: probabilidades, simulador, objetivo y partido clave</p>
+                <p class="text-[11px] text-gray-400 mt-0.5">17/12/2026 · Nuevas competiciones: Fútbol 7 de la RFFM (Madrid) y Fútbol Asturias (administrador); ocultar equipos y goleadores</p>
             </div>
         </div>
     </div>
@@ -1032,6 +1036,7 @@
                         <option value="3">Voleibol</option>
                         <option value="4">Escuela Canal</option>
                         <option value="5">Fútbol 7 (RFFM)</option>
+                        <!-- «Fútbol Asturias» (valor 6) la añade aplicarModoAdminDeporte() solo en modo administrador -->
                     </select>
                 </div>
                 <div id="div-competicion">
@@ -1145,7 +1150,19 @@
                     <i class="fas fa-share-alt mr-1"></i> Compartir Clasificación
                 </button>
             </div>
-            <div class="card overflow-hidden">
+            <div id="cl-conmutador" class="hide flex gap-2 mb-3" role="tablist" aria-label="Clasificación o goleadores">
+                <button type="button" id="cl-btn-tabla" onclick="verClasifGoleadores('tabla')" class="flex-1 py-2 rounded-full text-xs font-black uppercase tracking-widest" style="background-color: var(--primary-color); color: #fff;">Clasificación</button>
+                <button type="button" id="cl-btn-goles" onclick="verClasifGoleadores('goles')" class="flex-1 py-2 rounded-full text-xs font-black uppercase tracking-widest" style="background-color: var(--card-bg); color: var(--text-sec); border: 1px solid var(--border-color);"><i class="fas fa-futbol mr-1"></i>Goleadores</button>
+            </div>
+            <div id="cl-goleadores" class="hide card overflow-hidden">
+                <table class="w-full text-left border-collapse">
+                    <thead class="text-xs font-bold uppercase border-b" style="background-color: var(--bg-color); color: var(--text-sec); border-color: var(--border-color);">
+                        <tr><th class="p-2 text-center">#</th><th class="p-2">Jugador</th><th class="p-2 text-right">Goles</th></tr>
+                    </thead>
+                    <tbody id="tabla-goleadores" class="divide-y text-[13px]" style="border-color: var(--border-color);"></tbody>
+                </table>
+            </div>
+            <div id="cl-tabla" class="card overflow-hidden">
                 <table class="w-full text-left border-collapse">
                     <thead class="text-xs font-bold uppercase border-b" style="background-color: var(--bg-color); color: var(--text-sec); border-color: var(--border-color);">
                         <tr>
@@ -1254,6 +1271,8 @@
                 
                 if (pinIngresado === PIN_SECRETO) {
                     localStorage.setItem('es_admin_liga', 'true');
+                    localStorage.setItem('admin_pin', PIN_SECRETO);
+                    aplicarModoAdminDeporte();
                     avisar("¡Modo Administrador activado en este dispositivo!");
                     comprobarAvisosAdmin();
                 } else {
@@ -1348,6 +1367,8 @@
         function cerrarModoAdmin() {
             confirmar("¿Seguro que deseas salir del Modo Administrador en este dispositivo?").then(ok => { if (!ok) return;
                 localStorage.removeItem('es_admin_liga');
+                localStorage.removeItem('admin_pin');
+                aplicarModoAdminDeporte();
                 localStorage.removeItem('admin_activo');
                 location.reload(); 
             });
@@ -1675,14 +1696,14 @@
         function esCampoExterior(p) { const texto = ((p.Campo || '') + ' ' + (p.CampoJuego?.Nombre || '')).toUpperCase(); return (texto.includes('EXTERIOR') || texto.includes('AIRE LIBRE')); }
         function isCanal() { return equipoActual && equipoActual.idDeporte === "4"; }
         // Color propio de cada deporte: ECM verde, Canal azul, Fútbol 7 RFFM rojo. Canal y RFFM puntúan 3-1-0 (ECM 2-1-0).
-        function colorDep(id) { return { '4': '#00509E', '5': '#D10002' }[String(id)] || '#006D6F'; }
-        function ptsVictoria(eq) { return eq && (String(eq.idDeporte) === '4' || String(eq.idDeporte) === '5') ? 3 : 2; }
+        function colorDep(id) { return { '4': '#00509E', '5': '#D10002', '6': '#6D28D9' }[String(id)] || '#006D6F'; }
+        function ptsVictoria(eq) { return eq && ['4', '5', '6'].includes(String(eq.idDeporte)) ? 3 : 2; }
         
         function getDeporteIcon(idDeporte) {
             if (idDeporte === "1") return '<i class="fas fa-basketball-ball text-white text-xl"></i>';
             if (idDeporte === "2") return '<i class="fas fa-futbol text-white text-xl"></i>';
             if (idDeporte === "3") return '<i class="fas fa-volleyball-ball text-white text-xl"></i>';
-            if (idDeporte === "4" || idDeporte === "5") return '<i class="fas fa-futbol text-white text-xl"></i>';
+            if (idDeporte === "4" || idDeporte === "5" || idDeporte === "6") return '<i class="fas fa-futbol text-white text-xl"></i>';
             return '<i class="fas fa-running text-white text-xl"></i>';
         }
 
@@ -1860,7 +1881,7 @@
             return Uint8Array.from(raw, c => c.charCodeAt(0));
         }
         function equiposParaPush() {
-            return (equipos || []).filter(e => !e.oculto).map(e => ({ d: String(e.idDeporte ?? ''), c: String(e.idCompeticion ?? ''), k: String(e.idCategoria ?? ''), g: String(e.idGrupo ?? ''), n: String(e.equipoFavorito ?? '') }));
+            return (equipos || []).filter(e => equipoVisible(e)).map(e => ({ d: String(e.idDeporte ?? ''), c: String(e.idCompeticion ?? ''), k: String(e.idCategoria ?? ''), g: String(e.idGrupo ?? ''), n: String(e.equipoFavorito ?? '') }));
         }
         /* Registro de eventos para el diagnóstico (Ajustes → Notificaciones → Diagnóstico). */
         function logPush(msg) {
@@ -2050,7 +2071,28 @@
         window.addEventListener('load', () => setTimeout(() => { logPush('app abierta'); repararPush().then(() => syncPush(false)).then(ofrecerPush); }, 3000));
         document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') syncPush(false); });
 
-        function quitarTemaDeporte() { document.body.classList.remove('theme-canal', 'theme-rffm'); }
+        /* Fútbol Asturias solo existe para el administrador: la opción se crea o se quita del desplegable según el modo. */
+        (function () {   // En modo administrador, las llamadas a /api/ llevan el PIN (Fútbol Asturias lo exige en el servidor)
+            const f = window.fetch;
+            window.fetch = function (u, o) {
+                try {
+                    const pin = localStorage.getItem('admin_pin');
+                    if (pin && typeof u === 'string' && u.startsWith('/api/')) { o = Object.assign({}, o); o.headers = Object.assign({}, o.headers || {}, { 'X-Admin-Pin': pin }); }
+                } catch (e) {}
+                return f.call(this, u, o);
+            };
+        })();
+        function esAdminLiga() { return localStorage.getItem('es_admin_liga') === 'true' && !!localStorage.getItem('admin_pin'); }
+        function equipoVisible(e) { return !e.oculto && (String(e.idDeporte) !== '6' || esAdminLiga()); }
+        function aplicarModoAdminDeporte() {
+            const sel = document.getElementById('select-deporte');
+            if (!sel) return;
+            const esAdmin = localStorage.getItem('es_admin_liga') === 'true' && !!localStorage.getItem('admin_pin');
+            const hay = [...sel.options].find(o => o.value === '6');
+            if (esAdmin && !hay) { const o = document.createElement('option'); o.value = '6'; o.textContent = 'Fútbol Asturias'; sel.appendChild(o); }
+            if (!esAdmin && hay) hay.remove();
+        }
+        function quitarTemaDeporte() { document.body.classList.remove('theme-canal', 'theme-rffm', 'theme-ast'); }
         function abrirAjustes() {
             quitarTemaDeporte();
             cerrarFiltrosAgenda();
@@ -2222,6 +2264,7 @@
         }
 
         document.addEventListener('DOMContentLoaded', () => {
+            aplicarModoAdminDeporte();
             actualizarEtiquetaDesplegableAgenda();
             cargarAgendaFamiliar();
             repararEscudosRFFM().then(c => { if (c) cargarAgendaFamiliar(); });
@@ -2244,7 +2287,7 @@
 
         // <agenda-ui>
         const COLORES_HIJO = ['#006D6F', '#8A3A6B', '#B45309', '#1D4ED8', '#4D7C0F', '#BE123C'];
-        const NOMBRES_DEPORTE = { '1': 'Baloncesto', '2': 'Fútbol sala', '3': 'Voleibol', '4': 'Escuela Canal', '5': 'Fútbol 7 (RFFM)' };
+        const NOMBRES_DEPORTE = { '1': 'Baloncesto', '2': 'Fútbol sala', '3': 'Voleibol', '4': 'Escuela Canal', '5': 'Fútbol 7 (RFFM)', '6': 'Fútbol Asturias' };
         const VISTAS_AGENDA = [['semana', 'Semana'], ['mes', 'Mes']];
         let vistaAgenda = 'mes';   // la agenda abre en los próximos 30 días (no queda vacía entre jornadas)
         let filtroHijo = '';
@@ -2341,7 +2384,7 @@
         function renderControlesAgenda(conteos) {
             const cont = document.getElementById('agenda-controles');
             if (!cont) return;
-            const visibles = equipos.filter(e => !e.oculto);
+            const visibles = equipos.filter(e => equipoVisible(e));
             const nombres = [...new Set(visibles.map(e => e.nombre))];
             const deportes = [...new Set(visibles.map(e => String(e.idDeporte)))];
             if (filtroHijo && !nombres.includes(filtroHijo)) filtroHijo = '';
@@ -2366,7 +2409,7 @@
             if (deportes.length > 1) {
                 const info = d => ({
                     '1': ['fa-basketball-ball', 'Baloncesto', 'B'], '2': ['fa-futbol', 'Fútbol sala', 'FS'],
-                    '3': ['fa-volleyball-ball', 'Voleibol', 'V'], '4': ['fa-futbol', 'Fútbol Canal', 'F'], '5': ['fa-futbol', 'Fútbol 7 RFFM', 'F7']
+                    '3': ['fa-volleyball-ball', 'Voleibol', 'V'], '4': ['fa-futbol', 'Fútbol Canal', 'F'], '5': ['fa-futbol', 'Fútbol 7 RFFM', 'F7'], '6': ['fa-futbol', 'Fútbol Asturias', 'FA']
                 }[d] || ['fa-running', NOMBRES_DEPORTE[d] || 'Deporte', (NOMBRES_DEPORTE[d] || 'D').slice(0, 2).toUpperCase()]);
                 const chips = [`<button type="button" class="ag-chip todos" aria-pressed="${filtroDeporte === ''}" onclick="cambiarFiltroDeporte('')">Todos</button>`];
                 deportes.forEach(d => {
@@ -2431,7 +2474,7 @@
 
             const campo = esCanal
                 ? `<span class="mc-campo" style="background:${colorDeporte};color:#fff">${escHtml(p.Campo || 'Campo')}</span>`
-                : (eq.idDeporte === '5' ? '' : (esCampoExterior(p)
+                : (['5', '6'].includes(eq.idDeporte) ? '' : (esCampoExterior(p)
                     ? `<span class="mc-campo" style="background:#FFEDD5;color:#9A3412">Exterior</span>`
                     : `<span class="mc-campo" style="background:#DBEAFE;color:#1E40AF">Pabellón</span>`));
 
@@ -2617,7 +2660,7 @@
                 contenedor.innerHTML = '<div class="text-center mt-10"><div class="loader-sm mx-auto mb-2"></div><p class="text-gray-500 text-sm">Cargando agenda...</p></div>';
             }
             
-            if (equipos.filter(e => !e.oculto).length === 0) {
+            if (equipos.filter(e => equipoVisible(e)).length === 0) {
                 contenedor.innerHTML = `<div class="text-center text-gray-400 mt-16"><i class="fas fa-calendar-alt text-6xl mb-4 text-gray-200"></i><p class="font-medium">No hay equipos guardados.</p><p class="text-sm mt-2">Toca el icono de usuario arriba a la derecha para añadir uno.</p></div>`;
                 contenedor.dataset.rendered = 'true'; contenedor.removeAttribute('aria-busy');
                 return;
@@ -2625,7 +2668,7 @@
 
             if (!agendaYaPintada) {
                 const partidosCache = [];
-                equipos.filter(e => !e.oculto).forEach(eq => {
+                equipos.filter(e => equipoVisible(e)).forEach(eq => {
                     const rawRes  = localStorage.getItem(`cache_res_${eq.id}`);
                     const rawClas = localStorage.getItem(`cache_clas_${eq.id}`);
                     if (!rawRes) return;
@@ -2649,7 +2692,7 @@
             const isOnline = navigator.onLine !== false;
 
             try {
-                const promesas = equipos.filter(e => !e.oculto).map(async (eq) => {
+                const promesas = equipos.filter(e => equipoVisible(e)).map(async (eq) => {
                     let partidos = null;
                     let clasif = null;
                     let fromCache = false;
@@ -2981,7 +3024,7 @@
             }
 
             const campoTxt = esCanal ? escHtml(p.Campo || 'Campo') : escHtml((p.CampoJuego?.Nombre || p.Campo || 'Campo por confirmar'));
-            const tipo = (esCanal || eq.idDeporte === '5') ? '' : (esCampoExterior(p) ? '<span class="fi-etq" style="background:#FFEDD5;color:#9A3412;margin:0 0 0 6px">Exterior</span>' : '<span class="fi-etq" style="background:#DBEAFE;color:#1E40AF;margin:0 0 0 6px">Pabellón</span>');
+            const tipo = (esCanal || ['5', '6'].includes(eq.idDeporte)) ? '' : (esCampoExterior(p) ? '<span class="fi-etq" style="background:#FFEDD5;color:#9A3412;margin:0 0 0 6px">Exterior</span>' : '<span class="fi-etq" style="background:#DBEAFE;color:#1E40AF;margin:0 0 0 6px">Pabellón</span>');
 
             const lineasAviso = [];
             if (aviso) {
@@ -3673,8 +3716,8 @@
                 const idComp = document.getElementById('select-competicion').value;
                 const idCat = document.getElementById('select-competicion').options[document.getElementById('select-competicion').selectedIndex].getAttribute('data-cat');
                 let equiposMap = {};
-                if (idDep === "5") {   // RFFM: la lista de equipos sale del catálogo del grupo
-                    const lista = await (await fetchWithTimeout(`/api/equipos_rffm/${idGrupo}`)).json();
+                if (idDep === "5" || idDep === "6") {   // RFFM y Asturias: la lista de equipos sale del catálogo del grupo
+                    const lista = await (await fetchWithTimeout(idDep === "6" ? `/api/equipos_ast/${idGrupo}` : `/api/equipos_rffm/${idGrupo}`)).json();
                     if (Array.isArray(lista)) lista.forEach(e => { equiposMap[e.n] = e.e; });
                 } else {
                     const res = await fetchWithTimeout(`/api/resultados/${idDep}/${idComp}/${idCat}/${idGrupo}`);
@@ -3815,6 +3858,7 @@
             equipoActual = equipos[index];
             document.body.classList.toggle('theme-canal', equipoActual.idDeporte === "4");
             document.body.classList.toggle('theme-rffm', equipoActual.idDeporte === "5");
+            document.body.classList.toggle('theme-ast', equipoActual.idDeporte === "6");
 
             document.getElementById('titulo-detalle-nombre').innerText = equipoActual.nombre;
             document.getElementById('titulo-detalle-categoria').innerText = equipoActual.nombreCompeticion;
@@ -4132,7 +4176,7 @@
             let campo = '';
             if (!esResultado) {
                 campo = esCanal ? `<span class="mc-campo" style="background:#00509E;color:#fff">${escHtml(p.Campo || 'Campo')}</span>`
-                    : ((equipoActual && equipoActual.idDeporte === '5') ? '' : (esCampoExterior(p) ? '<span class="mc-campo" style="background:#FFEDD5;color:#9A3412">Exterior</span>' : '<span class="mc-campo" style="background:#DBEAFE;color:#1E40AF">Pabellón</span>'));
+                    : ((equipoActual && ['5', '6'].includes(equipoActual.idDeporte)) ? '' : (esCampoExterior(p) ? '<span class="mc-campo" style="background:#FFEDD5;color:#9A3412">Exterior</span>' : '<span class="mc-campo" style="background:#DBEAFE;color:#1E40AF">Pabellón</span>'));
             }
 
             const mostrarDir = !esResultado && !esJugado && dirCompleta;
@@ -4398,7 +4442,33 @@
             }).join('') + '<p style="text-align:center;font-size:10.5px;color:var(--text-sec);margin-top:6px">Los puestos dorados son los más probables (hasta sumar el 50 %, mínimo dos). El resto son menos probables.</p>';
         }
 
+        let cacheGoleadores = [];
+        function verClasifGoleadores(que) {
+            const g = que === 'goles';
+            document.getElementById('cl-tabla').classList.toggle('hide', g);
+            document.getElementById('cl-goleadores').classList.toggle('hide', !g);
+            const bt = document.getElementById('cl-btn-tabla'), bg = document.getElementById('cl-btn-goles');
+            const on = 'background-color: var(--primary-color); color: #fff;', off = 'background-color: var(--card-bg); color: var(--text-sec); border: 1px solid var(--border-color);';
+            bt.style.cssText = g ? off : on; bg.style.cssText = g ? on : off;
+        }
+        async function prepararGoleadores() {   // solo Fútbol Asturias: botón dentro de Clasificación con la tabla de máximos goleadores
+            const con = document.getElementById('cl-conmutador');
+            if (!con || !equipoActual) return;
+            const sera = equipoActual.idDeporte === '6';
+            con.classList.toggle('hide', !sera);
+            verClasifGoleadores('tabla');
+            if (!sera) return;
+            const e = equipoActual, tb = document.getElementById('tabla-goleadores');
+            try {
+                const r = await fetchWithTimeout(`/api/goleadores/${e.idDeporte}/${e.idCompeticion}/${e.idCategoria}/${e.idGrupo}`);
+                cacheGoleadores = r.ok ? await r.json() : [];
+            } catch (err) { cacheGoleadores = []; }
+            tb.innerHTML = (Array.isArray(cacheGoleadores) && cacheGoleadores.length)
+                ? cacheGoleadores.map(g => `<tr><td class="p-2 text-center font-bold" style="color:var(--text-sec)">${g.Posicion}</td><td class="p-2"><div class="font-bold uppercase" style="font-size:12px">${escHtml(g.Jugador)}</div><div style="font-size:11px;color:var(--text-sec)">${escHtml(g.Equipo)}</div></td><td class="p-2 text-right font-black text-base" style="color:var(--primary-color)">${g.Goles}</td></tr>`).join('')
+                : '<tr><td colspan="3" class="text-center py-4" style="color: var(--text-sec);">Sin goleadores todavía</td></tr>';
+        }
         function renderizarClasificacionUI() {
+            prepararGoleadores();
             const tbody = document.getElementById('tabla-clasificacion');
             const filas = cacheClasificacion;
             const todosLosPartidos = Array.isArray(cacheClasificacionPartidos) ? cacheClasificacionPartidos : [];
@@ -4406,7 +4476,7 @@
             
             const btnComp = document.getElementById('btn-compartir-clasificacion');
             if(btnComp) {
-                const primaryRgb = isCanal() ? '0, 80, 158' : (equipoActual.idDeporte === '5' ? '209, 0, 2' : '0, 109, 111');
+                const primaryRgb = isCanal() ? '0, 80, 158' : (equipoActual.idDeporte === '5' ? '209, 0, 2' : (equipoActual.idDeporte === '6' ? '109, 40, 217' : '0, 109, 111'));
                 btnComp.style.backgroundColor = `rgba(${primaryRgb}, 0.05)`;
                 btnComp.style.borderColor = `rgba(${primaryRgb}, 0.2)`;
                 btnComp.style.color = 'var(--primary-color)';
@@ -4463,7 +4533,7 @@
 
                 let rowStyle = "border-color: var(--border-color);";
                 let posColor = esPrimero ? 'text-[#A67C00] font-black' : 'text-gray-600';
-                let ptsColor = esPrimero ? 'text-[#A67C00]' : (isCanal() ? 'text-[#00509E]' : (equipoActual.idDeporte === '5' ? 'text-[#D10002]' : 'text-[#006D6F]'));
+                let ptsColor = esPrimero ? 'text-[#A67C00]' : (isCanal() ? 'text-[#00509E]' : (equipoActual.idDeporte === '5' ? 'text-[#D10002]' : (equipoActual.idDeporte === '6' ? 'text-[#6D28D9]' : 'text-[#006D6F]')));
                 let nameColor = esPrimero ? 'style="color: #A67C00; font-weight: 900;"' : (esFavorito ? `style="color: ${colorDep(equipoActual.idDeporte)}; font-weight: 900;"` : 'style="color: var(--text-main);"');
                 let crownIcon = esPrimero ? ' <i class="fas fa-crown text-[#A67C00] text-xs ml-1"></i>' : '';
                 let rowClass = '';
@@ -4471,7 +4541,7 @@
                 if (esPrimero) {
                     rowStyle = "background-color: rgba(166, 124, 0, 0.15); border-left: 4px solid #A67C00;";
                 } else if (esFavorito) {
-                    rowClass = isCanal() ? 'bg-[#E0F0FF]' : (equipoActual.idDeporte === '5' ? 'bg-[#FDE8E8]' : 'bg-[#e6f2f2]');
+                    rowClass = isCanal() ? 'bg-[#E0F0FF]' : (equipoActual.idDeporte === '5' ? 'bg-[#FDE8E8]' : (equipoActual.idDeporte === '6' ? 'bg-[#EDE9FE]' : 'bg-[#e6f2f2]'));
                 }
 
                 const bal = balance(f);

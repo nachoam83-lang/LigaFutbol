@@ -28,13 +28,13 @@ def cargar(ruta):
 
 
 def cargar_liga(carpeta="."):
-    """datos_liga.json (ECM) + datos_rffm.json (RFFM) fusionados: las claves no chocan (el deporte RFFM es el '5')."""
-    liga, rffm = cargar(os.path.join(carpeta, "datos_liga.json")), cargar(os.path.join(carpeta, "datos_rffm.json"))
-    if not rffm:
-        return liga
-    res = dict(liga or {})
-    for k in ("calendario", "resultados", "clasificacion"):
-        res[k] = {**(res.get(k) or {}), **(rffm.get(k) or {})}
+    """datos_liga.json (ECM) + datos_rffm.json (RFFM) + datos_asturias.json (Asturias) fusionados: las claves no chocan (deportes '5' y '6')."""
+    res = dict(cargar(os.path.join(carpeta, "datos_liga.json")) or {})
+    for nombre in ("datos_rffm.json", "datos_asturias.json"):
+        extra = cargar(os.path.join(carpeta, nombre))
+        if extra:
+            for k in ("calendario", "resultados", "clasificacion"):
+                res[k] = {**(res.get(k) or {}), **(extra.get(k) or {})}
     return res
 
 

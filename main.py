@@ -5,6 +5,7 @@ from fastapi.responses import FileResponse
 from datetime import datetime, timedelta, timezone
 from pydantic import BaseModel
 import json
+import hmac
 import os
 import base64
 import urllib.request
@@ -471,6 +472,20 @@ _FUENTE_RFFM_CAT = _FuenteDatos("datos_rffm_catalogo.json", "datos_rffm_catalogo
                                 lambda d: isinstance(d, dict) and bool(d.get("competiciones")),
                                 {"competiciones": [], "equipos": {}})
 
+# Fútbol Asturias (deporte "6", solo administrador): mismo formato que ECM, con catálogo, equipos y goleadores dentro del mismo archivo.
+_FUENTE_AST = _FuenteDatos("datos_asturias.json", "datos_asturias_backup.json",
+                           lambda d: isinstance(d, dict) and "resultados" in d,
+                           {"competiciones": [], "equipos": {}, "calendario": {}, "resultados": {}, "clasificacion": {}, "goleadores": {}})
+_ADMIN_PIN = os.environ.get("ADMIN_PIN", "11235813")
+
+def _exigir_admin(request):
+    """Fútbol Asturias solo se sirve a quien manda la cabecera X-Admin-Pin (la app la añade en modo administrador)."""
+    if not hmac.compare_digest(request.headers.get("x-admin-pin", ""), _ADMIN_PIN):
+        raise HTTPException(status_code=403, detail="Solo administrador")
+
+def cargar_datos_ast():
+    return _FUENTE_AST.obtener()
+
 def cargar_datos():
     return _FUENTE_LIGA.obtener()
 
@@ -481,7 +496,8 @@ def cargar_catalogo_rffm():
     return _FUENTE_RFFM_CAT.obtener()
 
 def _datos_deporte(id_deporte):
-    return cargar_datos_rffm() if str(id_deporte) == "5" else cargar_datos()
+    d = str(id_deporte)
+    return cargar_datos_rffm() if d == "5" else cargar_datos_ast() if d == "6" else cargar_datos()
 
 def cargar_datos_canal():
     return _FUENTE_CANAL.obtener()
@@ -491,7 +507,7 @@ def get_datos_estado():
     """De dónde salen ahora los datos (github / local / backup) y cuándo se comprobó por última vez."""
     return {"desde_github": DATOS_DESDE_GITHUB, "ttl_segundos": DATOS_TTL,
             "liga": _FUENTE_LIGA.estado(), "canal": _FUENTE_CANAL.estado(),
-            "rffm": _FUENTE_RFFM.estado(), "rffm_catalogo": _FUENTE_RFFM_CAT.estado()}
+            "rffm": _FUENTE_RFFM.estado(), "rffm_catalogo": _FUENTE_RFFM_CAT.estado(), "asturias": _FUENTE_AST.estado()}
 
 def corregir_anio(fecha_str):
     if not fecha_str or len(fecha_str) < 7: return fecha_str
@@ -568,8 +584,11 @@ def calcular_jornadas_canal(partidos, categoria):
     return partidos_finales, jornadas_finales
 
 @app.get("/api/competiciones/{id_deporte}")
-def get_competiciones(id_deporte: str):
+def get_competiciones(id_deporte: str, request: Request):
     if id_deporte == "4": return []
+    if id_deporte == "6":
+        _exigir_admin(request)
+        return [{"Id": c["Id"], "IdCategoria": c.get("IdCategoria", 0), "Nombre": c["Nombre"]} for c in (cargar_datos_ast() or {}).get("competiciones", [])]
     if id_deporte == "5":
         return [{"Id": c["Id"], "IdCategoria": c.get("IdCategoria", 0), "Nombre": c["Nombre"]} for c in (cargar_catalogo_rffm() or {}).get("competiciones", [])]
     datos = cargar_datos()
@@ -577,8 +596,12 @@ def get_competiciones(id_deporte: str):
     return datos["competiciones"].get(str(id_deporte), [])
 
 @app.get("/api/grupos/{id_categoria}/{id_competicion}")
-def get_grupos(id_categoria: str, id_competicion: str):
+def get_grupos(id_categoria: str, id_competicion: str, request: Request):
     if id_categoria == "99": return []
+    for comp in (cargar_datos_ast() or {}).get("competiciones", []):
+        if str(comp["Id"]) == id_competicion:
+            _exigir_admin(request)
+            return [{"Id": g["Id"], "Nombre": g["Nombre"]} for g in comp.get("Grupos", [])]
     for comp in (cargar_catalogo_rffm() or {}).get("competiciones", []):
         if str(comp["Id"]) == id_competicion:
             return [{"Id": g["Id"], "Nombre": g["Nombre"]} for g in comp.get("Grupos", [])]
@@ -687,13 +710,27 @@ def post_seguir_rffm(req: SeguirRFFM):
             nuevo = True
     return {"status": "ok", "nuevo": nuevo}
 
+@app.get("/api/equipos_ast/{id_grupo}")
+def get_equipos_ast(id_grupo: str, request: Request):
+    """Equipos de un grupo de Fútbol Asturias: [{n: nombre, e: escudo}] (solo administrador)."""
+    _exigir_admin(request)
+    return ((cargar_datos_ast() or {}).get("equipos") or {}).get(str(id_grupo), [])
+
+@app.get("/api/goleadores/{id_deporte}/{id_competicion}/{id_categoria}/{id_grupo}")
+def get_goleadores(id_deporte: str, id_competicion: str, id_categoria: str, id_grupo: str, request: Request):
+    """Máximos goleadores del grupo (hoy solo Fútbol Asturias)."""
+    if id_deporte != "6": return []
+    _exigir_admin(request)
+    return ((cargar_datos_ast() or {}).get("goleadores") or {}).get(f"{id_deporte}_{id_competicion}_{id_categoria}_{id_grupo}", [])
+
 @app.get("/api/equipos_canal")
 def get_equipos_canal():
     datos_canal = cargar_datos_canal()
     return datos_canal.get("equipos", {})
 
 @app.get("/api/calendario/{id_deporte}/{id_competicion}/{id_categoria}/{id_grupo}/{id_jornada}")
-def get_calendario(id_deporte: str, id_competicion: str, id_categoria: str, id_grupo: str, id_jornada: str):
+def get_calendario(id_deporte: str, id_competicion: str, id_categoria: str, id_grupo: str, id_jornada: str, request: Request):
+    if id_deporte == "6": _exigir_admin(request)
     if id_deporte == "4":
         datos_canal = cargar_datos_canal()
         partidos = [p for p in datos_canal.get("partidos", []) if p.get("EquipoLocal", "").startswith(id_categoria) or p.get("EquipoVisitante", "").startswith(id_categoria)]
@@ -726,7 +763,8 @@ def get_calendario(id_deporte: str, id_competicion: str, id_categoria: str, id_g
     return calendario_guardado
 
 @app.get("/api/resultados/{id_deporte}/{id_competicion}/{id_categoria}/{id_grupo}")
-def get_resultados(id_deporte: str, id_competicion: str, id_categoria: str, id_grupo: str):
+def get_resultados(id_deporte: str, id_competicion: str, id_categoria: str, id_grupo: str, request: Request):
+    if id_deporte == "6": _exigir_admin(request)
     if id_deporte == "4":
         datos_canal = cargar_datos_canal()
         partidos = [p for p in datos_canal.get("partidos", []) if p.get("EquipoLocal", "").startswith(id_categoria) or p.get("EquipoVisitante", "").startswith(id_categoria)]
@@ -741,7 +779,8 @@ def get_resultados(id_deporte: str, id_competicion: str, id_categoria: str, id_g
     return _reescribir_escudos(res) if id_deporte == "5" else res
 
 @app.get("/api/clasificacion/{id_deporte}/{id_competicion}/{id_categoria}/{id_grupo}")
-def get_clasificacion(id_deporte: str, id_competicion: str, id_categoria: str, id_grupo: str):
+def get_clasificacion(id_deporte: str, id_competicion: str, id_categoria: str, id_grupo: str, request: Request):
+    if id_deporte == "6": _exigir_admin(request)
     if id_deporte == "4":
         datos_canal = cargar_datos_canal()
         return datos_canal.get("clasificacion", {}).get(id_categoria, [])
@@ -792,7 +831,7 @@ def get_ics(titulo: str, fecha: str, lugar: str, deporte: str = "2", alarmas: st
             hora_inicio_evento = fecha_dt
             hora_fin_evento = fecha_dt + timedelta(minutes=60)
             descripcion = "Partido de Liga Interna (Escuela Canal)."
-        elif deporte == "5":
+        elif deporte in ("5", "6"):
             hora_inicio_evento = fecha_dt - timedelta(minutes=margen)
             hora_fin_evento = fecha_dt + timedelta(minutes=70)
             descripcion = f"Convocatoria {margen} min antes.\nEl partido comienza a las {fecha_dt.strftime('%H:%M')}h."

@@ -1,0 +1,46 @@
+name: Datos Fútbol Asturias
+
+on:
+  schedule:
+    - cron: '23 */3 * * *'   # cada 3 horas; pocas lecturas a futbolasturiano.es
+  workflow_dispatch:         # botón para lanzarlo a mano
+
+jobs:
+  extraer:
+    runs-on: ${{ vars.RUNNER || 'ubuntu-24.04' }}
+    concurrency:
+      group: asturias-datos
+      cancel-in-progress: false
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v3
+      - name: Instalar dependencias
+        run: |
+          python3 -m venv ~/v && ~/v/bin/pip install -q requests pywebpush
+      - name: Guardar copia de los datos anteriores
+        run: |
+          mkdir -p "$RUNNER_TEMP/old"
+          cp -f datos_asturias.json "$RUNNER_TEMP/old/" 2>/dev/null || true
+      - name: Descargar datos de futbolasturiano.es
+        env:
+          PYTHONUNBUFFERED: "1"
+          ECM_WORKER: ${{ secrets.ECM_WORKER }}
+          ECM_WORKER_KEY: ${{ secrets.ECM_WORKER_KEY }}
+        run: ~/v/bin/python extractor_asturias.py
+      - name: Enviar avisos push (si algo cambió)
+        continue-on-error: true
+        env:
+          PYTHONUNBUFFERED: "1"
+          ECM_WORKER: ${{ secrets.ECM_WORKER }}
+          ECM_WORKER_KEY: ${{ secrets.ECM_WORKER_KEY }}
+          VAPID_PRIVATE: ${{ secrets.VAPID_PRIVATE }}
+        run: ~/v/bin/python notificar_push.py "$RUNNER_TEMP/old"
+      - name: Guardar cambios en GitHub
+        run: |
+          git config --local user.email "bot@ligafutbol.com"
+          git config --local user.name "LigaFutbol Bot"
+          git add datos_asturias.json
+          git diff --staged --quiet || git commit -m "🤖 Datos Asturias"
+          git pull --rebase --autostash origin main || true
+          git push
