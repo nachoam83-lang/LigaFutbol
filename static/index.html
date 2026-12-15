@@ -4430,7 +4430,7 @@
                 for (const [x, k] of orden) { if (sel.size >= 2 && acum >= 0.5) break; sel.add(k); acum += x; if (sel.size >= 3) break; }
                 const dmax = Math.max(...f.d);
                 const sinPct = equipoActual.idDeporte === '6';   // Fútbol Asturias: 22 puestos, los porcentajes se montan
-                const track = f.d.map((x, k) => `<div class="pv-cell ${sel.has(k) ? 'sel' : ''}"><div class="pv-col"><i style="height:${Math.max(3, Math.round(44 * x / dmax))}px"></i></div><span>${sinPct ? k + 1 : (k + 1) + 'º'}</span><small>${(sinPct ? x >= 0.5 : sel.has(k)) ? Math.round(x * 100) + '%' : ''}</small></div>`).join('');
+                const track = f.d.map((x, k) => `<div class="pv-cell ${sel.has(k) ? 'sel' : ''}"><div class="pv-col"><i style="height:${Math.max(3, Math.round(44 * x / dmax))}px"></i></div><span>${sinPct ? (sel.has(k) ? (k + 1) + 'º' : '') : (k + 1) + 'º'}</span>${sinPct ? '' : `<small>${sel.has(k) ? Math.round(x * 100) + '%' : ''}</small>`}</div>`).join('');
                 let nx = '';
                 const r = prox[f.t];
                 if (r) {
@@ -4439,7 +4439,7 @@
                     nx = `<div style="margin-top:10px;font-size:11px;color:var(--text-sec)">Próximo: ${escHtml(acortarNombre(rival))}<div style="display:flex;height:8px;border-radius:9px;overflow:hidden;margin:5px 0 3px"><b style="width:${g}%;background:#3E9B6A"></b><b style="width:${pe}%;background:#8A96A3"></b><b style="width:${pp}%;background:#C9A227"></b></div><div style="display:flex;justify-content:space-between;font-size:10px"><span>Gana ${g}%</span><span>Empata ${pe}%</span><span>Rival ${pp}%</span></div></div>`;
                 }
                 const mio = f.t === equipoActual.equipoFavorito;
-                return `<div class="pv-card ${mio ? 'mio' : ''}"><div class="pv-top"><div class="pv-pos">${f.mp + 1}º</div><div class="pv-nom"><b>${escHtml(acortarNombre(f.t))}</b><small>${pts[f.t]} pts · ${pj[f.t]} PJ${(sinPct && f.d[f.mp] < 0.5) ? '' : ` · ${Math.round(f.d[f.mp] * 100)}% de acabar ${f.mp + 1}º`}</small></div><div class="pv-elo">${Math.round(f.elo)}<small>ELO</small></div></div><div class="pv-track" title="Puestos más probables">${track}</div><div class="pv-mid"><div class="pv-eb"><b style="width:${w}%"></b></div></div>${nx}</div>`;
+                return `<div class="pv-card ${mio ? 'mio' : ''}"><div class="pv-top"><div class="pv-pos">${f.mp + 1}º</div><div class="pv-nom"><b>${escHtml(acortarNombre(f.t))}</b><small>${pts[f.t]} pts · ${pj[f.t]} PJ${sinPct ? '' : ` · ${Math.round(f.d[f.mp] * 100)}% de acabar ${f.mp + 1}º`}</small></div><div class="pv-elo">${Math.round(f.elo)}<small>ELO</small></div></div><div class="pv-track" title="Puestos más probables">${track}</div><div class="pv-mid"><div class="pv-eb"><b style="width:${w}%"></b></div></div>${nx}</div>`;
             }).join('') + '<p style="text-align:center;font-size:10.5px;color:var(--text-sec);margin-top:6px">Los puestos dorados son los más probables (hasta sumar el 50 %, mínimo dos). El resto son menos probables.</p>';
         }
 
