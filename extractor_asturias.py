@@ -234,6 +234,15 @@ def escudo_wikipedia(titulo):
         return ""
     pag = next(iter(r.json()["query"]["pages"].values()))
     nombre_img, url = pag.get("pageimage", ""), (pag.get("thumbnail") or {}).get("source", "")
+    if not url:   # alternativa: resumen REST de la página
+        time.sleep(2)
+        r2 = requests.get("https://es.wikipedia.org/api/rest_v1/page/summary/" + requests.utils.quote(titulo.replace(" ", "_")), headers=UA_WIKI, timeout=40)
+        if r2.status_code == 200:
+            j = r2.json()
+            url = (j.get("thumbnail") or {}).get("source", "")
+            nombre_img = url.rsplit("/", 1)[-1]
+        else:
+            print(f"  ⚠️ REST {r2.status_code}; API: {str(pag)[:200]}")
     print(f"  🔎 {titulo}: {nombre_img or '-'}")
     if not url or not re.search(r"escudo|logo|crest|badge|shield|emblem|coat|\bcf\b|\bfc\b|\bcd\b|\bud\b", nombre_img, re.I):
         return ""
