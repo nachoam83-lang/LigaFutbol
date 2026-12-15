@@ -609,27 +609,6 @@ def _reescribir_escudos(obj):
 
 @app.get("/rffm-escudo/{nombre}")
 def get_escudo_rffm(nombre: str):
-    ext = os.path.splitext(nombre)[1].lower()
-    if ext not in _RFFM_ESC_TIPOS or "/" in nombre or "\\" in nombre or ".." in nombre or len(nombre) > 200:
-        raise HTTPException(status_code=404, detail="No existe")
-    os.makedirs(_RFFM_ESC_DIR, exist_ok=True)
-    ruta = os.path.join(_RFFM_ESC_DIR, hashlib.sha1(nombre.encode("utf-8")).hexdigest() + ext)
-    cab = {"Cache-Control": "public, max-age=2592000"}
-    if os.path.exists(ruta):
-        with open(ruta, "rb") as f: return Response(content=f.read(), media_type=_RFFM_ESC_TIPOS[ext], headers=cab)
-    try:
-        req = urllib.request.Request(_RFFM_ESC_BASE + urllib.parse.quote(nombre), headers={"User-Agent": "Mozilla/5.0 (compatible; LigaFutbol)"})
-        with urllib.request.urlopen(req, timeout=10) as r:
-            datos = r.read(600 * 1024 + 1)
-        if not datos or len(datos) > 600 * 1024: raise ValueError("tamaño no válido")
-    except Exception as e:
-        print(f"⚠️ Escudo RFFM {nombre}: {type(e).__name__}")
-        raise HTTPException(status_code=404, detail="No disponible")
-    with open(ruta, "wb") as f: f.write(datos)
-    return Response(content=datos, media_type=_RFFM_ESC_TIPOS[ext], headers=cab)
-
-@app.get("/rffm-escudo/{nombre}")
-def get_escudo_rffm(nombre: str):
     """Sirve un escudo: 1) el desplegado con la app, 2) caché en disco temporal, 3) GitHub (los escudos nuevos llegan sin nuevo despliegue)."""
     if not _RE_ESC_RFFM.fullmatch(nombre):
         raise HTTPException(status_code=404, detail="No existe")
