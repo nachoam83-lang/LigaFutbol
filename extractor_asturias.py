@@ -211,6 +211,8 @@ def datos_de_equipo(slug):
     return nombre, campo
 
 
+UA_WIKI = {"User-Agent": "LigaFutbolPWA/1.0 (https://github.com/nachoam83-lang/LigaFutbol; uso personal sin fines comerciales)"}
+
 # Equipos de Segunda División cuya página en futbolasturiano.es no trae escudo: se toma de Wikipedia (imagen principal del artículo del club).
 WIKI_ESCUDOS = {
     "girona-fc": "Girona Fútbol Club", "rcd-mallorca": "Real Club Deportivo Mallorca", "burgos-cf": "Burgos Club de Fútbol",
@@ -223,17 +225,22 @@ WIKI_ESCUDOS = {
 
 def escudo_wikipedia(titulo):
     """Devuelve el nombre de archivo del escudo bajado de Wikipedia, o '' si la imagen principal no parece un escudo."""
-    r = requests.get("https://es.wikipedia.org/w/api.php", headers=UA, timeout=40, params={
+    time.sleep(2)
+    r = requests.get("https://es.wikipedia.org/w/api.php", headers=UA_WIKI, timeout=40, params={
         "action": "query", "format": "json", "redirects": 1, "titles": titulo,
         "prop": "pageimages", "piprop": "thumbnail|name", "pithumbsize": 256})
+    if r.status_code != 200:
+        print(f"  ⚠️ wikipedia HTTP {r.status_code}: {r.text[:120]}")
+        return ""
     pag = next(iter(r.json()["query"]["pages"].values()))
     nombre_img, url = pag.get("pageimage", ""), (pag.get("thumbnail") or {}).get("source", "")
     print(f"  🔎 {titulo}: {nombre_img or '-'}")
     if not url or not re.search(r"escudo|logo|crest|badge|shield|emblem|coat|\bcf\b|\bfc\b|\bcd\b|\bud\b", nombre_img, re.I):
         return ""
-    time.sleep(1)
-    r = requests.get(url, headers=UA, timeout=40)
+    time.sleep(2)
+    r = requests.get(url, headers=UA_WIKI, timeout=40)
     if r.status_code != 200 or not r.headers.get("content-type", "").startswith("image/"):
+        print(f"  ⚠️ imagen wikipedia HTTP {r.status_code}")
         return ""
     from PIL import Image
     im = Image.open(io.BytesIO(r.content))
