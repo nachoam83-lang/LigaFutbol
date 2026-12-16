@@ -82,7 +82,7 @@ No quedan hallazgos altos. Comprobado [H]: compilación Python, sintaxis JS (app
 | R8 | Temporada del Canal: hay que editar `datos_canal_temporada.json` cada verano (la jornada 12 «descolgados» está fija en la interfaz; máximo 11 jornadas) | Media | Ver «Cambio de temporada» en el README. |
 | R9 | Tailwind y Font Awesome por CDN: sin Internet o con el CDN caído, la app pierde el estilo | Baja | Decisión tuya: no cambiar. |
 | R10 | `/api/grupos_whatsapp` consulta la API de GitHub en cada petición (5.000/hora con token) | Baja [Hip] | Con mucho tráfico habría que cachearlo unos minutos. |
-| R11 | Render gratis se apaga tras ~15 min sin visitas y la primera petición tarda 30–60 s (visto el 16/12: apagado 18:37, arranque 18:56, sin fallos) | Baja [H] | Mitigado en el Worker con un cron `*/10 5-22 * * *` que hace `GET /ping`; **activo solo cuando despliegues el Worker y añadas ese cron** (ver sección 7). |
+| R11 | Render gratis se apaga tras ~15 min sin visitas (primera petición: 30–60 s). **Ya existe un pinger externo** (IP 91.99.23.109, `GET /ping` cada 10 min, desde ~06:10 hasta ~22:50 UTC cada día; probablemente cron-job.org, sin confirmar). El 16/12 dejó de enviar entre las 17:30 y las 17:50 UTC y la app se apagó a las 17:37 UTC | Baja [H] | El código de `/ping` y de la app no cambió ese día. Redundancia: cron del Worker `*/10 5-22 * * *` (ver sección 7). Revisar el historial del pinger externo. |
 
 ## 7. Acciones pendientes tuyas
 1. **Desplegar el Worker** (`cloudflare/ecm-proxy.js`) en Cloudflare (panel → Workers → `ecm-probe` → editar código → pegar → Deploy) o con `wrangler deploy`, y **añadir un cron nuevo** `*/10 5-22 * * *` (Settings → Triggers → Cron Triggers) para mantener despierta la app.
