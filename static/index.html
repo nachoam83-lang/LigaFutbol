@@ -55,7 +55,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@700;800&display=swap">
-    <link rel="stylesheet" href="/static/diseno-b.css?v=18">
+    <link rel="stylesheet" href="/static/diseno-b.css?v=19">
     <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin>
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <script src="https://cdn.tailwindcss.com"></script>
@@ -331,8 +331,7 @@
         .fi-acc .wa { background: #25D366; color: #fff; border-color: #25D366; }
 .aj-sec { font-size: 12px; font-weight: 800; letter-spacing: .6px; text-transform: uppercase; color: var(--text-sec); display: flex; align-items: center; gap: 8px; margin: 8px 4px -4px; }
         .aj-sec i { color: var(--primary-color); width: 18px; text-align: center; }
-        .aj-guardar { position: sticky; bottom: 14px; z-index: 30; padding: 6px 0; }
-        .aj-guardar button { box-shadow: 0 6px 18px rgba(20,32,43,.28); }
+        .aj-guardar { padding: 6px 0; margin-top: 8px; }
         .mcard.otro { border-left-color: #CBD5DB; box-shadow: none; }
         .mcard.fav { background: linear-gradient(0deg, rgba(0,109,111,.05), rgba(0,109,111,.05)), #fff; }
         body.theme-canal .mcard.fav { background: linear-gradient(0deg, rgba(0,80,158,.06), rgba(0,80,158,.06)), #fff; }
@@ -2159,6 +2158,14 @@
             document.getElementById('input-umbral-lluvia').value = userSettings.rainThreshold ?? 40;
             renderizarAjustesGrupos();
             comprobarAvisosAdmin();
+            ajustesSnap = snapAjustes();
+        }
+
+        // Cambios sin guardar en Ajustes: foto de los campos al abrir y comparación al salir
+        let ajustesSnap = null;
+        function snapAjustes() {
+            const v = id => { const e = document.getElementById(id); return e ? (e.type === 'checkbox' ? e.checked : e.value) : null; };
+            return JSON.stringify(['input-casa', 'select-mapa-defecto', 'toggle-ruta', 'select-transporte-fuera', 'select-transporte-casa', 'toggle-avisos', 'input-tiempo-aviso', 'toggle-alarmas', 'input-alarma-evento', 'input-alarma-salida', 'input-margen-llegada', 'input-umbral-lluvia'].map(v));
         }
 
         function actualizarEstadoAlarmas() {
@@ -2196,7 +2203,7 @@
             userSettings.rainThreshold = entero('input-umbral-lluvia', 0, 100, 40) ?? 40;
             
             if (dir !== "") {
-                document.getElementById('btn-guardar-ajustes').innerText = "Buscando dirección...";
+                const bg = document.getElementById('btn-guardar-ajustes'); bg.innerText = "Guardando..."; bg.disabled = true;
                 const coords = await geocodificar(dir);
                 if (coords) {
                     userSettings.homeLat = coords.lat;
@@ -2206,7 +2213,7 @@
                     userSettings.homeLat = null;
                     userSettings.homeLon = null;
                 }
-                document.getElementById('btn-guardar-ajustes').innerText = "Guardar cambios";
+                const bg2 = document.getElementById('btn-guardar-ajustes'); bg2.innerText = "Guardar cambios"; bg2.disabled = false;
             } else {
                 userSettings.homeLat = null;
                 userSettings.homeLon = null;
@@ -2214,6 +2221,7 @@
 
             localStorage.setItem('user_settings', JSON.stringify(userSettings));
             avisar('Ajustes guardados correctamente.');
+            ajustesSnap = snapAjustes();
             volverInicio();
         }
 
@@ -3632,6 +3640,16 @@
         }
         
         function volverInicio() {
+            const aj = document.getElementById('screen-ajustes');
+            if (aj && !aj.classList.contains('hide') && ajustesSnap !== null && snapAjustes() !== ajustesSnap) {
+                confirmar('Tienes cambios sin guardar en Ajustes. ¿Quieres guardarlos antes de salir?', { si: 'Guardar', no: 'Salir sin guardar' }).then(guardar => {
+                    if (guardar) { guardarAjustes(); } else { ajustesSnap = null; volverInicioAhora(); }
+                });
+                return;
+            }
+            volverInicioAhora();
+        }
+        function volverInicioAhora() {
             quitarTemaDeporte(); 
             cerrarFiltrosAgenda();
             document.getElementById('screen-formulario').classList.add('hide'); 
