@@ -55,7 +55,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@700;800&display=swap">
-    <link rel="stylesheet" href="/static/diseno-b.css?v=16">
+    <link rel="stylesheet" href="/static/diseno-b.css?v=18">
     <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin>
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <script src="https://cdn.tailwindcss.com"></script>
@@ -1678,15 +1678,27 @@
             return response;
         }
 
-        async function geocodificar(dir) {
+        // Fútbol 7 RFFM: los campos vienen solo con el nombre del colegio; se busca dentro de la Comunidad de Madrid
+        const BBOX_MADRID = { minLon: -4.6, minLat: 39.8, maxLon: -3.0, maxLat: 41.2 };
+        function enMadrid(c) { return c && c.lat >= BBOX_MADRID.minLat && c.lat <= BBOX_MADRID.maxLat && c.lon >= BBOX_MADRID.minLon && c.lon <= BBOX_MADRID.maxLon; }
+        function limpiarCampoRffm(dir) {
+            const t = String(dir).replace(/\([^)]*\)/g, ' ').replace(/\bNTRA\.?\s*SRA\.?/gi, 'Nuestra Señora').replace(/\bC\.?\s*D\.?\s*M\.?\b/gi, 'Centro Deportivo Municipal')
+                .replace(/\bComunidad de Madrid\b,?\s*/gi, ' ').replace(/\bMadrid\b,?\s*(España)?/gi, ' ').replace(/[\s,]+$/g, '').replace(/\s{2,}/g, ' ').trim();
+            return t + ', Comunidad de Madrid, España';
+        }
+        function consultaCampo(eq, dir) {
+            if (!eq || String(eq.idDeporte) !== '5' || !dir) return dir;
+            return limpiarCampoRffm(dir);
+        }
+        async function geocodificar(dir, enRegionMadrid) {
             try {
-                const res = await fetchWithTimeout(`https://photon.komoot.io/api/?q=${encodeURIComponent(dir)}&limit=1`);
+                const sesgo = enRegionMadrid ? `&lat=40.4168&lon=-3.7038&bbox=${BBOX_MADRID.minLon},${BBOX_MADRID.minLat},${BBOX_MADRID.maxLon},${BBOX_MADRID.maxLat}` : '';
+                const res = await fetchWithTimeout(`https://photon.komoot.io/api/?q=${encodeURIComponent(dir)}&limit=1${sesgo}`);
                 const data = await res.json();
                 if (data.features && data.features.length > 0) {
-                    return {
-                        lon: data.features[0].geometry.coordinates[0],
-                        lat: data.features[0].geometry.coordinates[1]
-                    };
+                    const c = { lon: data.features[0].geometry.coordinates[0], lat: data.features[0].geometry.coordinates[1] };
+                    if (enRegionMadrid && !enMadrid(c)) return null;
+                    return c;
                 }
             } catch (e) { regErr(e); }
             return null;
@@ -1719,7 +1731,10 @@
                 if (p.CampoJuego.CP && !dir.includes(p.CampoJuego.CP)) dir += `, ${p.CampoJuego.CP}`;
                 if (p.CampoJuego.Municipio && !dir.includes(p.CampoJuego.Municipio)) dir += ` ${p.CampoJuego.Municipio}`;
             }
-            return dir.replace(/,\s*,/g, ',').trim();
+            dir = dir.replace(/,\s*,/g, ',').trim();
+            // RFFM: el servidor solo da el nombre del colegio y marca el municipio como «Madrid, España»; se busca dentro de la Comunidad de Madrid
+            if (dir && p.CampoJuego && p.CampoJuego.Municipio === 'Madrid, España') return limpiarCampoRffm(dir);
+            return dir;
         }
         
         function esCampoExterior(p) { const texto = ((p.Campo || '') + ' ' + (p.CampoJuego?.Nombre || '')).toUpperCase(); return (texto.includes('EXTERIOR') || texto.includes('AIRE LIBRE')); }
@@ -2868,7 +2883,7 @@
             const lon = Number(p.CampoJuego?.Longitud ?? p.Longitud);
             if (Number.isFinite(lat) && Number.isFinite(lon) && lat !== 0 && lon !== 0) return { lat, lon };
             const guardada = cacheGeo[dir] || cacheGeo[String(dir || '').toUpperCase()];
-            if (guardada && Number.isFinite(Number(guardada.lat)) && Number.isFinite(Number(guardada.lon))) {
+            if (guardada && Number.isFinite(Number(guardada.lat)) && Number.isFinite(Number(guardada.lon)) && (String(eq.idDeporte) !== '5' || enMadrid({ lat: Number(guardada.lat), lon: Number(guardada.lon) }))) {
                 return { lat: Number(guardada.lat), lon: Number(guardada.lon) };
             }
             return null;
@@ -2878,7 +2893,7 @@
             const conocidas = coordsPartido(p, eq, dir);
             if (conocidas) return conocidas;
             if (!dir) return null;
-            const coords = await geocodificar(dir);
+            const coords = await geocodificar(consultaCampo(eq, dir), String(eq.idDeporte) === '5');
             if (!coords || !Number.isFinite(Number(coords.lat)) || !Number.isFinite(Number(coords.lon))) return null;
             const resultado = { lat: Number(coords.lat), lon: Number(coords.lon) };
             cacheGeo[dir] = resultado;
@@ -3070,7 +3085,7 @@
             const urlGrupo = getGrupoEquipo(eq);
             const mostrarNavegacionEquipo = !desdeEquipo && estado !== 'jugado' && !pasado;
             const cMapa = coordsPartido(p, eq, dir);
-            const coordMapa = cMapa ? `${cMapa.lat},${cMapa.lon}` : (dir ? dir : '');
+            const coordMapa = cMapa ? `${cMapa.lat},${cMapa.lon}` : (dir ? consultaCampo(eq, dir) : '');
             const filas = [];
             filas.push(`<div class="fi-fila"><i class="far fa-calendar-alt"></i><div><b>Fecha</b>${escHtml(fechaLarga)}</div></div>`);
             filas.push(`<div class="fi-fila copiable" data-copiar="${escHtml(dir)}"><i class="fas fa-map-marker-alt"></i><div><b>Campo</b>${campoTxt}${tipo}<div class="fi-sub" style="margin-top:2px">${escHtml(dir)}</div></div></div>`);
@@ -3132,6 +3147,14 @@
             document.body.style.overflow = 'hidden';
             modal.querySelector('.fi-hoja').scrollTop = 0;
 
+            if (String(eq.idDeporte) === '5' && dir) {
+                // RFFM: se fija el mapa con coordenadas dentro de la Comunidad de Madrid (el buscador de Google podía elegir un colegio homónimo de otra ciudad)
+                resolverCoordsPartido(p, eq, dir).then(c => {
+                    if (!c || modal.classList.contains('hide') || modal.dataset.fichaActiva !== clave) return;
+                    const fr = modal.querySelector('.fi-mapa iframe');
+                    if (fr) fr.src = `https://maps.google.com/maps?q=${encodeURIComponent(c.lat + ',' + c.lon)}&z=16&output=embed`;
+                });
+            }
             if (futuro) {
                 if (userSettings.showRoute === true && modo !== 'transit' && (esFavorito || esCanal)) {
                     const filaSalida = document.getElementById('fi-salida-fila');
@@ -3339,11 +3362,12 @@
                             lon = -3.706714444750114;
                         } else if (!lat || !lon) {
                             const cacheKey = dirCompleta;
-                            if (cacheGeo[cacheKey]) {
+                            const esRffm = String(eq.idDeporte) === '5';
+                            if (cacheGeo[cacheKey] && (!esRffm || enMadrid(cacheGeo[cacheKey]))) {
                                 lat = cacheGeo[cacheKey].lat;
                                 lon = cacheGeo[cacheKey].lon;
                             } else {
-                                const coords = await geocodificar(dirCompleta);
+                                const coords = await geocodificar(consultaCampo(eq, dirCompleta), esRffm);
                                 if (coords) {
                                     lat = coords.lat;
                                     lon = coords.lon;

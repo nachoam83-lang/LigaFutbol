@@ -285,3 +285,19 @@ html[data-diseno="b"][data-theme] .ag-chip.todos { border-radius: 6px !important
 html[data-diseno="b"][data-theme] .dd-menu button { background: transparent; }
 html[data-diseno="b"][data-theme] .dd-menu button[aria-selected="true"] { background: #5B6672; }
 html[data-diseno="b"][data-theme="light"] .dd-menu button[aria-selected="true"] { background: #4A5560; }
+
+/* ===== alturas y esquinas iguales: etiqueta del niño, iconos y "Casa/Fuera" ===== */
+html[data-diseno="b"][data-theme] .mc-hijo, html[data-diseno="b"][data-theme] .mc-ico, html[data-diseno="b"][data-theme] .mc-lugar { height: 36px; box-sizing: border-box; }
+html[data-diseno="b"][data-theme] .mc-ico { width: 36px !important; border-radius: 8px !important; }
+html[data-diseno="b"][data-theme] .mc-hijo { border-radius: 999px 8px 8px 999px !important; align-items: center; }
+html[data-diseno="b"][data-theme] .mc-btn { border-radius: 8px !important; }
+html[data-diseno="b"][data-theme] .mc-lugar { display: inline-flex; align-items: center; gap: 6px; padding: 0 12px; border-radius: 8px !important; background: #2A333D !important; border: 1.5px solid #4A5560 !important; color: #E6ECF0 !important; font-weight: 600; font-size: 14px; }
+html[data-diseno="b"][data-theme="light"] .mc-lugar { background: #EEF1F3 !important; border-color: #C5CDD3 !important; color: #26343F !important; }
+html[data-diseno="b"][data-theme] .mc-lugar i { color: inherit !important; }
+
+/* ===== Mis equipos en modo claro: cabecera legible ===== */
+html[data-diseno="b"][data-theme="light"] #drawer-menu > div:first-child, html[data-diseno="b"][data-theme="light"] #drawer-menu > div:first-child * { color: #14232B !important; }
+html[data-diseno="b"][data-theme="light"] #drawer-menu > div:first-child button { opacity: .85; }
+html[data-diseno="b"][data-theme="light"] #drawer-menu { background: #F2F4F5 !important; }
+html[data-diseno="b"][data-theme="dark"] #drawer-menu { background: #12161A !important; }
+html[data-diseno="b"][data-theme="dark"] #drawer-menu > div:first-child, html[data-diseno="b"][data-theme="dark"] #drawer-menu > div:first-child * { color: #fff; }
