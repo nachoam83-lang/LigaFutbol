@@ -43,19 +43,7 @@
                 var oscuro = p === 'oscuro' || (p === 'auto' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
                 document.documentElement.setAttribute('data-theme', oscuro ? 'dark' : 'light');
             };
-            window.aplicarDiseno = function (d) {
-                var v = d; if (d) { try { localStorage.setItem('diseno', d); } catch (e) { regErr(e); } }
-                if (!v) { try { v = localStorage.getItem('diseno'); } catch (e) { v = null; } }
-                var h = document.documentElement, l = document.getElementById('css-diseno'), f = document.getElementById('fuente-diseno');
-                if (v === 'nuevo') {
-                    h.setAttribute('data-diseno', 'b');
-                    if (!l) { l = document.createElement('link'); l.id = 'css-diseno'; l.rel = 'stylesheet'; l.href = '/static/diseno-b.css?v=10'; document.head.appendChild(l); }
-                    if (!f) { f = document.createElement('link'); f.id = 'fuente-diseno'; f.rel = 'stylesheet'; f.href = 'https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@700;800&display=swap'; document.head.appendChild(f); }
-                } else {
-                    h.removeAttribute('data-diseno'); if (l) l.remove(); if (f) f.remove();
-                }
-            };
-            aplicarDiseno();
+            document.documentElement.setAttribute('data-diseno', 'b');
             aplicarTema();
             if (window.matchMedia) {
                 var mq = matchMedia('(prefers-color-scheme: dark)');
@@ -64,6 +52,10 @@
             }
         })();
     </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@700;800&display=swap">
+    <link rel="stylesheet" href="/static/diseno-b.css?v=12">
     <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin>
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <script src="https://cdn.tailwindcss.com"></script>
@@ -952,12 +944,6 @@
                     <option value="oscuro">🌙 Oscuro</option>
                 </select>
                 <p class="text-[11px] text-gray-400 mt-1">Se aplica al momento.</p>
-                <label class="block text-xs font-bold uppercase mb-1 mt-4" style="color: var(--text-sec);">Diseño</label>
-                <select id="select-diseno" onchange="aplicarDiseno(this.value)" class="w-full p-3 rounded-lg text-sm font-medium mt-1" style="background-color: var(--bg-color); border: 1px solid var(--border-color); color: var(--text-main);">
-                    <option value="clasico">Clásico (el de siempre)</option>
-                    <option value="nuevo">Nuevo (prueba)</option>
-                </select>
-                <p class="text-[11px] text-gray-400 mt-1">El diseño Nuevo está en pruebas; con Clásico vuelves al de siempre.</p>
             </div>
 
             <h2 class="aj-sec"><i class="fas fa-bell"></i> Avisos</h2>
@@ -2147,7 +2133,6 @@
             document.getElementById('select-transporte-fuera').value = userSettings.transportModeAway || 'driving';
             document.getElementById('select-transporte-casa').value = userSettings.transportModeHome || 'foot';
             try { document.getElementById('select-tema').value = localStorage.getItem('tema') || 'auto'; } catch (e) { regErr(e); }
-            try { document.getElementById('select-diseno').value = localStorage.getItem('diseno') === 'nuevo' ? 'nuevo' : 'clasico'; } catch (e) { regErr(e); }
             estadoPush();
             document.getElementById('toggle-avisos').checked = userSettings.showChangeAlerts !== false;
             document.getElementById('input-tiempo-aviso').value = userSettings.alertDurationMinutes || 60;

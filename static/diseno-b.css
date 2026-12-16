@@ -179,3 +179,50 @@ html[data-diseno="b"][data-theme] #pantalla-carga p { color: var(--b-ch) !import
 html[data-diseno="b"][data-theme] #carga-texto::after { content: ""; display: block; height: 3px; margin-top: 8px; background: var(--b-bl); transform-origin: left; animation: barraCarga 1.6s ease-in-out infinite; }
 @keyframes barraCarga { 0% { transform: scaleX(.05); } 60% { transform: scaleX(1); } 100% { transform: scaleX(1); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { html[data-diseno="b"][data-theme] #carga-texto::after { animation: none; transform: scaleX(.5); } }
+
+/* ===== indicador de "tirar para actualizar": neutro ===== */
+html[data-diseno="b"][data-theme] #ptr-indicator { background: #2A333D !important; color: #E6ECF0; box-shadow: 0 2px 8px rgba(0,0,0,.35); }
+html[data-diseno="b"][data-theme] #ptr-indicator i { color: #E6ECF0 !important; }
+html[data-diseno="b"][data-theme][data-theme="light"] #ptr-indicator { background: #fff !important; }
+html[data-diseno="b"][data-theme="light"] #ptr-indicator, html[data-diseno="b"][data-theme="light"] #ptr-indicator i { color: #4A5560 !important; }
+
+/* ===== fondo animado: campo con franjas que se desplazan, círculo que late y línea que barre ===== */
+html[data-diseno="b"][data-theme] { background: var(--b-g) !important; }
+html[data-diseno="b"][data-theme] body { background: transparent !important; }
+html[data-diseno="b"][data-theme] body::before { content: ""; position: fixed; z-index: -1; top: 0; bottom: 0; left: -130px; width: calc(100% + 260px); pointer-events: none;
+  background: repeating-linear-gradient(90deg, var(--b-g) 0, var(--b-g) 65px, var(--b-st) 65px, var(--b-st) 130px); animation: campoDeriva 26s linear infinite; will-change: transform; }
+html[data-diseno="b"][data-theme] body::after { content: ""; position: fixed; z-index: -1; left: 50%; top: 42%; width: 340px; height: 340px; margin: -170px 0 0 -170px; border-radius: 50%; pointer-events: none;
+  border: 2px solid color-mix(in srgb, var(--b-bl) 60%, transparent); animation: circuloLate 7s ease-out infinite; will-change: transform, opacity; }
+html[data-diseno="b"][data-theme]::before { content: ""; position: fixed; z-index: -1; left: 0; right: 0; top: 0; height: 2px; pointer-events: none;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--b-bl) 70%, transparent), transparent); opacity: 0; animation: lineaBarre 11s ease-in-out infinite; will-change: transform, opacity; }
+@keyframes campoDeriva { to { transform: translateX(130px); } }
+@keyframes circuloLate { 0% { transform: scale(.35); opacity: .0; } 12% { opacity: .5; } 100% { transform: scale(1.9); opacity: 0; } }
+@keyframes lineaBarre { 0% { transform: translateY(0); opacity: 0; } 10% { opacity: .45; } 90% { opacity: .45; } 100% { transform: translateY(100vh); opacity: 0; } }
+
+/* ===== cabeceras: pitch en línea fina + destello que recorre el borde inferior ===== */
+html[data-diseno="b"][data-theme] .sticky.top-0.z-20, html[data-diseno="b"][data-theme] .detalle-cabecera, html[data-diseno="b"][data-theme] .fi-cab { position: sticky; overflow: hidden; }
+html[data-diseno="b"][data-theme] .sticky.top-0.z-20 { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 88' fill='none' stroke='%23ffffff' stroke-opacity='.10' stroke-width='2'%3E%3Ccircle cx='200' cy='44' r='34'/%3E%3Cpath d='M200 0v88M0 44h130M270 44h130'/%3E%3Cpath d='M0 20a24 24 0 0 1 24 24a24 24 0 0 1-24 24M400 20a24 24 0 0 0-24 24a24 24 0 0 0 24 24'/%3E%3C/svg%3E"); background-size: cover; background-position: center; }
+html[data-diseno="b"][data-theme][data-theme="light"] .sticky.top-0.z-20, html[data-diseno="b"][data-theme="light"] .sticky.top-0.z-20 { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 88' fill='none' stroke='%2314232B' stroke-opacity='.08' stroke-width='2'%3E%3Ccircle cx='200' cy='44' r='34'/%3E%3Cpath d='M200 0v88M0 44h130M270 44h130'/%3E%3Cpath d='M0 20a24 24 0 0 1 24 24a24 24 0 0 1-24 24M400 20a24 24 0 0 0-24 24a24 24 0 0 0 24 24'/%3E%3C/svg%3E"); }
+html[data-diseno="b"][data-theme] .sticky.top-0.z-20::after, html[data-diseno="b"][data-theme] .detalle-cabecera::after { content: ""; position: absolute; left: 0; bottom: 0; height: 3px; width: 45%; pointer-events: none;
+  background: linear-gradient(90deg, transparent, var(--b-bl), color-mix(in srgb, var(--b-bl) 60%, #fff), transparent); animation: destelloCabecera 5s ease-in-out infinite; will-change: transform; }
+@keyframes destelloCabecera { 0% { transform: translateX(-100%); } 70%, 100% { transform: translateX(230%); } }
+@media (prefers-reduced-motion: reduce) {
+  html[data-diseno="b"][data-theme] body::before, html[data-diseno="b"][data-theme] body::after, html[data-diseno="b"][data-theme]::before,
+  html[data-diseno="b"][data-theme] .sticky.top-0.z-20::after, html[data-diseno="b"][data-theme] .detalle-cabecera::after { animation: none !important; }
+  html[data-diseno="b"][data-theme] body::after, html[data-diseno="b"][data-theme]::before { display: none; }
+}
+
+/* ===== dinamismo ligero (solo CSS) ===== */
+html[data-diseno="b"][data-theme] .mcard { animation: tarjetaEntra .35s ease-out both; }
+html[data-diseno="b"][data-theme] #lista-agenda .mcard:nth-of-type(2), html[data-diseno="b"][data-theme] .mcard:nth-of-type(2) { animation-delay: .05s; }
+html[data-diseno="b"][data-theme] .mcard:nth-of-type(3) { animation-delay: .1s; }
+html[data-diseno="b"][data-theme] .mcard:nth-of-type(4) { animation-delay: .15s; }
+html[data-diseno="b"][data-theme] .mcard:nth-of-type(n+5) { animation-delay: .2s; }
+@keyframes tarjetaEntra { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+html[data-diseno="b"][data-theme] .mcard, html[data-diseno="b"][data-theme] .mc-btn, html[data-diseno="b"][data-theme] .ag-chip, html[data-diseno="b"][data-theme] .fi-acc a, html[data-diseno="b"][data-theme] .fi-acc button, html[data-diseno="b"][data-theme] .fi-nav button, html[data-diseno="b"][data-theme] .ag-ir button { transition: transform .12s ease, background-color .2s ease; }
+html[data-diseno="b"][data-theme] .mcard:active { transform: scale(.985); }
+html[data-diseno="b"][data-theme] .mc-btn:active, html[data-diseno="b"][data-theme] .ag-chip:active, html[data-diseno="b"][data-theme] .fi-acc a:active, html[data-diseno="b"][data-theme] .fi-acc button:active, html[data-diseno="b"][data-theme] .fi-nav button:active, html[data-diseno="b"][data-theme] .ag-ir button:active { transform: scale(.94); }
+html[data-diseno="b"][data-theme] .fi-hoja { animation: fichaSube .28s ease-out both; }
+@keyframes fichaSube { from { transform: translateY(24px); opacity: .6; } to { transform: none; opacity: 1; } }
+html[data-diseno="b"][data-theme] .detalle-tabs button { transition: color .2s, border-color .2s; }
+@media (prefers-reduced-motion: reduce) { html[data-diseno="b"][data-theme] .mcard, html[data-diseno="b"][data-theme] .fi-hoja { animation: none !important; } }
