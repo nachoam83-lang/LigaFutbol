@@ -128,3 +128,5 @@ html[data-diseno="b"][data-theme="light"] .pv-obj-big strong, html[data-diseno="
 html[data-diseno="b"][data-theme] .pv-pr .b i { background: var(--t, var(--b-bl)); }
 html[data-diseno="b"][data-theme] .detalle-cabecera { border-bottom: 3px solid var(--b-bl); }
 html[data-diseno="b"][data-theme] .detalle-tabs button.tab-active { border-bottom-color: var(--b-bl) !important; }
+
+html[data-diseno="b"][data-theme] .fi-prev-bar b:first-child { background: color-mix(in srgb, var(--t, var(--b-bl)) 75%, #fff) !important; }
