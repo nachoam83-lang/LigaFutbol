@@ -452915,8 +452915,8 @@
         "IdCategoria": 403,
         "IdJornada": 3011,
         "IdGrupo": 217,
-        "IdEstadoPartido": 0,
-        "EstadoPartido": "Pendiente de Jugar",
+        "IdEstadoPartido": 11,
+        "EstadoPartido": "Disputado sin Incidencias",
         "IdCampo": 259,
         "Campo": "TRAVESÍA DE COSTA BRAVA, 3 - CAMPO 1 POLIDEPORTIVO - CUBIERTO",
         "CampoJuego": {
@@ -452943,11 +452943,11 @@
         "URLEscudoEquipoVisitante": "/static/escudos/Emblema_0022_NUEST.PNG",
         "IdInstitucionVisitante": 22,
         "FechaHora": "2026-12-16T18:30:00",
-        "ResultadoEquipoLocal": 0,
+        "ResultadoEquipoLocal": 2,
         "ResultadoEquipoVisitante": 0,
-        "IdEquipoGanador": 0,
-        "ResultadoParcial1": "",
-        "ResultadoParcial2": "",
+        "IdEquipoGanador": 801,
+        "ResultadoParcial1": "25 - 19",
+        "ResultadoParcial2": "25 - 22",
         "ResultadoParcial3": "",
         "ResultadoParcial4": "",
         "ResultadoParcial5": "",
@@ -519123,8 +519123,8 @@
         "IdCategoria": 412,
         "IdJornada": 3199,
         "IdGrupo": 238,
-        "IdEstadoPartido": 0,
-        "EstadoPartido": "Pendiente de Jugar",
+        "IdEstadoPartido": 11,
+        "EstadoPartido": "Disputado sin Incidencias",
         "IdCampo": 412,
         "Campo": "CALLE DE LOS REYES MAGOS, 3 - SETOS CAMPO 3 - EXTERIOR",
         "CampoJuego": {
@@ -519151,11 +519151,11 @@
         "URLEscudoEquipoVisitante": "/static/escudos/Emblema_0010.jpg",
         "IdInstitucionVisitante": 10,
         "FechaHora": "2026-12-16T18:30:00",
-        "ResultadoEquipoLocal": null,
-        "ResultadoEquipoVisitante": null,
-        "IdEquipoGanador": 0,
-        "ResultadoParcial1": "",
-        "ResultadoParcial2": "",
+        "ResultadoEquipoLocal": 2,
+        "ResultadoEquipoVisitante": 0,
+        "IdEquipoGanador": 267,
+        "ResultadoParcial1": "25 - 17",
+        "ResultadoParcial2": "25 - 11",
         "ResultadoParcial3": "",
         "ResultadoParcial4": "",
         "ResultadoParcial5": "",
@@ -545970,9 +545970,9 @@
       {
         "NombreEquipo": "FEC SANTA JOAQUINA DE VEDRUNA \"B\"",
         "URLEscudo": "/static/escudos/Emblema_0061.jpg",
-        "Puntos": 6,
-        "Jugados": 3,
-        "GF": 6,
+        "Puntos": 8,
+        "Jugados": 4,
+        "GF": 8,
         "GC": 0,
         "Posicion": 1
       },
@@ -545980,9 +545980,9 @@
         "NombreEquipo": "NUESTRA SEÑORA DE LAS NIEVES \"B\"",
         "URLEscudo": "/static/escudos/Emblema_0022_NUEST.PNG",
         "Puntos": 6,
-        "Jugados": 3,
+        "Jugados": 4,
         "GF": 6,
-        "GC": 0,
+        "GC": 2,
         "Posicion": 2
       },
       {
@@ -547404,13 +547404,22 @@
     ],
     "3_122_0_238": [
       {
+        "NombreEquipo": "SANTA MARÍA DEL PILAR \"A\"",
+        "URLEscudo": "/static/escudos/Emblema_0051.jpg",
+        "Puntos": 6,
+        "Jugados": 3,
+        "GF": 6,
+        "GC": 0,
+        "Posicion": 1
+      },
+      {
         "NombreEquipo": "OBISPO PERELLÓ \"B\"",
         "URLEscudo": "/static/escudos/Emblema_0026_OBISP.PNG",
         "Puntos": 6,
         "Jugados": 4,
         "GF": 7,
         "GC": 2,
-        "Posicion": 1
+        "Posicion": 2
       },
       {
         "NombreEquipo": "SANTA ANA Y SAN RAFAEL \"B\"",
@@ -547419,24 +547428,15 @@
         "Jugados": 3,
         "GF": 6,
         "GC": 1,
-        "Posicion": 2
-      },
-      {
-        "NombreEquipo": "SANTA MARÍA DEL PILAR \"A\"",
-        "URLEscudo": "/static/escudos/Emblema_0051.jpg",
-        "Puntos": 4,
-        "Jugados": 2,
-        "GF": 4,
-        "GC": 0,
         "Posicion": 3
       },
       {
         "NombreEquipo": "MIRAMADRID \"AZUL\"",
         "URLEscudo": "/static/escudos/Emblema_0010.jpg",
         "Puntos": 4,
-        "Jugados": 2,
+        "Jugados": 3,
         "GF": 4,
-        "GC": 1,
+        "GC": 3,
         "Posicion": 4
       },
       {
