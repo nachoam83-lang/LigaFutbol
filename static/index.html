@@ -3093,7 +3093,8 @@
             const urlGrupo = getGrupoEquipo(eq);
             const mostrarNavegacionEquipo = !desdeEquipo && estado !== 'jugado' && !pasado;
             const cMapa = coordsPartido(p, eq, dir);
-            const coordMapa = cMapa ? `${cMapa.lat},${cMapa.lon}` : (dir ? consultaCampo(eq, dir) : '');
+            // RFFM: el mapa usa la misma búsqueda por nombre que la ruta (la ruta la resuelve bien); las coordenadas del geocodificador no son fiables para colegios
+            const coordMapa = (String(eq.idDeporte) === '5' && dir) ? dir : (cMapa ? `${cMapa.lat},${cMapa.lon}` : (dir ? consultaCampo(eq, dir) : ''));
             const filas = [];
             filas.push(`<div class="fi-fila"><i class="far fa-calendar-alt"></i><div><b>Fecha</b>${escHtml(fechaLarga)}</div></div>`);
             filas.push(`<div class="fi-fila copiable" data-copiar="${escHtml(dir)}"><i class="fas fa-map-marker-alt"></i><div><b>Campo</b>${campoTxt}${tipo}<div class="fi-sub" style="margin-top:2px">${escHtml(dir)}</div></div></div>`);
@@ -3155,14 +3156,6 @@
             document.body.style.overflow = 'hidden';
             modal.querySelector('.fi-hoja').scrollTop = 0;
 
-            if (String(eq.idDeporte) === '5' && dir) {
-                // RFFM: se fija el mapa con coordenadas dentro de la Comunidad de Madrid (el buscador de Google podía elegir un colegio homónimo de otra ciudad)
-                resolverCoordsPartido(p, eq, dir).then(c => {
-                    if (!c || modal.classList.contains('hide') || modal.dataset.fichaActiva !== clave) return;
-                    const fr = modal.querySelector('.fi-mapa iframe');
-                    if (fr) fr.src = `https://maps.google.com/maps?q=${encodeURIComponent(c.lat + ',' + c.lon)}&z=16&output=embed`;
-                });
-            }
             if (futuro) {
                 if (userSettings.showRoute === true && modo !== 'transit' && (esFavorito || esCanal)) {
                     const filaSalida = document.getElementById('fi-salida-fila');
