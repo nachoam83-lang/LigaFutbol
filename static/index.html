@@ -55,7 +55,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@700;800&display=swap">
-    <link rel="stylesheet" href="/static/diseno-b.css?v=13">
+    <link rel="stylesheet" href="/static/diseno-b.css?v=14">
     <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin>
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <script src="https://cdn.tailwindcss.com"></script>
@@ -4657,6 +4657,24 @@
     };
     function iniciar() { ['select-transporte-casa', 'select-transporte-fuera', 'select-tema'].forEach(segmentarSelect); }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar); else iniciar();
+})();
+</script>
+<script>
+/* Onda al tocar botones (efecto visual, no cambia ninguna función) */
+(function () {
+    var SEL = '.mc-btn, .ag-chip, .seg-ico button, .fi-acc a, .fi-acc button, .fi-nav button, .ag-ir button';
+    document.addEventListener('pointerdown', function (e) {
+        try {
+            if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            var el = e.target.closest && e.target.closest(SEL);
+            if (!el) return;
+            var r = el.getBoundingClientRect(), d = Math.max(r.width, r.height) * 2;
+            var o = document.createElement('span'); o.className = 'onda-toque';
+            o.style.cssText = 'width:' + d + 'px;height:' + d + 'px;left:' + (e.clientX - r.left - d / 2) + 'px;top:' + (e.clientY - r.top - d / 2) + 'px';
+            el.appendChild(o);
+            setTimeout(function () { if (o.parentNode) o.parentNode.removeChild(o); }, 600);
+        } catch (err) { /* efecto decorativo: se ignora */ }
+    }, { passive: true });
 })();
 </script>
 </body>

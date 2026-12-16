@@ -234,3 +234,24 @@ html[data-diseno="b"][data-theme] .seg-ico button:active { transform: scale(.95)
 html[data-diseno="b"][data-theme] .seg-ico button[aria-pressed="true"] { background: #5B6672; border-color: #6B7680; color: #fff; }
 html[data-diseno="b"][data-theme="light"] .seg-ico button { background: #EEF1F3; border-color: #C5CDD3; color: #26343F; }
 html[data-diseno="b"][data-theme="light"] .seg-ico button[aria-pressed="true"] { background: #4A5560; border-color: #4A5560; color: #fff; }
+
+/* ===== más vida: pelota que rueda, destellos con sentido, ondas al tocar ===== */
+html[data-diseno="b"][data-theme]::after { content: ""; position: fixed; z-index: -1; left: 0; bottom: 92px; width: 34px; height: 34px; pointer-events: none; opacity: .28;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linejoin='round'%3E%3Ccircle cx='20' cy='20' r='17'/%3E%3Cpath d='M20 12l7 5-3 8h-8l-3-8z'/%3E%3Cpath d='M20 12V3M27 17l9-3M24 25l5 8M16 25l-5 8M13 17l-9-3'/%3E%3C/svg%3E") center/contain no-repeat; animation: pelotaRueda 24s linear infinite; will-change: transform; }
+@keyframes pelotaRueda { 0% { transform: translateX(-60px) rotate(0); } 100% { transform: translateX(calc(100vw + 60px)) rotate(900deg); } }
+html[data-diseno="b"][data-theme="light"]::after { filter: invert(1); opacity: .2; }
+html[data-diseno="b"][data-theme] .mc-hora.cambio, html[data-diseno="b"][data-theme] .mc-b-cambio { animation: avisoLate 2.4s ease-in-out infinite; }
+@keyframes avisoLate { 0%, 100% { box-shadow: 0 0 0 0 rgba(240,185,77,.0); } 50% { box-shadow: 0 0 0 5px rgba(240,185,77,.28); } }
+html[data-diseno="b"][data-theme] .mc-b-lluvia i, html[data-diseno="b"][data-theme] .mc-clima i, html[data-diseno="b"][data-theme] .mc-lluvia i { display: inline-block; animation: flota 3.4s ease-in-out infinite; }
+@keyframes flota { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
+html[data-diseno="b"][data-theme] .fi-hora { text-shadow: 0 0 18px color-mix(in srgb, var(--t, var(--b-bl)) 70%, transparent); animation: horaBrilla 3.2s ease-in-out infinite; }
+@keyframes horaBrilla { 0%, 100% { text-shadow: 0 0 10px color-mix(in srgb, var(--t, var(--b-bl)) 40%, transparent); } 50% { text-shadow: 0 0 24px color-mix(in srgb, var(--t, var(--b-bl)) 85%, transparent); } }
+html[data-diseno="b"][data-theme] .sticky.top-0.z-20 h1 { background: linear-gradient(100deg, currentColor 40%, color-mix(in srgb, var(--b-bl) 70%, #fff) 50%, currentColor 60%); background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: brilloTitulo 7s ease-in-out infinite; }
+@keyframes brilloTitulo { 0%, 55% { background-position: 100% 0; } 100% { background-position: -100% 0; } }
+.onda-toque { position: absolute; border-radius: 50%; pointer-events: none; background: rgba(255,255,255,.35); transform: scale(0); animation: ondaToque .55s ease-out forwards; }
+@keyframes ondaToque { to { transform: scale(1); opacity: 0; } }
+html[data-diseno="b"][data-theme] .mc-btn, html[data-diseno="b"][data-theme] .ag-chip, html[data-diseno="b"][data-theme] .seg-ico button, html[data-diseno="b"][data-theme] .fi-acc a, html[data-diseno="b"][data-theme] .fi-acc button, html[data-diseno="b"][data-theme] .fi-nav button, html[data-diseno="b"][data-theme] .ag-ir button { position: relative; overflow: hidden; }
+@media (prefers-reduced-motion: reduce) {
+  html[data-diseno="b"][data-theme]::after, html[data-diseno="b"][data-theme] .mc-hora.cambio, html[data-diseno="b"][data-theme] .mc-b-cambio, html[data-diseno="b"][data-theme] .fi-hora, html[data-diseno="b"][data-theme] .sticky.top-0.z-20 h1, html[data-diseno="b"][data-theme] .mc-clima i { animation: none !important; }
+  html[data-diseno="b"][data-theme]::after { display: none; } .onda-toque { display: none; }
+}
