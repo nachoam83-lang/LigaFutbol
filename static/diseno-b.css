@@ -301,3 +301,43 @@ html[data-diseno="b"][data-theme="light"] #drawer-menu > div:first-child button 
 html[data-diseno="b"][data-theme="light"] #drawer-menu { background: #F2F4F5 !important; }
 html[data-diseno="b"][data-theme="dark"] #drawer-menu { background: #12161A !important; }
 html[data-diseno="b"][data-theme="dark"] #drawer-menu > div:first-child, html[data-diseno="b"][data-theme="dark"] #drawer-menu > div:first-child * { color: #fff; }
+
+/* ===== ilustraciones por competición (cabecera del equipo) ===== */
+html[data-diseno="b"][data-theme] .detalle-cabecera { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 88' fill='none' stroke='%23ffffff' stroke-opacity='.10' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='200' cy='44' r='34'/%3E%3Cpath d='M200 0v88M0 44h130M270 44h130'/%3E%3C/svg%3E"); background-size: cover; background-position: center; }
+html[data-diseno="b"][data-theme] body.theme-canal .detalle-cabecera { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 88' fill='none' stroke='%23ffffff' stroke-opacity='.10' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M400 88C300 88 230 60 230 44S300 0 400 0'/%3E%3Cpath d='M400 78C318 78 255 58 255 44S318 10 400 10'/%3E%3Cpath d='M400 68C336 68 280 56 280 44S336 20 400 20'/%3E%3Cpath d='M0 30h120M0 58h90' stroke-dasharray='6 8'/%3E%3C/svg%3E"); }
+html[data-diseno="b"][data-theme] body.theme-rffm .detalle-cabecera { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 88' fill='none' stroke='%23ffffff' stroke-opacity='.10' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M0 0a30 30 0 0 0 30 30M400 0a30 30 0 0 1-30 30M0 88a30 30 0 0 1 30-30M400 88a30 30 0 0 0-30-30'/%3E%3Crect x='150' y='-1' width='100' height='34'/%3E%3Crect x='170' y='-1' width='60' height='16'/%3E%3Cpath d='M200 33a22 22 0 0 0 0 0'/%3E%3C/svg%3E"); }
+html[data-diseno="b"][data-theme] body.theme-ast .detalle-cabecera { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 88' fill='none' stroke='%23ffffff' stroke-opacity='.10' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M0 88l40-46 24 26 44-62 40 52 28-24 52 54'/%3E%3Cpath d='M230 88l36-40 22 22 38-54 34 42 40-30'/%3E%3Cpath d='M0 74q50-12 100 0t100 0t100 0t100 0' stroke-dasharray='3 7'/%3E%3C/svg%3E"); }
+html[data-diseno="b"][data-theme="light"] .detalle-cabecera { background-image: none; }
+html[data-diseno="b"][data-theme] .fi-cab { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 88' fill='none' stroke='%23ffffff' stroke-opacity='.10' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='320' cy='44' r='34'/%3E%3Cpath d='M320 0v88M400 44h-80'/%3E%3C/svg%3E"); background-size: cover; }
+html[data-diseno="b"][data-theme="light"] .fi-cab { background-image: none; }
+
+/* ===== estados vacíos: campo ilustrado con pelota que bota ===== */
+html[data-diseno="b"][data-theme] .ag-vacio { position: relative; padding-top: 112px; }
+html[data-diseno="b"][data-theme] .ag-vacio > i { display: none; }
+html[data-diseno="b"][data-theme] .ag-vacio::before { content: ""; position: absolute; left: 50%; top: 0; width: 180px; height: 100px; transform: translateX(-50%); border-radius: 8px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 100' fill='none' stroke='%23ffffff' stroke-opacity='.35' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='174' height='94' rx='6'/%3E%3Cpath d='M90 3v94'/%3E%3Ccircle cx='90' cy='50' r='16'/%3E%3Crect x='3' y='28' width='30' height='44'/%3E%3Crect x='147' y='28' width='30' height='44'/%3E%3C/svg%3E") center/contain no-repeat; }
+html[data-diseno="b"][data-theme="light"] .ag-vacio::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 100' fill='none' stroke='%2314232B' stroke-opacity='.35' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='174' height='94' rx='6'/%3E%3Cpath d='M90 3v94'/%3E%3Ccircle cx='90' cy='50' r='16'/%3E%3Crect x='3' y='28' width='30' height='44'/%3E%3Crect x='147' y='28' width='30' height='44'/%3E%3C/svg%3E"); }
+html[data-diseno="b"][data-theme] .ag-vacio::after { content: ""; position: absolute; left: calc(50% - 11px); top: 36px; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: inset -4px -4px 0 rgba(0,0,0,.18); animation: pelotaBota 1.6s cubic-bezier(.3,0,.6,1) infinite; }
+@keyframes pelotaBota { 0%, 100% { transform: translateY(-14px); } 50% { transform: translateY(20px); } }
+
+/* ===== fondos por pantalla: Agenda = pelota; Equipo = focos; Ajustes/Formulario = calma ===== */
+html:has(#screen-ajustes:not(.hide))[data-diseno="b"]::after, html:has(#screen-formulario:not(.hide))[data-diseno="b"]::after, html:has(body.ficha-open)[data-diseno="b"]::after { display: none; }
+html:has(#screen-ajustes:not(.hide))[data-diseno="b"] body::after, html:has(#screen-formulario:not(.hide))[data-diseno="b"] body::after { display: none; }
+html:has(#screen-detalle:not(.hide))[data-diseno="b"][data-theme]::after { left: 0; right: 0; bottom: auto; top: 0; width: auto; height: 60vh; opacity: 1; filter: none; transform: none;
+  background: radial-gradient(ellipse 55% 100% at 0% 0%, rgba(255,255,255,.10), transparent 70%), radial-gradient(ellipse 55% 100% at 100% 0%, rgba(255,255,255,.10), transparent 70%); animation: focosRespiran 8s ease-in-out infinite; }
+html:has(#screen-detalle:not(.hide))[data-diseno="b"][data-theme="light"]::after { background: radial-gradient(ellipse 55% 100% at 0% 0%, rgba(20,35,43,.07), transparent 70%), radial-gradient(ellipse 55% 100% at 100% 0%, rgba(20,35,43,.07), transparent 70%); }
+@keyframes focosRespiran { 0%, 100% { opacity: .45; } 50% { opacity: 1; } }
+
+/* ===== clasificación con vida ===== */
+html[data-diseno="b"][data-theme] #tabla-clasificacion tr { animation: filaEntra .4s ease-out both; }
+html[data-diseno="b"][data-theme] #tabla-clasificacion tr:nth-child(2) { animation-delay: .04s; } html[data-diseno="b"][data-theme] #tabla-clasificacion tr:nth-child(3) { animation-delay: .08s; } html[data-diseno="b"][data-theme] #tabla-clasificacion tr:nth-child(4) { animation-delay: .12s; }
+html[data-diseno="b"][data-theme] #tabla-clasificacion tr:nth-child(5) { animation-delay: .16s; } html[data-diseno="b"][data-theme] #tabla-clasificacion tr:nth-child(6) { animation-delay: .2s; } html[data-diseno="b"][data-theme] #tabla-clasificacion tr:nth-child(n+7) { animation-delay: .24s; }
+@keyframes filaEntra { from { opacity: 0; transform: translateX(-12px); } to { opacity: 1; transform: none; } }
+html[data-diseno="b"][data-theme] #tabla-clasificacion tr[class*="bg-["] { background-color: color-mix(in srgb, var(--b-bl) 24%, transparent) !important; box-shadow: inset 4px 0 0 var(--b-bl); }
+html[data-diseno="b"][data-theme="light"] #tabla-clasificacion tr[class*="bg-["] { background-color: color-mix(in srgb, var(--b-bl) 12%, #fff) !important; }
+html[data-diseno="b"][data-theme] #tabla-clasificacion tr:first-child { position: relative; overflow: hidden; }
+html[data-diseno="b"][data-theme] #tabla-clasificacion tr:first-child td:last-child { background-image: linear-gradient(100deg, transparent 40%, rgba(255,255,255,.14) 50%, transparent 60%); background-size: 250% 100%; animation: brilloLider 5s ease-in-out infinite; }
+@keyframes brilloLider { 0%, 60% { background-position: 120% 0; } 100% { background-position: -120% 0; } }
+html[data-diseno="b"][data-theme] .streak-dot { animation: puntoSale .35s ease-out both; }
+@keyframes puntoSale { from { transform: scale(0); } to { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { html[data-diseno="b"][data-theme] .ag-vacio::after, html[data-diseno="b"][data-theme] #tabla-clasificacion tr, html[data-diseno="b"][data-theme] #tabla-clasificacion tr:first-child td:last-child, html[data-diseno="b"][data-theme] .streak-dot, html:has(#screen-detalle:not(.hide))[data-diseno="b"]::after { animation: none !important; } }
