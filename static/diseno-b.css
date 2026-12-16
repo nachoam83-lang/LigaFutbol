@@ -130,3 +130,8 @@ html[data-diseno="b"][data-theme] .detalle-cabecera { border-bottom: 3px solid v
 html[data-diseno="b"][data-theme] .detalle-tabs button.tab-active { border-bottom-color: var(--b-bl) !important; }
 
 html[data-diseno="b"][data-theme] .fi-prev-bar b:first-child { background: color-mix(in srgb, var(--t, var(--b-bl)) 75%, #fff) !important; }
+
+html[data-diseno="b"][data-theme] .fi-hoja .mc-hijo { background: var(--t) !important; }
+html[data-diseno="b"][data-theme] .fi-hoja .fi-prev-go, html[data-diseno="b"][data-theme] .fi-hoja .fi-prev-go i { color: color-mix(in srgb, var(--t) 60%, #fff) !important; border-color: var(--t) !important; }
+html[data-diseno="b"][data-theme] .fi-hoja [style*="--primary-color"], html[data-diseno="b"][data-theme] .fi-hoja { --primary-color: var(--t); }
+html[data-diseno="b"][data-theme] .fi-hoja .mc-lugar { background: #2A333D !important; color: #E6ECF0 !important; }
