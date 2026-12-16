@@ -22,6 +22,14 @@ class _SesionECM(requests.Session):
             kw["headers"] = {**(kw.get("headers") or {}), "X-Key": os.getenv("ECM_WORKER_KEY", "")}
             kw["params"] = None
             url = f"{w}/?u={requests.utils.quote(str(url), safe='')}"
+            kw["verify"] = True   # el Worker tiene certificado válido; si fallara, se reintenta sin verificar y se avisa
+            try:
+                return super().request(method, url, **kw)
+            except requests.exceptions.SSLError:
+                if not getattr(self, "_aviso_ssl", False):
+                    print("⚠️ El certificado del Worker no se pudo verificar; se continúa sin verificar.")
+                    self._aviso_ssl = True
+                kw["verify"] = False
         return super().request(method, url, **kw)
 
 SESSION = _SesionECM()

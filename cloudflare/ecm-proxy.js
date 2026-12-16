@@ -38,8 +38,17 @@ async function idDe(endpoint) {
   const d = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(endpoint));
   return [...new Uint8Array(d)].map(b => b.toString(16).padStart(2, "0")).join("");
 }
+// Solo se aceptan suscripciones de los servicios push reales (Chrome/Android, Firefox, Safari/iOS, Edge/Windows):
+// evita que alguien registre una URL cualquiera y haga que el servidor de avisos le envíe peticiones.
+const SERVICIOS_PUSH = [".googleapis.com", ".mozilla.com", ".apple.com", ".windows.com"];
+function endpointPermitido(endpoint) {
+  try {
+    const h = new URL(endpoint).hostname.toLowerCase();
+    return SERVICIOS_PUSH.some(s => h.endsWith(s));
+  } catch { return false; }
+}
 function subValida(sub) {
-  return sub && typeof sub.endpoint === "string" && sub.endpoint.startsWith("https://") && sub.endpoint.length < 800 &&
+  return sub && typeof sub.endpoint === "string" && sub.endpoint.startsWith("https://") && sub.endpoint.length < 800 && endpointPermitido(sub.endpoint) &&
     sub.keys && typeof sub.keys.p256dh === "string" && typeof sub.keys.auth === "string" &&
     sub.keys.p256dh.length < 200 && sub.keys.auth.length < 100;
 }
@@ -64,7 +73,14 @@ async function rutaPush(request, env, url) {
     const eqs = equiposValidos(b.equipos);
     if (!subValida(b.sub) || !eqs) return json({ error: "datos no válidos" }, 400, c);
     const id = await idDe(b.sub.endpoint);
-    await env.SUBS.put(id, JSON.stringify({ sub: { endpoint: b.sub.endpoint, keys: b.sub.keys }, equipos: eqs, ts: Date.now() }), { expirationTtl: TTL_SUB });
+    // El plan gratis de KV admite 1.000 escrituras al día y la app avisa cada vez que se abre:
+    // solo se escribe si cambian los equipos o si la suscripción lleva más de 7 días sin renovarse (el TTL es de 60).
+    const prev = await env.SUBS.get(id, "json");
+    const igual = prev && JSON.stringify(prev.equipos) === JSON.stringify(eqs) && prev.sub && prev.sub.endpoint === b.sub.endpoint &&
+      JSON.stringify(prev.sub.keys) === JSON.stringify(b.sub.keys) && Date.now() - (prev.ts || 0) < 7 * 24 * 3600 * 1000;
+    if (!igual) {
+      await env.SUBS.put(id, JSON.stringify({ sub: { endpoint: b.sub.endpoint, keys: b.sub.keys }, equipos: eqs, ts: Date.now() }), { expirationTtl: TTL_SUB });
+    }
     return json({ ok: true }, 200, c);
   }
   if (url.pathname === "/push/unsub" && request.method === "POST") {

@@ -9,6 +9,16 @@ import os
 
 urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 
+# Año de cada mitad de la temporada: se lee de datos_canal_temporada.json (el mismo archivo que usa la app).
+# Al empezar una temporada nueva solo hay que editar ese archivo.
+FECHA_INVALIDA = "1900-01-01"
+try:
+    with open("datos_canal_temporada.json", encoding="utf-8") as _f:
+        TEMPORADA = json.load(_f)
+    TEMPORADA["anio_inicio"], TEMPORADA["anio_fin"], TEMPORADA["mes_corte"]
+except Exception:
+    TEMPORADA = {"anio_inicio": 2026, "anio_fin": 2027, "mes_corte": 7}
+
 def extraer_canal():
     print("\n🚀 Iniciando extracción de Escuela Canal...")
     url_base = "https://www.ocioydeportecanal.es"
@@ -33,9 +43,9 @@ def extraer_canal():
         if match:
             dia = match.group(1).zfill(2)
             mes = meses.get(match.group(2), "01")
-            anio = "2027" if int(mes) <= 7 else "2026"
+            anio = str(TEMPORADA["anio_fin"] if int(mes) <= TEMPORADA["mes_corte"] else TEMPORADA["anio_inicio"])
             return f"{anio}-{mes}-{dia}"
-        return "2026-01-01"
+        return FECHA_INVALIDA
 
     def obtener_resultado_detalle(url_detalle, session):
         try:
@@ -174,7 +184,7 @@ def extraer_canal():
                         
                         fecha_cruda = next((str(c).replace('\n', ' ') for c in tabla[0] if c), "")
                         fecha_iso = parsear_fecha_pdf(fecha_cruda)
-                        if fecha_iso == "2026-01-01": continue
+                        if fecha_iso == FECHA_INVALIDA: continue
 
                         for fila in tabla:
                             if not fila[0] or "-" not in str(fila[0]): continue

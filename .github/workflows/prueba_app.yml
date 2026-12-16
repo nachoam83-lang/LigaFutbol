@@ -19,3 +19,5 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Abrir la app y comprobar que no hay errores
         run: node tests/smoke.js
+      - name: Probar guía, Ajustes, modo administrador y limpieza del almacenamiento
+        run: node tests/interfaz.js
