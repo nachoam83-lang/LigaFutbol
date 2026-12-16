@@ -1,0 +1,61 @@
+/* Diseño «Nuevo» (opcional). Se carga solo si Ajustes → Diseño = Nuevo. El diseño clásico no usa este archivo. */
+html[data-diseno="b"][data-theme]{ color-scheme: dark; --b-g:#0A2326;--b-st:#0C2A2D;--b-gs:#0F3236;--b-gl:#16444A;--b-ch:#D3ECEC;--b-z:#4FD1CD;--b-ln:#2A5A5F;--b-bl:#006D6F;--b-gd:#E8C55A;--bg-color:#0A2326;--card-bg:#0F3236;--text-main:#fff;--text-sec:#D3ECEC;--border-color:#2A5A5F;--line:#2A5A5F;--header-bg:#0A2326;--primary-color:#006D6F;--gold-text:#E8C55A; }
+html[data-diseno="b"][data-theme] body.theme-canal{ --b-g:#0A1A2E;--b-st:#0C2038;--b-gs:#102A47;--b-gl:#183A60;--b-ch:#D6E4F5;--b-z:#6AB0F3;--b-ln:#2B4D70;--b-bl:#00509E;--b-gd:#E8C55A;--bg-color:#0A1A2E;--card-bg:#102A47;--text-main:#fff;--text-sec:#D6E4F5;--border-color:#2B4D70;--line:#2B4D70;--header-bg:#0A1A2E;--primary-color:#00509E;--gold-text:#E8C55A; }
+html[data-diseno="b"][data-theme] body.theme-rffm{ --b-g:#2A0D0F;--b-st:#310F11;--b-gs:#3E1417;--b-gl:#561D21;--b-ch:#F5DADB;--b-z:#FF8A8C;--b-ln:#6A3235;--b-bl:#D10002;--b-gd:#F2D27A;--bg-color:#2A0D0F;--card-bg:#3E1417;--text-main:#fff;--text-sec:#F5DADB;--border-color:#6A3235;--line:#6A3235;--header-bg:#2A0D0F;--primary-color:#D10002;--gold-text:#F2D27A; }
+html[data-diseno="b"][data-theme] body.theme-ast{ --b-g:#2A1E0A;--b-st:#31230C;--b-gs:#3F2E10;--b-gl:#57401A;--b-ch:#F4E3C3;--b-z:#F0C06A;--b-ln:#6B5328;--b-bl:#8A5A0F;--b-gd:#FFF0C9;--bg-color:#2A1E0A;--card-bg:#3F2E10;--text-main:#fff;--text-sec:#F4E3C3;--border-color:#6B5328;--line:#6B5328;--header-bg:#2A1E0A;--primary-color:#8A5A0F;--gold-text:#FFF0C9; }
+html[data-diseno="b"][data-theme] body{ background:repeating-linear-gradient(90deg,var(--b-g) 0,var(--b-g) 65px,var(--b-st) 65px,var(--b-st) 130px) !important; background-attachment:fixed !important; color:#fff }
+
+html[data-diseno="b"][data-theme], html[data-diseno="b"][data-theme] body, html[data-diseno="b"][data-theme] button, html[data-diseno="b"][data-theme] input, html[data-diseno="b"][data-theme] select { font-family: 'Barlow', system-ui, -apple-system, sans-serif !important; }
+html[data-diseno="b"][data-theme] h1, html[data-diseno="b"][data-theme] .mc-hora, html[data-diseno="b"][data-theme] .mc-team .nom, html[data-diseno="b"][data-theme] .ag-dia b, html[data-diseno="b"][data-theme] .fi-cab h2, html[data-diseno="b"][data-theme] .detalle-cabecera h1 { font-family: 'Barlow Condensed', 'Barlow', sans-serif !important; }
+html[data-diseno="b"][data-theme] h1 { text-transform: uppercase; letter-spacing: .5px; font-weight: 800; }
+/* barras y superficies */
+html[data-diseno="b"][data-theme] .bg-white, html[data-diseno="b"][data-theme] .card, html[data-diseno="b"][data-theme] .ag-filter-sheet, html[data-diseno="b"][data-theme] .cf-caja, html[data-diseno="b"][data-theme] .fi-panel, html[data-diseno="b"][data-theme] .fi-prev, html[data-diseno="b"][data-theme] .pv-card, html[data-diseno="b"][data-theme] .pv-sim, html[data-diseno="b"][data-theme] .pv-obj, html[data-diseno="b"][data-theme] .pv-clave { background: var(--b-gs) !important; border-color: var(--b-ln) !important; border-radius: 6px !important; color: #fff; }
+html[data-diseno="b"][data-theme] .ag-sheet-handle, html[data-diseno="b"][data-theme] .detalle-tabs, html[data-diseno="b"][data-theme] .sticky.top-0 { background: var(--b-g) !important; }
+html[data-diseno="b"][data-theme] .fi-hoja, html[data-diseno="b"][data-theme] .fi-cab, html[data-diseno="b"][data-theme] .ag-controles { background: var(--b-g) !important; border-color: var(--b-ln) !important; }
+/* botones y chips comunes: gris neutro, sin color de competición */
+html[data-diseno="b"][data-theme] .mc-btn, html[data-diseno="b"][data-theme] .mc-ico, html[data-diseno="b"][data-theme] .fi-x, html[data-diseno="b"][data-theme] .fi-ir button, html[data-diseno="b"][data-theme] .fi-nav button, html[data-diseno="b"][data-theme] .ag-ir button, html[data-diseno="b"][data-theme] .ag-chip, html[data-diseno="b"][data-theme] .jn-btn, html[data-diseno="b"][data-theme] .cf-bot button { background: #2A333D !important; border: 1.5px solid #4A5560 !important; color: #E6ECF0 !important; border-radius: 6px !important; }
+html[data-diseno="b"][data-theme] .mc-btn.ruta, html[data-diseno="b"][data-theme] .ag-seg button[aria-pressed="true"], html[data-diseno="b"][data-theme] .ag-chip[aria-pressed="true"], html[data-diseno="b"][data-theme] #modal-confirmar .cf-bot button#confirmar-si, html[data-diseno="b"][data-theme] .ag-vacio button { background: #5B6672 !important; border-color: #6B7680 !important; color: #fff !important; }
+html[data-diseno="b"][data-theme] .mc-btn i, html[data-diseno="b"][data-theme] .ag-ir button i, html[data-diseno="b"][data-theme] .fi-ir button i, html[data-diseno="b"][data-theme] .fi-nav button i, html[data-diseno="b"][data-theme] .ag-chip .ico, html[data-diseno="b"][data-theme] .mc-ruta > i { color: #C9D0D6 !important; }
+html[data-diseno="b"][data-theme] .mc-btn.wa { background: #25D366 !important; border-color: #25D366 !important; color: #fff !important; }
+html[data-diseno="b"][data-theme] .ag-seg { background: #2A333D !important; border-radius: 6px; }
+html[data-diseno="b"][data-theme] .ag-seg button { color: #C9D0D6 !important; border-radius: 4px; }
+/* tarjeta de partido = marcador */
+html[data-diseno="b"][data-theme] .mcard { background: var(--b-gs) !important; border: 0 !important; border-top: 3px solid var(--b-z) !important; border-radius: 6px !important; box-shadow: none !important; padding: 14px !important; }
+html[data-diseno="b"][data-theme] .mcard.atenuado { border-top-color: #456B5B !important; opacity: .8; }
+html[data-diseno="b"][data-theme] .mc-hijo { background: var(--b-bl) !important; font-weight: 600; font-size: 15px; }
+html[data-diseno="b"][data-theme] .mc-fecha, html[data-diseno="b"][data-theme] .mc-comp, html[data-diseno="b"][data-theme] .mc-cuando { color: var(--b-ch) !important; font-weight: 500; }
+html[data-diseno="b"][data-theme] .mc-hora { font-size: 44px !important; font-weight: 800 !important; letter-spacing: 1px !important; line-height: .95; color: #fff !important; }
+html[data-diseno="b"][data-theme] .mc-hora.cambio { font-size: 36px !important; }
+html[data-diseno="b"][data-theme] .mc-hora.tachada { color: var(--b-ch) !important; }
+html[data-diseno="b"][data-theme] .mc-team .nom { text-transform: uppercase; font-size: 21px !important; font-weight: 800 !important; line-height: 1.02 !important; -webkit-line-clamp: unset !important; display: block !important; overflow: visible !important; text-overflow: clip; white-space: normal; overflow-wrap: anywhere; }
+html[data-diseno="b"][data-theme] .mc-team.fav .nom { color: var(--b-gd) !important; }
+html[data-diseno="b"][data-theme] .mc-team .esc { width: 40px !important; height: 40px !important; background: #fff !important; border-color: var(--b-ln) !important; }
+html[data-diseno="b"][data-theme] .mc-team .pos { background: #2A333D !important; color: var(--b-ch) !important; border-radius: 4px !important; font-weight: 600; }
+html[data-diseno="b"][data-theme] .mc-dir, html[data-diseno="b"][data-theme] .mc-ruta, html[data-diseno="b"][data-theme] .mc-ruta a, html[data-diseno="b"][data-theme] .mc-clima, html[data-diseno="b"][data-theme] .mc-clima-ficha { color: var(--b-ch) !important; }
+html[data-diseno="b"][data-theme] .mc-dir i { color: var(--b-z) !important; }
+html[data-diseno="b"][data-theme] .mc-foot { border-top-color: var(--b-ln) !important; }
+html[data-diseno="b"][data-theme] .mc-campo { background: var(--b-bl) !important; color: #fff !important; border-radius: 4px !important; font-weight: 600; }
+html[data-diseno="b"][data-theme] .mc-b-cambio, html[data-diseno="b"][data-theme] .mc-sinhora { border-radius: 4px; }
+/* agenda: cabeceras de día y resumen */
+html[data-diseno="b"][data-theme] .ag-dia b { font-size: 20px; text-transform: uppercase; letter-spacing: .5px; color: #fff !important; }
+html[data-diseno="b"][data-theme] .ag-dia span, html[data-diseno="b"][data-theme] .ag-etq, html[data-diseno="b"][data-theme] .ag-ir-cap { color: var(--b-ch) !important; }
+html[data-diseno="b"][data-theme] .ag-resumen .r { background: #2A333D !important; border-color: #4A5560 !important; color: #E6ECF0 !important; border-radius: 6px !important; }
+html[data-diseno="b"][data-theme] .ag-resumen .r.alerta { background: var(--amber-bg) !important; color: var(--amber-fg) !important; }
+/* ficha de partido */
+html[data-diseno="b"][data-theme] .fi-prev-bar { border-radius: 5px; }
+html[data-diseno="b"][data-theme] .fi-mapa { border-radius: 6px; border-color: var(--b-ln); }
+html[data-diseno="b"][data-theme] .fi-h { background: #2A333D !important; border-radius: 6px; }
+html[data-diseno="b"][data-theme] .fi-h.ini { background: var(--b-bl) !important; color: #fff !important; box-shadow: none; }
+/* pestañas del detalle del equipo */
+html[data-diseno="b"][data-theme] .detalle-tabs button { color: var(--b-ch) !important; font-family: 'Barlow', sans-serif; }
+html[data-diseno="b"][data-theme] .detalle-tabs button.tab-active { color: #fff !important; border-bottom-color: var(--b-z) !important; }
+/* campos de formulario */
+html[data-diseno="b"][data-theme] input, html[data-diseno="b"][data-theme] select, html[data-diseno="b"][data-theme] textarea { background-color: #1B232B !important; border-color: #4A5560 !important; border-radius: 6px !important; }
+
+html[data-diseno="b"][data-theme] .fi-nom, html[data-diseno="b"][data-theme] .fi-hora, html[data-diseno="b"][data-theme] .fi-marcador, html[data-diseno="b"][data-theme] .pv-nom b, html[data-diseno="b"][data-theme] .pv-elo { font-family: 'Barlow Condensed', 'Barlow', sans-serif !important; }
+html[data-diseno="b"][data-theme] .fi-nom { text-transform: uppercase; font-size: 20px !important; font-weight: 800 !important; line-height: 1.02 !important; overflow-wrap: anywhere; }
+html[data-diseno="b"][data-theme] .fi-hora { font-size: 52px !important; font-weight: 800 !important; letter-spacing: 1px; line-height: .95; }
+html[data-diseno="b"][data-theme] .fi-marcador { font-size: 52px !important; font-weight: 800 !important; letter-spacing: 1px; }
+html[data-diseno="b"][data-theme] .fi-nom.fav { color: var(--b-gd) !important; }
+html[data-diseno="b"][data-theme] .fi-prev-bar { height: 10px; }
+html[data-diseno="b"][data-theme] .fi-prev h5 { color: var(--b-ch); }

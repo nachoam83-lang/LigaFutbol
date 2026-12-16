@@ -43,7 +43,7 @@ self.addEventListener('fetch', event => {
 
     // 1. NETWORK FIRST: Para HTML, API y datos dinámicos
     if (url.pathname === '/' || 
-        url.pathname.endsWith('.html') || 
+        url.pathname.endsWith('.html') || url.pathname.endsWith('.css') || 
         url.pathname.startsWith('/api/') || 
         url.pathname.endsWith('grupos.json')) {
         
