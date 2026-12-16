@@ -8,6 +8,9 @@
 //    · "7 6-20/2 * * MON-FRI"    lanza el workflow de extracción (entre semana, cada 2 h)
 //    Con los mismos cron también se lanza el de la RFFM (rffm_datos.yml), pero solo una vez por hora como máximo (minuto < 20).
 //    · POST /rffm/lanzar (desde la app) lanza ya el workflow de la RFFM al apuntar un grupo nuevo (máximo 1 vez cada 5 min)
+//    · "*/10 5-22 * * *"         mantiene despierta la app en Render (plan gratis: se apaga a los ~15 min sin visitas). Solo hace GET /ping.
+//      Cualquier cron cuyo texto empiece por "*/10 " se trata así y NO lanza workflows. Se añade en Cloudflare > Worker > Settings > Triggers > Cron.
+//    Además, cada ejecución de los otros cron también hace ping a la app.
 //
 // 3) Avisos push: rutas /push/* que guardan las suscripciones de los móviles en un KV PRIVADO (binding "SUBS").
 //    · POST /push/sub    (desde la app)   guarda/renueva una suscripción y los equipos que sigue
@@ -23,6 +26,14 @@ const HOST = "juegosdeportivos.ecmadrid.org";
 const WORKFLOW = "extractor.yml";
 const WORKFLOW_RFFM = "rffm_datos.yml";
 const ORIGENES = ["https://ligapsj.onrender.com", "http://localhost:8000"];
+const PING_URL = "https://ligapsj.onrender.com/ping";
+
+async function ping(env) {
+  try {
+    const r = await fetch(env.PING_URL || PING_URL, { headers: { "User-Agent": "ligafutbol-keepalive" }, signal: AbortSignal.timeout(60000) });
+    console.log("ping app:", r.status);
+  } catch (e) { console.log("ping app falló:", String(e).slice(0, 100)); }
+}
 const TTL_SUB = 60 * 24 * 3600; // 60 días; la app la renueva cada vez que se abre
 
 function cors(request) {
@@ -126,6 +137,8 @@ async function lanzarWorkflow(env, workflow = WORKFLOW) {
 
 export default {
   async scheduled(event, env, ctx) {
+    ctx.waitUntil(ping(env));
+    if (String(event.cron || "").startsWith("*/10 ")) return;   // cron de «mantener despierta»: no lanza workflows
     ctx.waitUntil(lanzarWorkflow(env));
     if (new Date(event.scheduledTime).getUTCMinutes() < 20) ctx.waitUntil(lanzarWorkflow(env, WORKFLOW_RFFM));
   },

@@ -82,10 +82,10 @@ No quedan hallazgos altos. Comprobado [H]: compilación Python, sintaxis JS (app
 | R8 | Temporada del Canal: hay que editar `datos_canal_temporada.json` cada verano (la jornada 12 «descolgados» está fija en la interfaz; máximo 11 jornadas) | Media | Ver «Cambio de temporada» en el README. |
 | R9 | Tailwind y Font Awesome por CDN: sin Internet o con el CDN caído, la app pierde el estilo | Baja | Decisión tuya: no cambiar. |
 | R10 | `/api/grupos_whatsapp` consulta la API de GitHub en cada petición (5.000/hora con token) | Baja [Hip] | Con mucho tráfico habría que cachearlo unos minutos. |
-| R11 | Render gratis duerme tras inactividad: la primera petición tarda | Baja [Hip] | No se comprobó si hay un servicio externo que lo mantenga despierto. |
+| R11 | Render gratis se apaga tras ~15 min sin visitas y la primera petición tarda 30–60 s (visto el 16/12: apagado 18:37, arranque 18:56, sin fallos) | Baja [H] | Mitigado en el Worker con un cron `*/10 5-22 * * *` que hace `GET /ping`; **activo solo cuando despliegues el Worker y añadas ese cron** (ver sección 7). |
 
 ## 7. Acciones pendientes tuyas
-1. **Desplegar el Worker** (`cloudflare/ecm-proxy.js`) en Cloudflare (panel → Workers → `ecm-probe` → editar código → pegar → Deploy) o con `wrangler deploy`.
+1. **Desplegar el Worker** (`cloudflare/ecm-proxy.js`) en Cloudflare (panel → Workers → `ecm-probe` → editar código → pegar → Deploy) o con `wrangler deploy`, y **añadir un cron nuevo** `*/10 5-22 * * *` (Settings → Triggers → Cron Triggers) para mantener despierta la app.
 2. **Render > Settings > Build Filters > Ignored Paths**: añadir `docs/**, tests/**, README.md` (ahora cada cambio de esos archivos cuesta un build).
 3. Comprobar en GitHub que recibes correo de los *Issues* («Watch» del repositorio → *Issues*).
 
