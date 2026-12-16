@@ -59,3 +59,11 @@ html[data-diseno="b"][data-theme] .fi-marcador { font-size: 52px !important; fon
 html[data-diseno="b"][data-theme] .fi-nom.fav { color: var(--b-gd) !important; }
 html[data-diseno="b"][data-theme] .fi-prev-bar { height: 10px; }
 html[data-diseno="b"][data-theme] .fi-prev h5 { color: var(--b-ch); }
+
+/* cada tarjeta toma el color de su competición/deporte (--sport) */
+html[data-diseno="b"][data-theme] .mcard { --t: var(--sport, var(--b-bl)); background: color-mix(in srgb, var(--t) 24%, #0B1519) !important; border-top: 3px solid color-mix(in srgb, var(--t) 70%, #fff) !important; }
+html[data-diseno="b"][data-theme] .mcard.atenuado { border-top-color: color-mix(in srgb, var(--t) 45%, #5a6670) !important; }
+html[data-diseno="b"][data-theme] .mcard .mc-hijo { background: var(--c, var(--t)) !important; }
+html[data-diseno="b"][data-theme] .mcard .mc-campo { background: var(--t) !important; }
+html[data-diseno="b"][data-theme] .mcard .mc-dir i { color: color-mix(in srgb, var(--t) 55%, #fff) !important; }
+html[data-diseno="b"][data-theme] .mcard .mc-foot { border-top-color: color-mix(in srgb, var(--t) 40%, transparent) !important; }
