@@ -473,7 +473,7 @@ class _FuenteDatos:
                 "tiene_datos": self.datos is not None and self.valido(self.datos)}
 
 _FUENTE_LIGA = _FuenteDatos("datos_liga.json", "datos_liga_backup.json",
-                            lambda d: isinstance(d, dict) and bool(d.get("competiciones")), None)
+                            lambda d: isinstance(d, dict) and bool(d.get("competiciones")) and isinstance(d.get("resultados"), dict), None)
 _FUENTE_CANAL = _FuenteDatos("datos_canal.json", "datos_canal_backup.json",
                              lambda d: isinstance(d, dict) and len(d.get("partidos", [])) > 0,
                              {"equipos": {}, "partidos": [], "clasificacion": {}})
@@ -807,7 +807,7 @@ def get_calendario(id_deporte: str, id_competicion: str, id_categoria: str, id_g
     datos = _datos_deporte(id_deporte)
     if not datos: raise HTTPException(status_code=500, detail="No hay datos")
     key = f"{id_deporte}_{id_competicion}_{id_categoria}_{id_grupo}"
-    calendario_guardado = datos["calendario"].get(key)
+    calendario_guardado = (datos.get("calendario") or {}).get(key)
     if not calendario_guardado: return {"jornada": {"Enfrentamientos": []}, "jornadas": []}
     if id_deporte == "5": calendario_guardado = _reescribir_escudos(calendario_guardado)
     if id_deporte == "6": calendario_guardado = _ast_ini(calendario_guardado)
@@ -815,7 +815,7 @@ def get_calendario(id_deporte: str, id_competicion: str, id_categoria: str, id_g
     jornadas = calendario_guardado.get("jornadas", [])
     for j in jornadas:
         if str(j.get("Id")) == id_jornada:
-            enfrentamientos = [p for p in datos["resultados"].get(key, []) if str(p.get("NumeroJornada")) == str(j.get("NumeroJornada"))]
+            enfrentamientos = [p for p in (datos.get("resultados") or {}).get(key, []) if str(p.get("NumeroJornada")) == str(j.get("NumeroJornada"))]
             if id_deporte == "5": enfrentamientos = _reescribir_escudos(enfrentamientos)
             if id_deporte == "6": enfrentamientos = _ast_ini(enfrentamientos)
             j_custom = j.copy()
@@ -836,7 +836,7 @@ def get_resultados(id_deporte: str, id_competicion: str, id_categoria: str, id_g
     datos = _datos_deporte(id_deporte)
     if not datos: return []
     key = f"{id_deporte}_{id_competicion}_{id_categoria}_{id_grupo}"
-    res = datos["resultados"].get(key, [])
+    res = (datos.get("resultados") or {}).get(key, [])
     return _reescribir_escudos(res) if id_deporte == "5" else _ast_ini(res) if id_deporte == "6" else res
 
 @app.get("/api/clasificacion/{id_deporte}/{id_competicion}/{id_categoria}/{id_grupo}")
@@ -848,7 +848,7 @@ def get_clasificacion(id_deporte: str, id_competicion: str, id_categoria: str, i
     datos = _datos_deporte(id_deporte)
     if not datos: return []
     key = f"{id_deporte}_{id_competicion}_{id_categoria}_{id_grupo}"
-    res = datos["clasificacion"].get(key, [])
+    res = (datos.get("clasificacion") or {}).get(key, [])
     return _reescribir_escudos(res) if id_deporte == "5" else _ast_ini(res) if id_deporte == "6" else res
 
 def _ics_escape(texto):
