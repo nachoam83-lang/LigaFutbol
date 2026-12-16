@@ -135,3 +135,10 @@ html[data-diseno="b"][data-theme] .fi-hoja .mc-hijo { background: var(--t) !impo
 html[data-diseno="b"][data-theme] .fi-hoja .fi-prev-go, html[data-diseno="b"][data-theme] .fi-hoja .fi-prev-go i { color: color-mix(in srgb, var(--t) 60%, #fff) !important; border-color: var(--t) !important; }
 html[data-diseno="b"][data-theme] .fi-hoja [style*="--primary-color"], html[data-diseno="b"][data-theme] .fi-hoja { --primary-color: var(--t); }
 html[data-diseno="b"][data-theme] .fi-hoja .mc-lugar { background: #2A333D !important; color: #E6ECF0 !important; }
+
+/* superficies neutras (no son de un equipo) = gris; solo el marcador/tarjetas de partido llevan color */
+html[data-diseno="b"][data-theme="dark"] .fi-prev, html[data-diseno="b"][data-theme="dark"] .fi-panel ~ .fi-panel, html[data-diseno="b"][data-theme="dark"] .pv-card, html[data-diseno="b"][data-theme="dark"] .pv-sim, html[data-diseno="b"][data-theme="dark"] .pv-obj, html[data-diseno="b"][data-theme="dark"] .pv-clave { background: #1B2127 !important; border-top-color: #3A444E !important; }
+html[data-diseno="b"][data-theme="light"] .fi-prev, html[data-diseno="b"][data-theme="light"] .fi-panel ~ .fi-panel, html[data-diseno="b"][data-theme="light"] .pv-card, html[data-diseno="b"][data-theme="light"] .pv-sim, html[data-diseno="b"][data-theme="light"] .pv-obj, html[data-diseno="b"][data-theme="light"] .pv-clave { background: #fff !important; border-top-color: #D3D9DD !important; }
+html[data-diseno="b"][data-theme="dark"] .fi-cab { border-bottom-color: #343E48 !important; }
+html[data-diseno="b"][data-theme="dark"] .detalle-cabecera { border-bottom-color: #343E48; }
+html[data-diseno="b"][data-theme] .pv-card.mio { box-shadow: 0 0 0 2px var(--t, var(--b-bl)); }
