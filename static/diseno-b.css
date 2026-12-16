@@ -67,3 +67,41 @@ html[data-diseno="b"][data-theme] .mcard .mc-hijo { background: var(--c, var(--t
 html[data-diseno="b"][data-theme] .mcard .mc-campo { background: var(--t) !important; }
 html[data-diseno="b"][data-theme] .mcard .mc-dir i { color: color-mix(in srgb, var(--t) 55%, #fff) !important; }
 html[data-diseno="b"][data-theme] .mcard .mc-foot { border-top-color: color-mix(in srgb, var(--t) 40%, transparent) !important; }
+
+/* ===== modo CLARO del diseño Nuevo ===== */
+html[data-diseno="b"][data-theme="light"]{ color-scheme: light; --b-g:#E9F3F3;--b-st:#E0EEEE;--b-gs:#FFFFFF;--b-gl:#CFE5E5;--b-ch:#3E5760;--b-z:#0B7F82;--b-ln:#B9D3D3;--b-bl:#006D6F;--b-gd:#8A6500;--bg-color:#E9F3F3;--card-bg:#FFFFFF;--text-main:#14232B;--text-sec:#3E5760;--border-color:#B9D3D3;--line:#B9D3D3;--header-bg:#E9F3F3;--primary-color:#006D6F;--gold-text:#8A6500; }
+html[data-diseno="b"][data-theme="light"] body.theme-canal{ --b-g:#EAF1FA;--b-st:#E0EAF6;--b-gs:#FFFFFF;--b-gl:#CFDEF0;--b-ch:#40566E;--b-z:#00509E;--b-ln:#B9CCE2;--b-bl:#00509E;--b-gd:#8A6500;--bg-color:#EAF1FA;--card-bg:#FFFFFF;--text-main:#14232B;--text-sec:#40566E;--border-color:#B9CCE2;--line:#B9CCE2;--header-bg:#EAF1FA;--primary-color:#00509E;--gold-text:#8A6500; }
+html[data-diseno="b"][data-theme="light"] body.theme-rffm{ --b-g:#FBEDED;--b-st:#F7E3E3;--b-gs:#FFFFFF;--b-gl:#F3D3D4;--b-ch:#6A3A3C;--b-z:#C20002;--b-ln:#E3C3C4;--b-bl:#D10002;--b-gd:#8A6500;--bg-color:#FBEDED;--card-bg:#FFFFFF;--text-main:#14232B;--text-sec:#6A3A3C;--border-color:#E3C3C4;--line:#E3C3C4;--header-bg:#FBEDED;--primary-color:#D10002;--gold-text:#8A6500; }
+html[data-diseno="b"][data-theme="light"] body.theme-ast{ --b-g:#FBF3E3;--b-st:#F6EBD2;--b-gs:#FFFFFF;--b-gl:#F1E0BC;--b-ch:#5E4818;--b-z:#9A6A12;--b-ln:#E3D2AA;--b-bl:#B7791F;--b-gd:#7A5500;--bg-color:#FBF3E3;--card-bg:#FFFFFF;--text-main:#14232B;--text-sec:#5E4818;--border-color:#E3D2AA;--line:#E3D2AA;--header-bg:#FBF3E3;--primary-color:#B7791F;--gold-text:#7A5500; }
+html[data-diseno="b"][data-theme="light"] body{ color:#14232B }
+html[data-diseno="b"][data-theme="light"] h1, html[data-diseno="b"][data-theme="light"] .mc-hora, html[data-diseno="b"][data-theme="light"] .ag-dia b, html[data-diseno="b"][data-theme="light"] .fi-hora, html[data-diseno="b"][data-theme="light"] .fi-marcador { color:#14232B !important }
+html[data-diseno="b"][data-theme="light"] .sticky.top-0, html[data-diseno="b"][data-theme="light"] .sticky.top-0 * { color:#14232B }
+html[data-diseno="b"][data-theme="light"] .bg-white, html[data-diseno="b"][data-theme="light"] .card, html[data-diseno="b"][data-theme="light"] .ag-filter-sheet, html[data-diseno="b"][data-theme="light"] .cf-caja, html[data-diseno="b"][data-theme="light"] .fi-panel, html[data-diseno="b"][data-theme="light"] .fi-prev, html[data-diseno="b"][data-theme="light"] .pv-card, html[data-diseno="b"][data-theme="light"] .pv-sim, html[data-diseno="b"][data-theme="light"] .pv-obj, html[data-diseno="b"][data-theme="light"] .pv-clave { background:#fff !important; color:#14232B }
+html[data-diseno="b"][data-theme="light"] .mc-btn, html[data-diseno="b"][data-theme="light"] .mc-ico, html[data-diseno="b"][data-theme="light"] .fi-x, html[data-diseno="b"][data-theme="light"] .fi-ir button, html[data-diseno="b"][data-theme="light"] .fi-nav button, html[data-diseno="b"][data-theme="light"] .ag-ir button, html[data-diseno="b"][data-theme="light"] .ag-chip, html[data-diseno="b"][data-theme="light"] .jn-btn, html[data-diseno="b"][data-theme="light"] .cf-bot button { background:#EEF1F3 !important; border-color:#C5CDD3 !important; color:#26343F !important }
+html[data-diseno="b"][data-theme="light"] .mc-btn.ruta, html[data-diseno="b"][data-theme="light"] .ag-seg button[aria-pressed="true"], html[data-diseno="b"][data-theme="light"] .ag-chip[aria-pressed="true"], html[data-diseno="b"][data-theme="light"] #modal-confirmar .cf-bot button#confirmar-si, html[data-diseno="b"][data-theme="light"] .ag-vacio button { background:#68737D !important; border-color:#68737D !important; color:#fff !important }
+html[data-diseno="b"][data-theme="light"] .mc-btn i, html[data-diseno="b"][data-theme="light"] .ag-ir button i, html[data-diseno="b"][data-theme="light"] .fi-ir button i, html[data-diseno="b"][data-theme="light"] .fi-nav button i, html[data-diseno="b"][data-theme="light"] .ag-chip .ico, html[data-diseno="b"][data-theme="light"] .mc-ruta > i { color:#5B6672 !important }
+html[data-diseno="b"][data-theme="light"] .ag-chip[aria-pressed="true"] .ico { color:#fff !important }
+html[data-diseno="b"][data-theme="light"] .ag-seg { background:#DDE3E7 !important }
+html[data-diseno="b"][data-theme="light"] .ag-seg button { color:#3F4B54 !important }
+html[data-diseno="b"][data-theme="light"] .mcard { background: color-mix(in srgb, var(--t) 12%, #fff) !important; color:#14232B }
+html[data-diseno="b"][data-theme="light"] .mcard.atenuado { border-top-color: color-mix(in srgb, var(--t) 45%, #aab4bb) !important }
+html[data-diseno="b"][data-theme="light"] .mcard .mc-dir i { color: var(--t) !important }
+html[data-diseno="b"][data-theme="light"] .mcard .mc-foot { border-top-color: color-mix(in srgb, var(--t) 30%, transparent) !important }
+html[data-diseno="b"][data-theme="light"] .mc-team .nom, html[data-diseno="b"][data-theme="light"] .fi-nom { color:#14232B }
+html[data-diseno="b"][data-theme="light"] .mc-team.fav .nom, html[data-diseno="b"][data-theme="light"] .fi-nom.fav { color: color-mix(in srgb, var(--t, var(--b-bl)) 55%, #5a3d00) !important }
+html[data-diseno="b"][data-theme="light"] .mc-team .esc { border-color:#C5CDD3 !important }
+html[data-diseno="b"][data-theme="light"] .mc-team .pos, html[data-diseno="b"][data-theme="light"] .ag-resumen .r { background:#EEF1F3 !important; color:#3F4B54 !important; border-color:#C5CDD3 !important }
+html[data-diseno="b"][data-theme="light"] .ag-resumen .r.alerta { background: var(--amber-bg) !important; color: var(--amber-fg) !important }
+html[data-diseno="b"][data-theme="light"] .fi-hoja, html[data-diseno="b"][data-theme="light"] .fi-cab, html[data-diseno="b"][data-theme="light"] .ag-controles, html[data-diseno="b"][data-theme="light"] .ag-sheet-handle, html[data-diseno="b"][data-theme="light"] .detalle-tabs { background: var(--b-g) !important }
+html[data-diseno="b"][data-theme="light"] .ag-sheet-handle, html[data-diseno="b"][data-theme="light"] .detalle-tabs button { color:#26343F !important }
+html[data-diseno="b"][data-theme="light"] .detalle-tabs button.tab-active { color:#14232B !important; border-bottom-color: var(--b-z) !important }
+html[data-diseno="b"][data-theme="light"] .fi-h { background:#EEF1F3 !important }
+html[data-diseno="b"][data-theme="light"] .fi-h.ini { background: var(--b-bl) !important; color:#fff !important }
+html[data-diseno="b"][data-theme="light"] .fi-h.ini .pp, html[data-diseno="b"][data-theme="light"] .fi-h.ini .hh { color:#fff !important }
+html[data-diseno="b"][data-theme="light"] input, html[data-diseno="b"][data-theme="light"] select, html[data-diseno="b"][data-theme="light"] textarea { background-color:#fff !important; border-color:#C5CDD3 !important; color:#14232B !important }
+html[data-diseno="b"][data-theme="light"] .fi-prev h5, html[data-diseno="b"][data-theme="light"] .mc-fecha, html[data-diseno="b"][data-theme="light"] .mc-comp, html[data-diseno="b"][data-theme="light"] .mc-cuando, html[data-diseno="b"][data-theme="light"] .mc-dir, html[data-diseno="b"][data-theme="light"] .mc-ruta, html[data-diseno="b"][data-theme="light"] .mc-ruta a, html[data-diseno="b"][data-theme="light"] .mc-clima, html[data-diseno="b"][data-theme="light"] .mc-clima-ficha { color: var(--b-ch) !important }
+html[data-diseno="b"][data-theme="light"] .pv-nom b, html[data-diseno="b"][data-theme="light"] .pv-elo { color:#14232B }
+
+html[data-diseno="b"][data-theme] .fi-nom { overflow-wrap: break-word !important; word-break: normal; font-size: 18px !important; }
+html[data-diseno="b"][data-theme] .fi-hora, html[data-diseno="b"][data-theme] .fi-marcador { font-size: 40px !important; }
+html[data-diseno="b"][data-theme] .fi-centro { min-width: 64px; }
