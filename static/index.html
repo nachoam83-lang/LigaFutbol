@@ -55,7 +55,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@700;800&display=swap">
-    <link rel="stylesheet" href="/static/diseno-b.css?v=14">
+    <link rel="stylesheet" href="/static/diseno-b.css?v=16">
     <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin>
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <script src="https://cdn.tailwindcss.com"></script>
@@ -4622,7 +4622,7 @@
         }
     </script>
 <script>
-/* Selectores de Ajustes como botones con icono minimalista (el <select> sigue existiendo, oculto, y es quien guarda el valor) */
+/* Selectores de Ajustes como desplegable con icono minimalista (el <select> sigue existiendo, oculto, y es quien guarda el valor) */
 (function () {
     var IC = {
         foot: '<circle cx="13" cy="4.5" r="1.8"/><path d="M9 21l2-6 3 2v4M11 15l-1-5 4-2 3 4h3M10 10L7 12"/>',
@@ -4632,22 +4632,32 @@
         claro: '<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/>',
         oscuro: '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>'
     };
-    function svg(k) { return '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (IC[k] || '') + '</svg>'; }
+    function svg(k, n) { return '<svg viewBox="0 0 24 24" width="' + (n || 20) + '" height="' + (n || 20) + '" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (IC[k] || '') + '</svg>'; }
+    function limpio(t) { return t.replace(/^[^A-Za-zÁÉÍÓÚáéíóúÑñ]+/, ''); }
+    var abiertos = [];
+    function cerrarTodos(salvo) { abiertos.forEach(function (c) { if (c !== salvo) { c.classList.remove('abierto'); var t = c.querySelector('.dd-trig'); if (t) t.setAttribute('aria-expanded', 'false'); } }); }
+    document.addEventListener('click', function (e) { abiertos.forEach(function (c) { if (!c.contains(e.target)) { c.classList.remove('abierto'); var t = c.querySelector('.dd-trig'); if (t) t.setAttribute('aria-expanded', 'false'); } }); });
     window.segmentarSelect = function (id) {
         var sel = document.getElementById(id);
         if (!sel || sel.dataset.seg) return;
         sel.dataset.seg = '1';
-        var cont = document.createElement('div'); cont.className = 'seg-ico'; cont.setAttribute('role', 'group');
+        var cont = document.createElement('div'); cont.className = 'dd-ico';
         sel.parentNode.insertBefore(cont, sel.nextSibling);
         sel.style.display = 'none';
+        abiertos.push(cont);
         function pintar() {
-            cont.innerHTML = '';
+            var act = sel.options[sel.selectedIndex] || sel.options[0];
+            var h = '<button type="button" class="dd-trig" aria-haspopup="listbox" aria-expanded="false">' + svg(act && act.value) + '<span>' + (act ? limpio(act.text) : '') + '</span><svg class="dd-flecha" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button><div class="dd-menu" role="listbox">';
             Array.prototype.forEach.call(sel.options, function (o) {
-                var b = document.createElement('button'); b.type = 'button';
-                b.setAttribute('aria-pressed', String(sel.value === o.value));
-                b.innerHTML = svg(o.value) + '<span>' + o.text.replace(/^[^A-Za-zÁÉÍÓÚáéíóúÑñ]+/, '') + '</span>';
-                b.onclick = function () { sel.value = o.value; sel.dispatchEvent(new Event('change', { bubbles: true })); };
-                cont.appendChild(b);
+                h += '<button type="button" role="option" data-v="' + o.value + '" aria-selected="' + (sel.value === o.value) + '">' + svg(o.value) + '<span>' + limpio(o.text) + '</span></button>';
+            });
+            cont.innerHTML = h + '</div>';
+            cont.querySelector('.dd-trig').onclick = function (e) {
+                e.stopPropagation(); var ab = !cont.classList.contains('abierto'); cerrarTodos(cont);
+                cont.classList.toggle('abierto', ab); this.setAttribute('aria-expanded', String(ab));
+            };
+            Array.prototype.forEach.call(cont.querySelectorAll('.dd-menu button'), function (b) {
+                b.onclick = function (e) { e.stopPropagation(); sel.value = b.getAttribute('data-v'); sel.dispatchEvent(new Event('change', { bubbles: true })); };
             });
         }
         var d = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'value');

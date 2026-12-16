@@ -255,3 +255,33 @@ html[data-diseno="b"][data-theme] .mc-btn, html[data-diseno="b"][data-theme] .ag
   html[data-diseno="b"][data-theme]::after, html[data-diseno="b"][data-theme] .mc-hora.cambio, html[data-diseno="b"][data-theme] .mc-b-cambio, html[data-diseno="b"][data-theme] .fi-hora, html[data-diseno="b"][data-theme] .sticky.top-0.z-20 h1, html[data-diseno="b"][data-theme] .mc-clima i { animation: none !important; }
   html[data-diseno="b"][data-theme]::after { display: none; } .onda-toque { display: none; }
 }
+
+/* ===== desplegable con iconos en Ajustes ===== */
+html[data-diseno="b"][data-theme] .dd-ico { position: relative; margin-top: 4px; }
+html[data-diseno="b"][data-theme] .dd-trig { width: 100%; display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 12px; border-radius: 6px; background: var(--b-gl); border: 1.5px solid var(--b-ln); color: var(--text-main); font-size: 14px; font-weight: 600; text-align: left; }
+html[data-diseno="b"][data-theme] .dd-trig span { flex: 1; }
+html[data-diseno="b"][data-theme] .dd-flecha { transition: transform .2s ease; opacity: .8; }
+html[data-diseno="b"][data-theme] .dd-ico.abierto .dd-flecha { transform: rotate(180deg); }
+html[data-diseno="b"][data-theme] .dd-menu { display: none; position: absolute; left: 0; right: 0; top: calc(100% + 4px); z-index: 30; background: var(--b-gs); border: 1.5px solid var(--b-ln); border-radius: 6px; overflow: hidden; box-shadow: 0 8px 24px rgba(0,0,0,.35); }
+html[data-diseno="b"][data-theme] .dd-ico.abierto .dd-menu { display: block; animation: ddAbre .16s ease-out; }
+@keyframes ddAbre { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+html[data-diseno="b"][data-theme] .dd-menu button { width: 100%; display: flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 12px; color: var(--text-main); font-size: 14px; font-weight: 500; text-align: left; }
+html[data-diseno="b"][data-theme] .dd-menu button + button { border-top: 1px solid var(--b-ln); }
+html[data-diseno="b"][data-theme] .dd-menu button[aria-selected="true"] { background: #5B6672; color: #fff; font-weight: 600; }
+html[data-diseno="b"][data-theme="light"] .dd-trig { background: #fff; border-color: #C5CDD3; color: #14232B; }
+html[data-diseno="b"][data-theme="light"] .dd-menu { background: #fff; border-color: #C5CDD3; box-shadow: 0 8px 24px rgba(20,35,43,.18); }
+html[data-diseno="b"][data-theme="light"] .dd-menu button { color: #14232B; }
+html[data-diseno="b"][data-theme="light"] .dd-menu button[aria-selected="true"] { background: #4A5560; color: #fff; }
+
+/* ===== filtro Todos / Mi equipo: transparente ===== */
+html[data-diseno="b"][data-theme] #btn-filtro-cal, html[data-diseno="b"][data-theme] #btn-filtro-res { background: transparent !important; border: 1.5px solid color-mix(in srgb, var(--b-bl) 65%, transparent) !important; color: var(--text-main) !important; border-radius: 6px !important; box-shadow: none !important; letter-spacing: .08em; backdrop-filter: blur(2px); }
+html[data-diseno="b"][data-theme] #btn-filtro-cal i, html[data-diseno="b"][data-theme] #btn-filtro-res i { font-size: 0 !important; display: inline-block; width: 16px; height: 16px; vertical-align: -3px; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 5h16l-6 8v6l-4-2v-4z'/%3E%3C/svg%3E") center/contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 5h16l-6 8v6l-4-2v-4z'/%3E%3C/svg%3E") center/contain no-repeat; }
+html[data-diseno="b"][data-theme] #btn-filtro-cal i::before, html[data-diseno="b"][data-theme] #btn-filtro-res i::before { content: "" !important; }
+
+/* ===== etiqueta del niño: redonda a la izquierda, recta a la derecha ===== */
+html[data-diseno="b"][data-theme] .mc-hijo { border-radius: 999px 6px 6px 999px !important; padding-right: 14px; }
+html[data-diseno="b"][data-theme] .ag-chip { border-radius: 999px 6px 6px 999px !important; }
+html[data-diseno="b"][data-theme] .ag-chip.todos { border-radius: 6px !important; }
+html[data-diseno="b"][data-theme] .dd-menu button { background: transparent; }
+html[data-diseno="b"][data-theme] .dd-menu button[aria-selected="true"] { background: #5B6672; }
+html[data-diseno="b"][data-theme="light"] .dd-menu button[aria-selected="true"] { background: #4A5560; }
