@@ -25,10 +25,17 @@ app.mount("/static", StaticFiles(directory="static"), name="static")
 
 # 1. Lista global en la memoria del servidor para guardar los pendientes de la PWA
 SOLICITUDES_PENDIENTES = []
+_AVISO_SEQ = 0                    # contador de IDs: nunca se repite, aunque se borren avisos
+MAX_PENDIENTES = 50               # tope de avisos en memoria (la ruta de solicitud es pública)
+
+class SolicitudBorrado(BaseModel):
+    equipo: str
+    motivo: str = ""
 
 # ─── MODO ADMINISTRADOR: PENDIENTES TELEGRAM / PWA ───
 @app.get("/api/admin/pendientes")
-def verificar_pendientes():
+def verificar_pendientes(request: Request):
+    _exigir_admin(request)
     try:
         return {"total": len(SOLICITUDES_PENDIENTES), "avisos": SOLICITUDES_PENDIENTES}
     except Exception as e:
@@ -36,15 +43,19 @@ def verificar_pendientes():
 
 # ─── 1. SOLICITAR BORRADO (Unificado: Alimenta la PWA y avisa a Telegram) ───
 @app.post("/api/solicitar-borrado")
-async def post_solicitar_borrado(request: Request):
+async def post_solicitar_borrado(req: SolicitudBorrado):
+    global _AVISO_SEQ
+    equipo_val = req.equipo.strip()
+    motivo_val = req.motivo.strip()[:500] or "Sin motivo"
+    if not equipo_val or len(equipo_val) > 200:
+        raise HTTPException(status_code=400, detail="Equipo no válido")
+    if len(SOLICITUDES_PENDIENTES) >= MAX_PENDIENTES:
+        raise HTTPException(status_code=429, detail="Demasiadas solicitudes pendientes")
     try:
-        datos = await request.json()
-        equipo_val = datos.get("equipo", "Desconocido")
-        motivo_val = datos.get("motivo", "Sin motivo")
-
         # A. Guardar en la lista global para que aparezca en el banner de la PWA
+        _AVISO_SEQ += 1
         nuevo_aviso = {
-            "id": len(SOLICITUDES_PENDIENTES) + 1,
+            "id": _AVISO_SEQ,
             "detalles": {"equipo": equipo_val, "motivo": motivo_val},
             "fecha": str(datetime.now())
         }
@@ -53,21 +64,21 @@ async def post_solicitar_borrado(request: Request):
         # B. Enviar notificación al chat de Telegram del administrador
         tg_token = os.getenv("TELEGRAM_TOKEN")
         tg_chat = os.getenv("TELEGRAM_CHAT_ID")
-        
+
         if tg_token and tg_chat:
             equipo_seguro = html.escape(equipo_val)
             motivo_seguro = html.escape(motivo_val)
             texto = f"⚠️ <b>SOLICITUD DE BORRADO</b>\n\n<b>Equipo:</b> {equipo_seguro}\n<b>Motivo:</b> {motivo_seguro}"
-            
+
             equipo_hash = hashlib.md5(equipo_val.encode('utf-8')).hexdigest()[:16]
-            
+
             keyboard = {
                 "inline_keyboard": [[
                     {"text": "✅ Aprobar borrado", "callback_data": f"del|{equipo_hash}"},
                     {"text": "❌ Ignorar", "callback_data": "ignore"}
                 ]]
             }
-            
+
             url = f"https://api.telegram.org/bot{tg_token}/sendMessage"
             data = json.dumps({
                 "chat_id": tg_chat,
@@ -75,22 +86,23 @@ async def post_solicitar_borrado(request: Request):
                 "parse_mode": "HTML",
                 "reply_markup": keyboard
             }).encode('utf-8')
-            
+
             req_tg = urllib.request.Request(url, data=data, headers={'Content-Type': 'application/json'})
             try:
-                urllib.request.urlopen(req_tg)
+                urllib.request.urlopen(req_tg, timeout=10)
             except Exception as e:
-                print(f"Aviso: No se pudo enviar a Telegram, pero se guardó en la PWA: {e}")
+                print(f"Aviso: No se pudo enviar a Telegram, pero se guardó en la PWA: {type(e).__name__}")
 
         return {"status": "ok", "mensaje": "Solicitud guardada en pendientes y enviada a Telegram"}
     except Exception as e:
         print(f"Error en solicitar-borrado: {e}")
-        raise HTTPException(status_code=500, detail=str(e))
+        raise HTTPException(status_code=500, detail="Error interno")
 
 # ─── 2. RESOLVER O BORRAR UN AVISO PENDIENTE DESDE LA PWA ───
 @app.post("/api/admin/resolver/{aviso_id}")
 async def resolver_aviso(aviso_id: str, request: Request):
     global SOLICITUDES_PENDIENTES
+    _exigir_admin(request)
     try:
         body = await request.json()
         accion = body.get("accion", "rechazar")
@@ -124,8 +136,9 @@ async def resolver_aviso(aviso_id: str, request: Request):
 
 # ─── 3. LIMPIAR TODOS LOS PENDIENTES ───
 @app.post("/api/admin/limpiar")
-def limpiar_pendientes():
+def limpiar_pendientes(request: Request):
     global SOLICITUDES_PENDIENTES
+    _exigir_admin(request)
     SOLICITUDES_PENDIENTES = []
     return {"status": "success"}
 
@@ -147,10 +160,6 @@ class SolicitudGrupo(BaseModel):
     equipo: str
     url: str
 
-class SolicitudBorrado(BaseModel):
-    equipo: str
-    motivo: str
-
 def _github_api(method, path, data=None):
     token = os.getenv("GITHUB_TOKEN")
     if not token:
@@ -169,7 +178,7 @@ def _github_api(method, path, data=None):
         req.data = json.dumps(data).encode('utf-8')
         
     try:
-        with urllib.request.urlopen(req) as response:
+        with urllib.request.urlopen(req, timeout=20) as response:
             return json.loads(response.read().decode('utf-8'))
     except urllib.error.HTTPError as e:
         if e.code == 404: return None
@@ -222,15 +231,15 @@ def _tg_answer(token, cb_id, text):
     url = f"https://api.telegram.org/bot{token}/answerCallbackQuery"
     data = json.dumps({"callback_query_id": cb_id, "text": text}).encode('utf-8')
     req = urllib.request.Request(url, data=data, headers={'Content-Type': 'application/json'})
-    try: urllib.request.urlopen(req)
-    except: pass
+    try: urllib.request.urlopen(req, timeout=10)
+    except Exception: pass
 
 def _tg_edit(token, chat_id, msg_id, text):
     url = f"https://api.telegram.org/bot{token}/editMessageText"
     data = json.dumps({"chat_id": chat_id, "message_id": msg_id, "text": text, "parse_mode": "HTML"}).encode('utf-8')
     req = urllib.request.Request(url, data=data, headers={'Content-Type': 'application/json'})
-    try: urllib.request.urlopen(req)
-    except: pass
+    try: urllib.request.urlopen(req, timeout=10)
+    except Exception: pass
 
 # ─── ENDPOINTS GRUPOS Y TELEGRAM ───
 @app.get("/api/grupos_whatsapp")
@@ -304,19 +313,24 @@ async def telegram_webhook(request: Request):
         return {"ok": False}
 
 @app.get("/api/setup-webhook")
-def setup_webhook(request: Request):
+def setup_webhook(request: Request, pin: str = ""):
+    """Registra el webhook de Telegram. Solo administrador (cabecera X-Admin-Pin o ?pin=) y siempre con la URL pública fija,
+    nunca con la cabecera Host de la petición (permitía redirigir el webhook a otro servidor)."""
+    if not _pin_valido(request.headers.get("x-admin-pin", "") or pin):
+        raise HTTPException(status_code=403, detail="Solo administrador")
     tg_token = os.getenv("TELEGRAM_TOKEN")
     if not tg_token: return {"error": "Falta TELEGRAM_TOKEN"}
-    
-    host = request.headers.get("host")
-    webhook_url = f"https://{host}/api/telegram-webhook"
-    
-    url = f"https://api.telegram.org/bot{tg_token}/setWebhook?url={webhook_url}&secret_token={_tg_secreto(tg_token)}"
+
+    base = (os.getenv("RENDER_EXTERNAL_URL") or "https://ligapsj.onrender.com").rstrip("/")
+    webhook_url = f"{base}/api/telegram-webhook"
+
+    url = ("https://api.telegram.org/bot" + tg_token + "/setWebhook?url=" + urllib.parse.quote(webhook_url, safe="")
+           + "&secret_token=" + _tg_secreto(tg_token))
     try:
-        res = urllib.request.urlopen(url)
-        return {"status": "ok", "webhook_url": webhook_url, "respuesta": json.loads(res.read().decode('utf-8'))}
+        with urllib.request.urlopen(url, timeout=10) as res:
+            return {"status": "ok", "webhook_url": webhook_url, "respuesta": json.loads(res.read().decode('utf-8'))}
     except Exception as e:
-        return {"error": str(e)}
+        return {"error": type(e).__name__}
 
 # ─── LÓGICA DE DATOS ORIGINAL ───
 @app.get("/ping")
@@ -478,9 +492,13 @@ _FUENTE_AST = _FuenteDatos("datos_asturias.json", "datos_asturias_backup.json",
                            {"competiciones": [], "equipos": {}, "calendario": {}, "resultados": {}, "clasificacion": {}, "goleadores": {}})
 _ADMIN_PIN = os.environ.get("ADMIN_PIN", "11235813")
 
+def _pin_valido(pin):
+    # Se compara en bytes: compare_digest da error con texto no ASCII
+    return hmac.compare_digest(str(pin).encode("utf-8"), _ADMIN_PIN.encode("utf-8"))
+
 def _exigir_admin(request):
     """Fútbol Asturias solo se sirve a quien manda la cabecera X-Admin-Pin (la app la añade en modo administrador)."""
-    if not hmac.compare_digest(request.headers.get("x-admin-pin", ""), _ADMIN_PIN):
+    if not _pin_valido(request.headers.get("x-admin-pin", "")):
         raise HTTPException(status_code=403, detail="Solo administrador")
 
 _PALABRAS_SIN_INICIAL = {"cf", "cd", "ud", "sd", "fc", "ad", "sad", "club", "de", "del", "la", "las", "los", "el", "y", "c", "b", "a", "rc", "sc", "ac", "sdr", "ccd", "cp", "u", "d"}

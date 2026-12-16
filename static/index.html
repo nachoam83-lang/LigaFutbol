@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ligas Infantiles</title>
     <!-- ═══════════════════════════════════════════════════════════════════ -->
     <!--  #Indice_de_version                                                -->
@@ -173,6 +173,8 @@
         body.agenda-sheet-open { overflow: hidden; }
         /* Mis equipos: con muchos equipos la lista debe poder desplazarse hasta el final (iOS: 100% != zona visible; la barra inferior tapaba los últimos) */
         #drawer-menu { height: 100vh; height: 100dvh; max-height: 100dvh; }
+        /* Con el zoom permitido, iOS amplía la pantalla al tocar un campo de texto menor de 16 px: en táctil se fuerzan 16 px */
+        @media (pointer: coarse) { input, select, textarea { font-size: 16px !important; } }
         #lista-equipos-lateral { min-height: 0; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding-bottom: calc(110px + env(safe-area-inset-bottom)); }
         .copiable { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; touch-action: manipulation; }
         .copiable.pulsando { background: rgba(0,109,111,.10); border-radius: 8px; }
@@ -1334,13 +1336,13 @@
                                     return `
                                         <div class="bg-white text-gray-800 p-3 rounded-lg flex flex-col sm:flex-row justify-between items-start sm:items-center text-xs shadow-md gap-3">
                                             <div class="flex-grow w-full sm:w-auto">
-                                                <div class="font-bold text-[10px] text-indigo-600 mb-0.5">📋 Solicitud ID: ${aviso.id}</div>
-                                                <div class="font-black text-gray-900 text-sm leading-snug break-words">🗑️ ${equipo}</div>
-                                                <div class="text-[11px] text-gray-600 mt-1"><strong>Motivo:</strong> ${motivo}</div>
+                                                <div class="font-bold text-[10px] text-indigo-600 mb-0.5">📋 Solicitud ID: ${Number(aviso.id) || 0}</div>
+                                                <div class="font-black text-gray-900 text-sm leading-snug break-words">🗑️ ${escHtml(equipo)}</div>
+                                                <div class="text-[11px] text-gray-600 mt-1"><strong>Motivo:</strong> ${escHtml(motivo)}</div>
                                             </div>
                                             <div class="flex flex-col gap-1.5 w-full sm:w-auto flex-shrink-0 items-end">
-                                                <button type="button" onclick="procesarAviso(${aviso.id}, 'aprobar')" class="bg-green-600 hover:bg-green-700 text-white font-bold py-1.5 rounded shadow transition cursor-pointer text-center w-28">Aprobar</button>
-                                                <button type="button" onclick="procesarAviso(${aviso.id}, 'rechazar')" class="bg-red-600 hover:bg-red-700 text-white font-bold py-1.5 rounded shadow transition cursor-pointer text-center w-28">Rechazar</button>
+                                                <button type="button" onclick="procesarAviso(${Number(aviso.id) || 0}, 'aprobar')" class="bg-green-600 hover:bg-green-700 text-white font-bold py-1.5 rounded shadow transition cursor-pointer text-center w-28">Aprobar</button>
+                                                <button type="button" onclick="procesarAviso(${Number(aviso.id) || 0}, 'rechazar')" class="bg-red-600 hover:bg-red-700 text-white font-bold py-1.5 rounded shadow transition cursor-pointer text-center w-28">Rechazar</button>
                                             </div>
                                         </div>
                                     `;
