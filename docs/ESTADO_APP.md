@@ -1,6 +1,6 @@
 # Estado de la app y guía de mantenimiento — Ligas Infantiles (LigaPSJ)
 
-Fecha: 16/12/2026 · Versión de la app: v1.07.00 · Rama: `main` · Producción: https://ligapsj.onrender.com
+Fecha: 16/12/2026 · Versión de la app: v1.08.00 · Rama: `main` · Producción: https://ligapsj.onrender.com
 Etiquetas: **[H]** hecho verificado · **[Hip]** hipótesis o sin comprobar en producción · **[Est]** estimación.
 
 ## 1. Resumen ejecutivo
@@ -97,3 +97,9 @@ Nota: no pude abrir la web en producción desde mi entorno; el despliegue en Ren
 3. Cambiar `main.py`/`index.html` en un solo commit y esperar al build de Render; comprobar `/api/datos-estado` y `/api/salud`.
 4. Datos que no actualizan: *Actions* → workflow correspondiente → *Run workflow*. Si hay un Issue abierto, leer el motivo; si el cambio de datos es legítimo, relanzar con **Forzar**.
 5. Rollback de datos: `datos_*_backup.json`; en Render, variable `DATOS_DESDE_GITHUB=0` para usar solo los archivos desplegados.
+
+## v1.08.00 · Nueva interfaz (16/12/2026)
+- Diseño único (el Clásico se retiró). Estilos en `static/diseno-b.css`, enlazado desde `index.html`; tipografía Barlow / Barlow Condensed.
+- Colores por competición: ECM verde azulado, Canal azul, RFFM rojo, Asturias ámbar; fondo y superficies neutras en gris; modos claro y oscuro.
+- Fondo y cabeceras animados (solo CSS; se desactivan con «reducir movimiento»).
+- Copia del diseño anterior: commit `cf77cdf` (etiqueta local `diseno-clasico`; el servidor rechazó subir la etiqueta).
