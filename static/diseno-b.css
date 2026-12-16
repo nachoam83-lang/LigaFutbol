@@ -226,3 +226,11 @@ html[data-diseno="b"][data-theme] .fi-hoja { animation: fichaSube .28s ease-out 
 @keyframes fichaSube { from { transform: translateY(24px); opacity: .6; } to { transform: none; opacity: 1; } }
 html[data-diseno="b"][data-theme] .detalle-tabs button { transition: color .2s, border-color .2s; }
 @media (prefers-reduced-motion: reduce) { html[data-diseno="b"][data-theme] .mcard, html[data-diseno="b"][data-theme] .fi-hoja { animation: none !important; } }
+
+/* ===== selectores de Ajustes como botones con icono ===== */
+html[data-diseno="b"][data-theme] .seg-ico { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 8px; margin-top: 4px; }
+html[data-diseno="b"][data-theme] .seg-ico button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 58px; padding: 6px 4px; border-radius: 6px; background: var(--b-gl); border: 1.5px solid var(--b-ln); color: var(--text-main); font-size: 12px; font-weight: 600; transition: transform .12s ease, background-color .2s ease; }
+html[data-diseno="b"][data-theme] .seg-ico button:active { transform: scale(.95); }
+html[data-diseno="b"][data-theme] .seg-ico button[aria-pressed="true"] { background: #5B6672; border-color: #6B7680; color: #fff; }
+html[data-diseno="b"][data-theme="light"] .seg-ico button { background: #EEF1F3; border-color: #C5CDD3; color: #26343F; }
+html[data-diseno="b"][data-theme="light"] .seg-ico button[aria-pressed="true"] { background: #4A5560; border-color: #4A5560; color: #fff; }
