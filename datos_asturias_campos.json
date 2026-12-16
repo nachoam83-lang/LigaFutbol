@@ -214,6 +214,12 @@
 "s": "Sintético",
 "t": 2
 },
+"cd-hispano-b": {
+"e": "Ferrota",
+"m": 1,
+"s": "",
+"t": 2
+},
 "cd-la-brana": {
 "e": "El Mortero",
 "s": "Sintético",
@@ -240,8 +246,9 @@
 "t": 2
 },
 "cd-los-campos": {
-"e": "La Marzaniella",
-"s": "Sintético",
+"e": "José Ramón Pérez Gutiérrez",
+"m": 1,
+"s": "",
 "t": 2
 },
 "cd-lugo": {
@@ -381,9 +388,10 @@
 "t": 1
 },
 "celtic-de-puerto-fc": {
-"e": "Arturo Villar",
+"e": "La Pixarra",
+"m": 1,
 "s": "",
-"t": 1
+"t": 2
 },
 "centro-asturiano-oviedo": {
 "e": "El Naranco",
@@ -562,9 +570,10 @@
 "t": 1
 },
 "la-fresneda-b": {
-"e": "Club de Campo",
-"s": "Hierba natural",
-"t": 1
+"e": "Campo Alcúcar",
+"m": 1,
+"s": "",
+"t": 2
 },
 "la-fresneda-cf": {
 "e": "La Fresneda",
@@ -732,9 +741,10 @@
 "t": 1
 },
 "real-juvencia-b": {
-"e": "Quintana",
-"s": "Hierba natural",
-"t": 1
+"e": "La Pixarra",
+"m": 1,
+"s": "",
+"t": 2
 },
 "real-oviedo": {
 "e": "Nuevo Carlos Tartiere",
