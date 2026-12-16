@@ -6,7 +6,7 @@ Etiquetas: **[H]** hecho verificado · **[Hip]** hipótesis o sin comprobar en p
 ## 1. Resumen ejecutivo
 - La app funciona y los datos se actualizan solos (ECM, Canal, RFFM 7, Fútbol Asturias solo administrador). [H] 0 fallos en las últimas ejecuciones de todos los workflows; el único bloque de errores 5xx de la semana fue el 15/12 (≈30, todos en `/rffm-escudo/…`, ya corregido) y no hay ninguno desde las 10:10 de ese día.
 - En esta jornada se resolvieron los 3 hallazgos de seguridad altos, los 8 medios y gran parte de los bajos (informe inicial en `AUDITORIA_1_inicial_2026-12-16.md`).
-- Quedan riesgos conocidos y aceptados (sección 6) y 3 acciones tuyas pendientes (sección 7).
+- Quedan riesgos conocidos y aceptados (sección 6) y 3 acciones tuyas pendientes (las pruebas automáticas están en verde) (sección 7).
 
 ## 2. Inventario
 | Componente | Archivos | Notas |
@@ -73,7 +73,7 @@ No quedan hallazgos altos. Comprobado [H]: compilación Python, sintaxis JS (app
 | # | Riesgo | Gravedad | Notas |
 |---|---|---|---|
 | R1 | PIN de administrador en el código (repositorio público) | Alta si el PIN importa | Decisión tuya: se deja. El acceso a Asturias y a las rutas admin es de cortesía. |
-| R2 | Tests del servidor escritos pero **no ejecutados en local** (no se pudo instalar FastAPI) | Media [Hip] | Se validan en GitHub Actions: mirar `Prueba del servidor`. |
+| R2 | ~~Tests del servidor sin ejecutar~~ | Resuelto | Las 15 pruebas del servidor (`pytest`) pasan en GitHub Actions (commit `b0bb3ed`); `smoke.js`, `interfaz.js` y `ast.js` también. |
 | R3 | Worker de Cloudflare cambiado en GitHub pero **no desplegado** | Media | Hasta desplegarlo siguen las reglas antiguas (sin lista de servicios push ni ahorro de KV). |
 | R4 | `solicitar-grupo` guarda directamente el enlace (el primero que llega ocupa el equipo); la guía dice que pasa por validación de administradores | Media [H] | Solo el borrado requiere aprobación. Si hay abuso, añadir cola de aprobación. |
 | R5 | Avisos pendientes de borrado se guardan solo en memoria: un reinicio de Render los pierde (el aviso en Telegram sigue siendo aprobable) | Baja | — |
@@ -87,7 +87,9 @@ No quedan hallazgos altos. Comprobado [H]: compilación Python, sintaxis JS (app
 ## 7. Acciones pendientes tuyas
 1. **Desplegar el Worker** (`cloudflare/ecm-proxy.js`) en Cloudflare (panel → Workers → `ecm-probe` → editar código → pegar → Deploy) o con `wrangler deploy`.
 2. **Render > Settings > Build Filters > Ignored Paths**: añadir `docs/**, tests/**, README.md` (ahora cada cambio de esos archivos cuesta un build).
-3. Comprobar en GitHub que recibes correo de los *Issues* («Watch» del repositorio → *Issues*), y mirar que `Prueba del servidor` quede en verde.
+3. Comprobar en GitHub que recibes correo de los *Issues* («Watch» del repositorio → *Issues*).
+
+Nota: no pude abrir la web en producción desde mi entorno; el despliegue en Render figura como *live* y sin errores en los logs tras el arranque, pero conviene que abras la app una vez en modo administrador y pulses el icono de avisos.
 
 ## 8. Cómo meterle mano en el futuro
 1. Clonar el repositorio y leer el `README.md`.
