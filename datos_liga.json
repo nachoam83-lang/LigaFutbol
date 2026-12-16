@@ -184494,8 +184494,8 @@
         "IdCategoria": 209,
         "IdJornada": 2186,
         "IdGrupo": 135,
-        "IdEstadoPartido": 0,
-        "EstadoPartido": "Pendiente de Jugar",
+        "IdEstadoPartido": 11,
+        "EstadoPartido": "Disputado sin Incidencias",
         "IdCampo": 393,
         "Campo": "CALLE DEL SIL, 27 - CAMPO 1 - EXTERIOR",
         "CampoJuego": {
@@ -184522,9 +184522,9 @@
         "URLEscudoEquipoVisitante": "/static/escudos/Emblema_0004.jpg",
         "IdInstitucionVisitante": 4,
         "FechaHora": "2026-12-16T18:00:00",
-        "ResultadoEquipoLocal": null,
-        "ResultadoEquipoVisitante": null,
-        "IdEquipoGanador": 0,
+        "ResultadoEquipoLocal": 59,
+        "ResultadoEquipoVisitante": 19,
+        "IdEquipoGanador": 482,
         "ResultadoParcial1": "",
         "ResultadoParcial2": "",
         "ResultadoParcial3": "",
@@ -514441,8 +514441,8 @@
         "IdCategoria": 412,
         "IdJornada": 3189,
         "IdGrupo": 237,
-        "IdEstadoPartido": 0,
-        "EstadoPartido": "Pendiente de Jugar",
+        "IdEstadoPartido": 11,
+        "EstadoPartido": "Disputado sin Incidencias",
         "IdCampo": 283,
         "Campo": "CALLE DE LA CONDESA DE VENADITO, 27 - PISTA 1 POLIDEPORTIVO - CUBIERTO",
         "CampoJuego": {
@@ -514469,11 +514469,11 @@
         "URLEscudoEquipoVisitante": "/static/escudos/Emblema_0025.jpg",
         "IdInstitucionVisitante": 25,
         "FechaHora": "2026-12-16T17:00:00",
-        "ResultadoEquipoLocal": null,
-        "ResultadoEquipoVisitante": null,
-        "IdEquipoGanador": 0,
-        "ResultadoParcial1": "",
-        "ResultadoParcial2": "",
+        "ResultadoEquipoLocal": 2,
+        "ResultadoEquipoVisitante": 0,
+        "IdEquipoGanador": 599,
+        "ResultadoParcial1": "25 - 8",
+        "ResultadoParcial2": "25 - 8",
         "ResultadoParcial3": "",
         "ResultadoParcial4": "",
         "ResultadoParcial5": "",
@@ -540944,10 +540944,10 @@
       {
         "NombreEquipo": "SAN PATRICIO SERRANO \"A\"",
         "URLEscudo": "/static/escudos/Emblema_0003_SAN P.JPG",
-        "Puntos": 4,
-        "Jugados": 3,
-        "GF": 113,
-        "GC": 52,
+        "Puntos": 6,
+        "Jugados": 4,
+        "GF": 172,
+        "GC": 71,
         "Posicion": 3
       },
       {
@@ -540972,9 +540972,9 @@
         "NombreEquipo": "PUREZA DE MARÍA \"B\"",
         "URLEscudo": "/static/escudos/Emblema_0004.jpg",
         "Puntos": 2,
-        "Jugados": 3,
-        "GF": 107,
-        "GC": 107,
+        "Jugados": 4,
+        "GF": 126,
+        "GC": 166,
         "Posicion": 6
       },
       {
@@ -547339,21 +547339,21 @@
         "Posicion": 2
       },
       {
+        "NombreEquipo": "NUESTRA SEÑORA DE LA MERCED CHAMARTÍN",
+        "URLEscudo": "/static/escudos/Emblema_0021.jpg",
+        "Puntos": 6,
+        "Jugados": 4,
+        "GF": 6,
+        "GC": 2,
+        "Posicion": 3
+      },
+      {
         "NombreEquipo": "CORAZONISTAS \"A\"",
         "URLEscudo": "/static/escudos/Emblema_0099.jpg",
         "Puntos": 6,
         "Jugados": 4,
         "GF": 6,
         "GC": 3,
-        "Posicion": 3
-      },
-      {
-        "NombreEquipo": "NUESTRA SEÑORA DE LA MERCED CHAMARTÍN",
-        "URLEscudo": "/static/escudos/Emblema_0021.jpg",
-        "Puntos": 4,
-        "Jugados": 3,
-        "GF": 4,
-        "GC": 2,
         "Posicion": 4
       },
       {
@@ -547396,9 +547396,9 @@
         "NombreEquipo": "MATER IMMACULATA \"B\"",
         "URLEscudo": "/static/escudos/Emblema_0025.jpg",
         "Puntos": 0,
-        "Jugados": 3,
+        "Jugados": 4,
         "GF": 1,
-        "GC": 6,
+        "GC": 8,
         "Posicion": 9
       }
     ],
