@@ -105,3 +105,26 @@ html[data-diseno="b"][data-theme="light"] .pv-nom b, html[data-diseno="b"][data-
 html[data-diseno="b"][data-theme] .fi-nom { overflow-wrap: break-word !important; word-break: normal; font-size: 18px !important; }
 html[data-diseno="b"][data-theme] .fi-hora, html[data-diseno="b"][data-theme] .fi-marcador { font-size: 40px !important; }
 html[data-diseno="b"][data-theme] .fi-centro { min-width: 64px; }
+
+/* ===== fondo neutro (gris); el color de la competición queda en acentos y tarjetas ===== */
+html[data-diseno="b"][data-theme="dark"], html[data-diseno="b"][data-theme="dark"] body, html[data-diseno="b"][data-theme="dark"] body.theme-canal, html[data-diseno="b"][data-theme="dark"] body.theme-rffm, html[data-diseno="b"][data-theme="dark"] body.theme-ast{ --b-g:#12161A;--b-st:#151A1F;--b-gs:#1B2127;--b-gl:#262E36;--b-ln:#343E48;--b-ch:#C4CDD4;--bg-color:#12161A;--card-bg:#1B2127;--text-sec:#C4CDD4;--border-color:#343E48;--line:#343E48;--header-bg:#12161A; }
+html[data-diseno="b"][data-theme="light"], html[data-diseno="b"][data-theme="light"] body, html[data-diseno="b"][data-theme="light"] body.theme-canal, html[data-diseno="b"][data-theme="light"] body.theme-rffm, html[data-diseno="b"][data-theme="light"] body.theme-ast{ --b-g:#F2F4F5;--b-st:#ECEFF1;--b-gs:#FFFFFF;--b-gl:#E4E8EA;--b-ln:#D3D9DD;--b-ch:#4A5660;--bg-color:#F2F4F5;--card-bg:#FFFFFF;--text-sec:#4A5660;--border-color:#D3D9DD;--line:#D3D9DD;--header-bg:#F2F4F5; }
+html[data-diseno="b"][data-theme] body { --t: var(--b-bl); }
+html[data-diseno="b"][data-theme] .mcard { background: color-mix(in srgb, var(--t) 22%, #111518) !important; }
+html[data-diseno="b"][data-theme="light"] .mcard { background: color-mix(in srgb, var(--t) 12%, #fff) !important; }
+/* escudos y círculos blancos: no se tocan (antes salían como cuadrado oscuro) */
+html[data-diseno="b"][data-theme] .bg-white.rounded-full, html[data-diseno="b"][data-theme] .rounded-full.bg-white { background: #fff !important; border-radius: 9999px !important; }
+html[data-diseno="b"][data-theme] #drawer-menu .bg-white:not(.rounded-full) { background: transparent !important; }
+/* ficha de partido y pantallas de competición: paleta propia */
+html[data-diseno="b"][data-theme] .fi-hoja { --t: var(--sport, var(--b-bl)); }
+html[data-diseno="b"][data-theme] .fi-panel, html[data-diseno="b"][data-theme] .fi-prev, html[data-diseno="b"][data-theme] .pv-card, html[data-diseno="b"][data-theme] .pv-sim, html[data-diseno="b"][data-theme] .pv-obj { background: color-mix(in srgb, var(--t) 20%, #111518) !important; border: 0 !important; border-top: 3px solid color-mix(in srgb, var(--t) 70%, #fff) !important; }
+html[data-diseno="b"][data-theme="light"] .fi-panel, html[data-diseno="b"][data-theme="light"] .fi-prev, html[data-diseno="b"][data-theme="light"] .pv-card, html[data-diseno="b"][data-theme="light"] .pv-sim, html[data-diseno="b"][data-theme="light"] .pv-obj { background: color-mix(in srgb, var(--t) 11%, #fff) !important; }
+html[data-diseno="b"][data-theme] .fi-cab { border-bottom: 3px solid color-mix(in srgb, var(--t, var(--b-bl)) 70%, #fff) !important; }
+html[data-diseno="b"][data-theme] .fi-h.ini, html[data-diseno="b"][data-theme] .fi-actions-sticky .fi-grupo { background: var(--t, var(--b-bl)) !important; color: #fff !important; }
+html[data-diseno="b"][data-theme] .fi-mapa { border-color: color-mix(in srgb, var(--t) 50%, transparent); }
+html[data-diseno="b"][data-theme] .pv-card.mio { box-shadow: 0 0 0 2px var(--t); }
+html[data-diseno="b"][data-theme] .pv-obj-big strong, html[data-diseno="b"][data-theme] .pv-pr.mio .n, html[data-diseno="b"][data-theme] .fi-prev .ir { color: color-mix(in srgb, var(--t, var(--b-bl)) 60%, #fff) !important; }
+html[data-diseno="b"][data-theme="light"] .pv-obj-big strong, html[data-diseno="b"][data-theme="light"] .pv-pr.mio .n, html[data-diseno="b"][data-theme="light"] .fi-prev .ir { color: var(--t, var(--b-bl)) !important; }
+html[data-diseno="b"][data-theme] .pv-pr .b i { background: var(--t, var(--b-bl)); }
+html[data-diseno="b"][data-theme] .detalle-cabecera { border-bottom: 3px solid var(--b-bl); }
+html[data-diseno="b"][data-theme] .detalle-tabs button.tab-active { border-bottom-color: var(--b-bl) !important; }
