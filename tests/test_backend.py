@@ -28,7 +28,7 @@ def test_rutas_admin_exigen_pin():
     assert c.post("/api/admin/limpiar").status_code == 403
     assert c.post("/api/admin/resolver/1", json={"accion": "aprobar"}).status_code == 403
     assert c.get("/api/admin/pendientes", headers=PIN).status_code == 200
-    assert c.get("/api/admin/pendientes", headers={"X-Admin-Pin": "ñ😀"}).status_code == 403
+    assert c.get("/api/admin/pendientes", headers={"X-Admin-Pin": "ñ😀".encode("utf-8")}).status_code == 403
 
 
 def test_solicitar_borrado_valida_entrada():
