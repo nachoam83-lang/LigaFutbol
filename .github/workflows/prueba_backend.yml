@@ -1,0 +1,24 @@
+name: Prueba del servidor
+
+on:
+  push:
+    paths:
+      - "main.py"
+      - "requirements.txt"
+      - "extractor_control.py"
+      - "datos_canal_temporada.json"
+      - "tests/**"
+      - ".github/workflows/prueba_backend.yml"
+  workflow_dispatch:
+
+jobs:
+  pytest:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Instalar dependencias
+        run: |
+          python3 -m venv ~/v
+          ~/v/bin/pip install -q -r requirements.txt httpx pytest
+      - name: Ejecutar las pruebas
+        run: ~/v/bin/python -m pytest tests/ -q

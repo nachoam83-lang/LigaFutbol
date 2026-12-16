@@ -106,7 +106,7 @@ async def resolver_aviso(aviso_id: str, request: Request):
     try:
         body = await request.json()
         accion = body.get("accion", "rechazar")
-    except:
+    except Exception:
         accion = "rechazar"
 
     aviso_encontrado = None
@@ -200,7 +200,7 @@ def leer_grupos():
         try:
             with open(GITHUB_FILE, "r", encoding="utf-8") as f:
                 return json.load(f), None
-        except: pass
+        except Exception: pass
         
     return {}, None
 
@@ -337,10 +337,19 @@ def setup_webhook(request: Request, pin: str = ""):
 def ping():
     return Response(content="OK", media_type="text/plain")
 
+_RE_CACHE_SW = re.compile(r"const CACHE_NAME = '[^']*';")
+
 @app.get("/sw.js")
 def service_worker():
-    # Se sirve desde la raíz para que su ámbito cubra toda la app (necesario para las notificaciones push)
-    return FileResponse("static/sw.js", media_type="application/javascript", headers={"Cache-Control": "no-cache", "Service-Worker-Allowed": "/"})
+    # Se sirve desde la raíz para que su ámbito cubra toda la app (necesario para las notificaciones push).
+    # El nombre de la caché lleva un resumen del contenido de la app: cada despliegue renueva la caché sin tener que editar la versión a mano.
+    try:
+        with open("static/sw.js", "r", encoding="utf-8") as f: sw = f.read()
+        with open("static/index.html", "rb") as f: h = hashlib.sha1(f.read() + sw.encode("utf-8")).hexdigest()[:10]
+        sw = _RE_CACHE_SW.sub(f"const CACHE_NAME = 'liga-futbol-{h}';", sw, count=1)
+        return Response(content=sw, media_type="application/javascript", headers={"Cache-Control": "no-cache", "Service-Worker-Allowed": "/"})
+    except Exception:
+        return FileResponse("static/sw.js", media_type="application/javascript", headers={"Cache-Control": "no-cache", "Service-Worker-Allowed": "/"})
 
 
 @app.get("/")
@@ -558,33 +567,88 @@ def get_datos_estado():
     """De dónde salen ahora los datos (github / local / backup) y cuándo se comprobó por última vez."""
     return {"desde_github": DATOS_DESDE_GITHUB, "ttl_segundos": DATOS_TTL,
             "liga": _FUENTE_LIGA.estado(), "canal": _FUENTE_CANAL.estado(),
-            "rffm": _FUENTE_RFFM.estado(), "rffm_catalogo": _FUENTE_RFFM_CAT.estado(), "asturias": _FUENTE_AST.estado()}
+            "rffm": _FUENTE_RFFM.estado(), "rffm_catalogo": _FUENTE_RFFM_CAT.estado(), "asturias": _FUENTE_AST.estado(), "canal_temporada": _FUENTE_CANAL_TEMP.estado()}
 
-def corregir_anio(fecha_str):
+# Temporada de la liga interna de Canal: años, mes de corte y fechas de cada jornada. Vive en datos_canal_temporada.json
+# (se lee de GitHub como el resto de datos): al empezar una temporada nueva solo hay que editar ese archivo, sin tocar el código.
+_CANAL_TEMPORADA_DEF = {"anio_inicio": 2026, "anio_fin": 2027, "mes_corte": 7, "jornadas": {
+    "2026-09-26": 1, "2026-10-03": 1, "2026-10-10": 2, "2026-10-17": 2, "2026-10-21": 3, "2026-10-22": 3, "2026-10-23": 3,
+    "2026-10-24": 4, "2026-10-31": 4, "2026-11-07": 5, "2026-11-14": 5, "2026-11-21": 6, "2026-11-28": 6,
+    "2026-12-12": 7, "2026-12-19": 7, "2027-01-09": 8, "2027-01-16": 8, "2027-01-23": 9, "2027-01-30": 9,
+    "2027-02-06": 10, "2027-02-13": 10, "2027-02-20": 11}}
+
+def _canal_temporada_valida(d):
+    return (isinstance(d, dict) and isinstance(d.get("jornadas"), dict) and bool(d["jornadas"])
+            and all(isinstance(d.get(k), int) for k in ("anio_inicio", "anio_fin", "mes_corte")))
+
+_FUENTE_CANAL_TEMP = _FuenteDatos("datos_canal_temporada.json", "datos_canal_temporada_backup.json",
+                                  _canal_temporada_valida, _CANAL_TEMPORADA_DEF)
+
+def _temporada_canal():
+    d = _FUENTE_CANAL_TEMP.obtener()
+    return d if _canal_temporada_valida(d) else _CANAL_TEMPORADA_DEF
+
+_ARRANQUE = time.time()
+_REPO_KB = {"valor": None, "ts": 0.0}
+
+def _tamano_repo_kb():
+    """Tamaño del repositorio en GitHub (KB), consultado como mucho cada 6 horas. None si no se puede leer."""
+    if time.time() - _REPO_KB["ts"] < 6 * 3600:
+        return _REPO_KB["valor"]
+    _REPO_KB["ts"] = time.time()
+    try:
+        req = urllib.request.Request(f"https://api.github.com/repos/{GITHUB_REPO}", headers={"User-Agent": "LigaFutbol-App", "Accept": "application/vnd.github+json"})
+        with urllib.request.urlopen(req, timeout=8) as r:
+            _REPO_KB["valor"] = int(json.loads(r.read().decode("utf-8")).get("size"))
+    except Exception:
+        pass
+    return _REPO_KB["valor"]
+
+@app.get("/api/salud")
+def get_salud(request: Request):
+    """Estado de la app para el administrador: fuentes de datos, memoria, avisos pendientes y alertas."""
+    _exigir_admin(request)
+    for f in (cargar_datos, cargar_datos_canal, cargar_datos_rffm, cargar_catalogo_rffm, cargar_datos_ast): f()
+    _FUENTE_CANAL_TEMP.obtener()
+    fuentes = {"liga": _FUENTE_LIGA, "canal": _FUENTE_CANAL, "rffm": _FUENTE_RFFM, "rffm_catalogo": _FUENTE_RFFM_CAT,
+               "asturias": _FUENTE_AST, "canal_temporada": _FUENTE_CANAL_TEMP}
+    alertas = []
+    estado = {}
+    for nombre, fu in fuentes.items():
+        e = fu.estado()
+        if fu.ultima_descarga: e["edad_ultima_descarga_h"] = round((time.time() - fu.ultima_descarga) / 3600, 1)
+        estado[nombre] = e
+        if not e["tiene_datos"]: alertas.append(f"{nombre}: sin datos válidos")
+        elif DATOS_DESDE_GITHUB and e["origen"] != "github": alertas.append(f"{nombre}: usando {e['origen']} (no GitHub)")
+        if e["error"]: alertas.append(f"{nombre}: {e['error']}")
+    try:
+        import resource
+        mem_mb = round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024)
+    except Exception:
+        mem_mb = None
+    if mem_mb and mem_mb > 400: alertas.append(f"memoria alta: {mem_mb} MB de 512")
+    repo_kb = _tamano_repo_kb()
+    if repo_kb and repo_kb > 700 * 1024: alertas.append(f"repositorio grande: {round(repo_kb / 1024)} MB (aviso a partir de 700 MB)")
+    t = _temporada_canal()
+    return {"alertas": alertas, "fuentes": estado, "memoria_pico_mb": mem_mb, "avisos_pendientes": len(SOLICITUDES_PENDIENTES),
+            "uptime_h": round((time.time() - _ARRANQUE) / 3600, 1), "repo_mb": round(repo_kb / 1024, 1) if repo_kb else None,
+            "canal_temporada": f"{t['anio_inicio']}-{t['anio_fin']}"}
+
+def corregir_anio(fecha_str, t=None):
     if not fecha_str or len(fecha_str) < 7: return fecha_str
+    t = t or _temporada_canal()
     try:
         mes = int(fecha_str[5:7])
-        if mes <= 7: return "2027" + fecha_str[4:]
-        else: return "2026" + fecha_str[4:]
-    except: return fecha_str
+        anio = t["anio_fin"] if mes <= t["mes_corte"] else t["anio_inicio"]
+        return str(anio) + fecha_str[4:]
+    except Exception: return fecha_str
 
 def calcular_jornadas_canal(partidos, categoria):
-    mapa_fechas = {
-        "2026-09-26": 1, "2026-10-03": 1,
-        "2026-10-10": 2, "2026-10-17": 2,
-        "2026-10-21": 3, "2026-10-22": 3, "2026-10-23": 3,
-        "2026-10-24": 4, "2026-10-31": 4,
-        "2026-11-07": 5, "2026-11-14": 5,
-        "2026-11-21": 6, "2026-11-28": 6,
-        "2026-12-12": 7, "2026-12-19": 7,
-        "2027-01-09": 8, "2027-01-16": 8,
-        "2027-01-23": 9, "2027-01-30": 9,
-        "2027-02-06": 10, "2027-02-13": 10,
-        "2027-02-20": 11
-    }
+    temporada = _temporada_canal()
+    mapa_fechas = temporada["jornadas"]
 
     for p in partidos:
-        p["FechaHora"] = corregir_anio(p.get("FechaHora", ""))
+        p["FechaHora"] = corregir_anio(p.get("FechaHora", ""), temporada)
         p["Fecha"] = p["FechaHora"].split("T")[0]
         p["JornadaBase"] = mapa_fechas.get(p["Fecha"], 99)
         p["Descolgado"] = False
@@ -708,10 +772,13 @@ def _servir_escudo(carpeta, nombre):
         raise HTTPException(status_code=404, detail="No existe")
     cab = {"Cache-Control": "public, max-age=2592000"}
     tmp = _RFFM_ESC_DIR if carpeta == "rffm" else _RFFM_ESC_DIR + "_" + carpeta
-    os.makedirs(tmp, exist_ok=True)
+    try: os.makedirs(tmp, exist_ok=True)
+    except OSError: pass
     for ruta in (os.path.join("static", "escudos", carpeta, nombre), os.path.join(tmp, nombre)):
-        if os.path.exists(ruta):
-            with open(ruta, "rb") as f: return Response(content=f.read(), media_type="image/png", headers=cab)
+        try:
+            if os.path.exists(ruta):
+                with open(ruta, "rb") as f: return Response(content=f.read(), media_type="image/png", headers=cab)
+        except OSError: pass
     try:
         req = urllib.request.Request(RAW_BASE + f"static/escudos/{carpeta}/" + nombre, headers={"User-Agent": "LigaFutbol-App"})
         with urllib.request.urlopen(req, timeout=10) as r:
@@ -719,7 +786,9 @@ def _servir_escudo(carpeta, nombre):
         if not datos.startswith(b"\x89PNG") or len(datos) > 300 * 1024: raise ValueError("no es un PNG válido")
     except Exception as e:
         raise HTTPException(status_code=404, detail="No disponible")
-    with open(os.path.join(tmp, nombre), "wb") as f: f.write(datos)
+    try:
+        with open(os.path.join(tmp, nombre), "wb") as f: f.write(datos)   # caché en disco: si falla, se sirve igualmente
+    except OSError: pass
     return Response(content=datos, media_type="image/png", headers=cab)
 
 @app.get("/rffm-escudo/{nombre}")

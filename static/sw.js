@@ -36,6 +36,9 @@ self.addEventListener('activate', event => {
 self.addEventListener('fetch', event => {
     if (event.request.method !== 'GET') return;
 
+    // Las peticiones de administrador (llevan el PIN) nunca se guardan en la caché del dispositivo
+    if (event.request.headers.has('x-admin-pin')) return;
+
     const url = new URL(event.request.url);
 
     // 1. NETWORK FIRST: Para HTML, API y datos dinámicos

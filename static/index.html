@@ -13,11 +13,32 @@
     <link rel="apple-touch-icon" href="/static/logo.png">
     <link rel="manifest" href="/static/manifest.json">
     <script>
+        /* Registro de errores silenciosos (p. ej. almacenamiento del móvil lleno): se guardan los últimos 30, salen por consola
+           y, en modo administrador, aparece un contador bajo el banner de avisos. */
+        window.__errores = [];
+        window.regErr = function (e) {
+            try {
+                window.__errores.push({ t: Date.now(), m: String((e && e.message) || e) });
+                if (window.__errores.length > 30) window.__errores.shift();
+                console.warn('[liga]', e);
+                if (localStorage.getItem('es_admin_liga') === 'true') {
+                    const t = document.getElementById('admin-texto-aviso');
+                    if (t) {
+                        let c = document.getElementById('admin-errs');
+                        if (!c) { c = document.createElement('div'); c.id = 'admin-errs'; c.className = 'text-[10px] text-white/70 mt-1'; t.after(c); }
+                        c.textContent = '⚠️ ' + window.__errores.length + ' error(es) JS en esta sesión';
+                    }
+                }
+            } catch (_) { regErr(_); }
+        };
+        window.addEventListener('error', ev => window.regErr(ev.error || ev.message));
+        window.addEventListener('unhandledrejection', ev => window.regErr(ev.reason));
+
         /* Tema: 'auto' (sigue al móvil), 'claro' u 'oscuro'. Se aplica antes de pintar para evitar el destello. */
         (function () {
             function pref() { try { return localStorage.getItem('tema') || 'auto'; } catch (e) { return 'auto'; } }
             window.aplicarTema = function (t) {
-                if (t) { try { localStorage.setItem('tema', t); } catch (e) {} }
+                if (t) { try { localStorage.setItem('tema', t); } catch (e) { regErr(e); } }
                 var p = t || pref();
                 var oscuro = p === 'oscuro' || (p === 'auto' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
                 document.documentElement.setAttribute('data-theme', oscuro ? 'dark' : 'light');
@@ -1215,9 +1236,9 @@
                     e.escudoOficial = f.e;
                     if (!String(e.escudoFavorito || '').startsWith('data:')) e.escudoFavorito = f.e;
                     cambio = true;
-                } catch (err) {}
+                } catch (err) { regErr(err); }
             }
-            if (cambio) try { localStorage.setItem('equipos_liga', JSON.stringify(equipos)); } catch (err) {}
+            if (cambio) try { localStorage.setItem('equipos_liga', JSON.stringify(equipos)); } catch (err) { regErr(err); }
             return cambio;
         }
 
@@ -1448,7 +1469,7 @@
                         }
                     }
                 }
-            } catch (e) {}
+            } catch (e) { regErr(e); }
         }
 
         function getGrupoEquipo(eq) {
@@ -1492,7 +1513,7 @@
                 let html = `
                     <div class="flex justify-between items-center bg-gray-50 px-3 py-2 rounded-xl border border-gray-200 mb-2 h-[68px] overflow-hidden">
                         <div class="flex flex-col flex-1 pr-2 justify-center min-w-0">
-                        <span class="text-xs font-bold text-gray-800 truncate leading-tight">${eq.nombre}</span>
+                        <span class="text-xs font-bold text-gray-800 truncate leading-tight">${escHtml(eq.nombre)}</span>
                         <span class="text-[10px] text-gray-500 truncate mt-0.5">${eq.equipoFavorito} (${eq.nombreCompeticion})</span>
                     </div>
                 `;
@@ -1659,7 +1680,7 @@
                         lat: data.features[0].geometry.coordinates[1]
                     };
                 }
-            } catch (e) {}
+            } catch (e) { regErr(e); }
             return null;
         }
 
@@ -1726,7 +1747,7 @@
         // (tiempo de Ajustes) o se juega el partido. No hace falta abrir el equipo.
         function escHtml(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
         function leerJSON(clave) { try { const v = JSON.parse(localStorage.getItem(clave)); return (v && typeof v === 'object' && !Array.isArray(v)) ? v : {}; } catch { return {}; } }
-        function escribirJSON(clave, valor) { try { localStorage.setItem(clave, JSON.stringify(valor)); } catch {} }
+        function escribirJSON(clave, valor) { try { localStorage.setItem(clave, JSON.stringify(valor)); } catch (_e) { regErr(_e); } }
         function esPartidoFavorito(eq, p) { return p.EquipoLocal === eq.equipoFavorito || p.EquipoVisitante === eq.equipoFavorito; }
         // Identifica un partido aunque cambie de jornada (ECM tiene Id; Canal se identifica por el cruce de equipos)
         function claveCambio(p) { return p.Id ? `id${p.Id}` : `${p.EquipoLocal}_${p.EquipoVisitante}`; }
@@ -1751,7 +1772,7 @@
             if (!Array.isArray(partidos) || partidos.length === 0) return;
             const claveSnap = `snapshot_v4_${eq.id}`;
             let hayBase = false;
-            try { hayBase = localStorage.getItem(claveSnap) !== null; } catch {}
+            try { hayBase = localStorage.getItem(claveSnap) !== null; } catch (_e) { regErr(_e); }
             const snap = leerJSON(claveSnap);
             const nuevo = {};
             const avisos = avisosActivos(ahora);
@@ -1889,7 +1910,7 @@
                 const l = JSON.parse(localStorage.getItem('push_log') || '[]');
                 l.push(new Date().toTimeString().slice(0, 8) + ' ' + msg);
                 localStorage.setItem('push_log', JSON.stringify(l.slice(-25)));
-            } catch (e) {}
+            } catch (e) { regErr(e); }
         }
         function conTimeout(promesa, ms, nombre) {
             return Promise.race([promesa, new Promise((_, rej) => setTimeout(() => rej(new Error('tiempo agotado: ' + nombre)), ms))]);
@@ -2026,7 +2047,7 @@
             try { const r = await conTimeout(fetch(PUSH_API + '/push/sub', { method: 'OPTIONS' }), 8000, 'servidor'); L.push('Servidor de avisos: responde (' + r.status + ')'); }
             catch (e) { L.push('Servidor de avisos: NO responde (' + (e.message || e) + ')'); }
             L.push('— Eventos —');
-            try { L.push(...JSON.parse(localStorage.getItem('push_log') || '[]')); } catch (e) {}
+            try { L.push(...JSON.parse(localStorage.getItem('push_log') || '[]')); } catch (e) { regErr(e); }
             return L.join('\n');
         }
         async function mostrarDiagnosticoPush() {
@@ -2065,7 +2086,7 @@
             ofrecerPush();
         }
         function posponerPush() {
-            try { localStorage.setItem('push_ofrecer_hasta', String(Date.now() + 7 * 24 * 3600 * 1000)); } catch (e) {}
+            try { localStorage.setItem('push_ofrecer_hasta', String(Date.now() + 7 * 24 * 3600 * 1000)); } catch (e) { regErr(e); }
             document.getElementById('banner-push').classList.add('hide');
         }
         window.addEventListener('load', () => setTimeout(() => { logPush('app abierta'); repararPush().then(() => syncPush(false)).then(ofrecerPush); }, 3000));
@@ -2078,7 +2099,7 @@
                 try {
                     const pin = localStorage.getItem('admin_pin');
                     if (pin && typeof u === 'string' && u.startsWith('/api/')) { o = Object.assign({}, o); o.headers = Object.assign({}, o.headers || {}, { 'X-Admin-Pin': pin }); }
-                } catch (e) {}
+                } catch (e) { regErr(e); }
                 return f.call(this, u, o);
             };
         })();
@@ -2103,7 +2124,7 @@
             document.getElementById('toggle-ruta').checked = userSettings.showRoute === true;
             document.getElementById('select-transporte-fuera').value = userSettings.transportModeAway || 'driving';
             document.getElementById('select-transporte-casa').value = userSettings.transportModeHome || 'foot';
-            try { document.getElementById('select-tema').value = localStorage.getItem('tema') || 'auto'; } catch (e) {}
+            try { document.getElementById('select-tema').value = localStorage.getItem('tema') || 'auto'; } catch (e) { regErr(e); }
             estadoPush();
             document.getElementById('toggle-avisos').checked = userSettings.showChangeAlerts !== false;
             document.getElementById('input-tiempo-aviso').value = userSettings.alertDurationMinutes || 60;
@@ -2248,7 +2269,7 @@
                                 ${eq.oculto ? '<i class="fas fa-eye-slash" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:22px;color:#374151;filter:none"></i>' : ''}
                             </div>
                             <div class="flex flex-col min-w-0">
-                                <h3 class="font-black text-xl leading-tight truncate uppercase">${eq.nombre}</h3>
+                                <h3 class="font-black text-xl leading-tight truncate uppercase">${escHtml(eq.nombre)}</h3>
                                 <p class="text-xs font-bold text-white/90 uppercase tracking-wider mt-0.5">${deporteNombre}</p>
                                 <p class="text-[11px] font-medium text-white/70 truncate mt-0.5">${categoriaNombre}</p>
                             </div>
@@ -2264,6 +2285,7 @@
         }
 
         document.addEventListener('DOMContentLoaded', () => {
+            limpiarCachesHuerfanas();
             aplicarModoAdminDeporte();
             actualizarEtiquetaDesplegableAgenda();
             cargarAgendaFamiliar();
@@ -2680,7 +2702,7 @@
                                 partidosCache.push({ ...p, Cambio: false, _equipoRef: eq, _clasifRef: clasif, _fromCache: true });
                             }
                         });
-                    } catch {}
+                    } catch (_e) { regErr(_e); }
                 });
                 if (partidosCache.length) {
                     renderAgendaDesdeDatos(partidosCache, { showingFromCache: true });
@@ -2711,7 +2733,7 @@
                             if (Array.isArray(clasif) && clasif.length > 0) {
                                 localStorage.setItem(`cache_clas_${eq.id}`, JSON.stringify(clasif));
                             }
-                        } catch (netErr) {}
+                        } catch (netErr) { regErr(netErr); }
                     }
 
                     if (!Array.isArray(partidos)) {
@@ -2783,7 +2805,7 @@
             catch {
                 const ta = document.createElement('textarea'); ta.value = texto; ta.style.position = 'fixed'; ta.style.opacity = '0';
                 document.body.appendChild(ta); ta.select();
-                let ok = false; try { ok = document.execCommand('copy'); } catch {}
+                let ok = false; try { ok = document.execCommand('copy'); } catch (_e) { regErr(_e); }
                 ta.remove();
                 if (!ok) { mostrarToast('No se pudo copiar'); return; }
             }
@@ -2852,7 +2874,7 @@
             if (!coords || !Number.isFinite(Number(coords.lat)) || !Number.isFinite(Number(coords.lon))) return null;
             const resultado = { lat: Number(coords.lat), lon: Number(coords.lon) };
             cacheGeo[dir] = resultado;
-            try { localStorage.setItem('cache_geo', JSON.stringify(cacheGeo)); } catch {}
+            try { localStorage.setItem('cache_geo', JSON.stringify(cacheGeo)); } catch (_e) { regErr(_e); }
             return resultado;
         }
 
@@ -2880,7 +2902,7 @@
                 const ini = horas.find(x => x.ini);
                 if (!ini || ini.c === undefined || ini.c === null) return null;
                 const d = { horas, ts: Date.now() };
-                cacheClima[clave] = d; try { localStorage.setItem('cache_clima', JSON.stringify(cacheClima)); } catch {}
+                cacheClima[clave] = d; try { localStorage.setItem('cache_clima', JSON.stringify(cacheClima)); } catch (_e) { regErr(_e); }
                 return d;
             } catch { return previo && typeof previo === 'object' ? previo : null; }
         }
@@ -2953,7 +2975,7 @@
         function htmlCaraACara(p, eq) {
             try {
                 let cache = null;
-                try { cache = JSON.parse(localStorage.getItem(`cache_res_${eq.id}`) || 'null'); } catch (e) {}
+                try { cache = JSON.parse(localStorage.getItem(`cache_res_${eq.id}`) || 'null'); } catch (e) { regErr(e); }
                 if (!Array.isArray(cache)) return '';
                 const a = p.EquipoLocal, c = p.EquipoVisitante;
                 const jug = r => /disputado|jugado|finalizado/i.test(r.EstadoPartido || '') || r.ResultadoEquipoLocal > 0 || r.ResultadoEquipoVisitante > 0;
@@ -2969,7 +2991,7 @@
         function htmlPrevisionPartido(p, eq) {
             try {
                 let cache = null;
-                try { cache = JSON.parse(localStorage.getItem(`cache_res_${eq.id}`) || 'null'); } catch (e) {}
+                try { cache = JSON.parse(localStorage.getItem(`cache_res_${eq.id}`) || 'null'); } catch (e) { regErr(e); }
                 if (!Array.isArray(cache)) return '';
                 const { elo, pj, total } = eloGrupo(cache);
                 const a = p.EquipoLocal, c = p.EquipoVisitante;
@@ -3174,7 +3196,7 @@
             if (!Number.isFinite(seg)) {
                 const res = await fetchWithTimeout(`https://router.project-osrm.org/route/v1/driving/${userSettings.homeLon},${userSettings.homeLat};${lon},${lat}?overview=false`);
                 const j = await res.json();
-                if (j.routes && j.routes.length > 0) { seg = j.routes[0].duration; cacheRuta[clave] = seg; try { localStorage.setItem('cache_ruta', JSON.stringify(cacheRuta)); } catch {} }
+                if (j.routes && j.routes.length > 0) { seg = j.routes[0].duration; cacheRuta[clave] = seg; try { localStorage.setItem('cache_ruta', JSON.stringify(cacheRuta)); } catch (_e) { regErr(_e); } }
             }
             return Number.isFinite(seg) ? Math.ceil(seg / 60) : null;
         }
@@ -3317,7 +3339,7 @@
                                     lat = coords.lat;
                                     lon = coords.lon;
                                     cacheGeo[dirCompleta] = { lat, lon };
-                                    try { localStorage.setItem('cache_geo', JSON.stringify(cacheGeo)); } catch {}
+                                    try { localStorage.setItem('cache_geo', JSON.stringify(cacheGeo)); } catch (_e) { regErr(_e); }
                                 }
                             }
                         }
@@ -3346,7 +3368,7 @@
                                     };
                                     if (datos.c !== undefined && datos.c !== null) {
                                         cacheClima[cacheKeyClima] = datos;
-                                        try { localStorage.setItem('cache_clima', JSON.stringify(cacheClima)); } catch {}
+                                        try { localStorage.setItem('cache_clima', JSON.stringify(cacheClima)); } catch (_e) { regErr(_e); }
                                         pintarClima(i, p, datos);
                                     }
                                 } catch(e) {
@@ -3390,7 +3412,7 @@
                                                 if (routeData.routes && routeData.routes.length > 0) {
                                                     durationSec = routeData.routes[0].duration;
                                                     cacheRuta[routeKey] = durationSec;
-                                                    try { localStorage.setItem('cache_ruta', JSON.stringify(cacheRuta)); } catch {}
+                                                    try { localStorage.setItem('cache_ruta', JSON.stringify(cacheRuta)); } catch (_e) { regErr(_e); }
                                                 }
                                             }
                                         }
@@ -3591,7 +3613,7 @@
             const eq = equipos[index]; if (!eq) return;
             eq.oculto = !eq.oculto;
             localStorage.setItem('equipos_liga', JSON.stringify(equipos));
-            try { syncPush(true); } catch (e) {}
+            try { syncPush(true); } catch (e) { regErr(e); }
             renderizarMenuLateral();
             const c = document.getElementById('lista-agenda'); if (c) c.dataset.rendered = 'false';
             cargarAgendaFamiliar();
@@ -3609,6 +3631,19 @@
             cargarAgendaFamiliar(); 
         }
 
+        /* Borra las copias guardadas (resultados, calendario, clasificación, avisos) de equipos que ya no existen.
+           Cada equipo ocupa ~200-400 KB en el almacenamiento del móvil (límite ~5 MB): sin esta limpieza se acumulaban al borrar equipos. */
+        function limpiarCachesHuerfanas() {
+            try {
+                const ids = new Set(equipos.map(e => String(e.id)));
+                Object.keys(localStorage).forEach(k => {
+                    const m = k.match(/^(?:cache_cal_|cache_res_|cache_clas_|snapshot_v3_|snapshot_v4_)(.+)$/);
+                    if (m && !ids.has(m[1])) localStorage.removeItem(k);
+                });
+                Object.keys(cacheProximoPartido || {}).forEach(id => { if (!ids.has(String(id))) delete cacheProximoPartido[id]; });
+            } catch (e) { regErr(e); }
+        }
+
         function borrarEquipo(index) { 
             confirmar('¿Borrar este equipo?').then(ok => { if (!ok) return; 
                 const eqId = equipos[index].id; 
@@ -3616,6 +3651,7 @@
                 localStorage.setItem('cache_proximo_partido', JSON.stringify(cacheProximoPartido)); 
                 equipos.splice(index, 1); 
                 localStorage.setItem('equipos_liga', JSON.stringify(equipos)); 
+                limpiarCachesHuerfanas();
                 syncPush(false);
                 renderizarMenuLateral(); 
                 cargarAgendaFamiliar();
@@ -3628,7 +3664,7 @@
             try {
                 const data = await (await fetchWithTimeout(`/api/competiciones/${idDeporte}`)).json();
                 select.innerHTML = '<option value="">Selecciona...</option>';
-                if(Array.isArray(data)) data.forEach(comp => select.innerHTML += `<option value="${comp.Id}" data-cat="${comp.IdCategoria}">${comp.Nombre}</option>`);
+                if(Array.isArray(data)) data.forEach(comp => select.innerHTML += `<option value="${escHtml(comp.Id)}" data-cat="${escHtml(comp.IdCategoria)}">${escHtml(comp.Nombre)}</option>`);
             } catch (e) { select.innerHTML = '<option value="">Error</option>'; }
         }
 
@@ -3688,7 +3724,7 @@
             try {
                 const data = await (await fetchWithTimeout(`/api/grupos/${idCat}/${idComp}`)).json();
                 selectGrupo.innerHTML = '<option value="">Selecciona grupo...</option>';
-                if(Array.isArray(data)) data.forEach(g => selectGrupo.innerHTML += `<option value="${g.Id}">${g.Nombre}</option>`);
+                if(Array.isArray(data)) data.forEach(g => selectGrupo.innerHTML += `<option value="${escHtml(g.Id)}">${escHtml(g.Nombre)}</option>`);
             } catch (e) { selectGrupo.innerHTML = '<option value="">Error</option>'; }
         }
 
@@ -3734,7 +3770,7 @@
                     const div = document.createElement('div');
                     div.className = 'team-select-card';
                     div.onclick = () => seleccionarEquipoVisual(div, eq);
-                    div.innerHTML = `<img src="${eq.escudo || '/static/logo.png'}" onerror="this.src='/static/logo.png'"><span>${acortarNombre(eq.nombre)}</span>`;
+                    div.innerHTML = `<img src="${escHtml(eq.escudo || '/static/logo.png')}" onerror="this.src='/static/logo.png'"><span>${escHtml(acortarNombre(eq.nombre))}</span>`;
                     grid.appendChild(div);
                 });
             } catch (e) { grid.innerHTML = '<p class="col-span-3 text-center text-red-500 text-xs">Error al cargar equipos</p>'; }
@@ -3839,7 +3875,7 @@
                 try { localStorage.setItem('equipos_liga', JSON.stringify(equipos)); }
                 catch (e2) { avisar('No se pudo guardar: el almacenamiento del navegador está lleno. Prueba con una foto más pequeña.'); return; }
             }
-            try { localStorage.setItem('cache_proximo_partido', JSON.stringify(cacheProximoPartido)); } catch {}
+            try { localStorage.setItem('cache_proximo_partido', JSON.stringify(cacheProximoPartido)); } catch (_e) { regErr(_e); }
             editandoEquipoId = null; 
             vibrar(50);
             if (idDep === "5") {   // Fútbol 7 RFFM: se apunta el grupo para que el servidor lo descargue
