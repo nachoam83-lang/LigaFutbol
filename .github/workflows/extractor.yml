@@ -5,6 +5,11 @@ on:
     # Red de seguridad: el disparo principal lo hace el Cron Trigger de Cloudflare (más puntual que el cron de GitHub).
     - cron: '23 */6 * * *'
   workflow_dispatch: # <--- BOTÓN PARA LANZARLO A MANO
+    inputs:
+      forzar:
+        description: 'Forzar: aceptar los datos aunque pierdan mucho respecto a los anteriores (p. ej. nueva temporada)'
+        type: boolean
+        default: false
 
 jobs:
   extraer:
@@ -15,10 +20,11 @@ jobs:
       cancel-in-progress: false
     permissions:
       contents: write # Permiso para hacer push
+      issues: write   # Para abrir/cerrar el aviso de fallo
 
     steps:
       - name: Descargar el repositorio
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
         with:
           fetch-depth: 0 # Necesario para Git
 
@@ -38,9 +44,11 @@ jobs:
           ECM_PROXY: ${{ secrets.ECM_PROXY }}   # opcional: proxy con IP española solo para ECM
           ECM_WORKER: ${{ secrets.ECM_WORKER }}        # opcional: Worker de Cloudflare con IP española
           ECM_WORKER_KEY: ${{ secrets.ECM_WORKER_KEY }}
+          FORZAR: ${{ inputs.forzar && '1' || '' }}
         run: ~/venv-liga/bin/python extractor.py
 
       - name: Enviar avisos push (si algo cambió en tus equipos)
+        if: always()
         continue-on-error: true   # un fallo de avisos nunca debe romper la extracción
         env:
           PYTHONUNBUFFERED: "1"
@@ -50,10 +58,36 @@ jobs:
         run: ~/venv-liga/bin/python notificar_push.py "$RUNNER_TEMP/old"
 
       - name: Guardar cambios en GitHub
+        if: always()
         run: |
           git config --local user.email "bot@ligafutbol.com"
           git config --local user.name "LigaFutbol Bot"
-          git add .
-          git diff --quiet && git diff --staged --quiet || git commit -m "🤖 Actualización automática por GitHub Actions"
-          git pull --rebase --autostash origin main || true
-          git push
+          git add 'datos_liga*.json' 'datos_canal*.json' metadata_escudos.json static/
+          git diff --staged --quiet || git commit -m "🤖 Actualización automática por GitHub Actions"
+          for i in 1 2 3; do
+            git pull --rebase --autostash origin main && git push && exit 0
+            git rebase --abort 2>/dev/null || true
+            sleep $((i * 5))
+          done
+          echo "::error::No se pudo subir a GitHub tras 3 intentos"
+          exit 1
+      - name: Avisar si falla (abre un aviso en GitHub Issues)
+        if: failure()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          t="⚠️ Falló: ${{ github.workflow }}"
+          n=$(gh issue list --state open --search "$t in:title" --json number --jq '.[0].number')
+          msg="Ejecución fallida: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          if [ -n "$n" ]; then gh issue comment "$n" --body "$msg"; else gh issue create --title "$t" --body "$msg"; fi
+      - name: Cerrar el aviso si ya funciona
+        if: success()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          t="⚠️ Falló: ${{ github.workflow }}"
+          for n in $(gh issue list --state open --search "$t in:title" --json number --jq '.[].number'); do
+            gh issue close "$n" --comment "Recuperado en la ejecución $GITHUB_RUN_ID"
+          done

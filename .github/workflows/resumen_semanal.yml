@@ -9,7 +9,7 @@ jobs:
   resumen:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v4
       - name: Enviar resumen de la semana
         env:
           PYTHONUNBUFFERED: "1"

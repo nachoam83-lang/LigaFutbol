@@ -2,9 +2,11 @@ from datetime import datetime
 import os
 import shutil
 import subprocess
+import sys
 from zoneinfo import ZoneInfo
 import urllib3
 from extractor_canal import extraer_canal
+from extractor_control import verificar
 from extractor_ecm import SESSION, extraer_ecm
 
 urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
@@ -191,11 +193,20 @@ def ejecutar_todo() -> None:
     except Exception as e:
         print(f"❌ Error crítico en Canal: {e}")
 
+    # Control de calidad: si un archivo sale vacío o pierde gran parte de los datos, se restaura el anterior (no se sube ni se copia a backup)
+    rechazados = 0
+    for archivo, tipo in (("datos_liga.json", "liga"), ("datos_canal.json", "canal")):
+        if os.path.exists(archivo):
+            rechazados += verificar(archivo, tipo)
+
     # Prueba con 14:00; cuando compruebes que funciona, cámbialo a 19
     actualizar_backups_diarios(hora_minima=19)
 
     # Sube los JSON, los backups y static/ a GitHub
     subir_cambios_git()
+
+    if rechazados:
+        sys.exit(1)   # el workflow queda en rojo y avisa (se conserva la versión anterior de los datos)
 
 
 if __name__ == "__main__":

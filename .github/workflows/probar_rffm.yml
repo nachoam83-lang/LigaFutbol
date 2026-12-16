@@ -9,7 +9,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v4
       - name: Leer la web de la RFFM (pocas peticiones, con pausas)
         run: |
           python3 -m venv ~/v && ~/v/bin/pip install -q requests

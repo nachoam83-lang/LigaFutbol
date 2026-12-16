@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: '23 */3 * * *'   # cada 3 horas; pocas lecturas a futbolasturiano.es
   workflow_dispatch:         # botón para lanzarlo a mano
+    inputs:
+      forzar:
+        description: 'Forzar: aceptar los datos aunque pierdan mucho respecto a los anteriores (p. ej. nueva temporada)'
+        type: boolean
+        default: false
 
 jobs:
   extraer:
@@ -13,8 +18,9 @@ jobs:
       cancel-in-progress: false
     permissions:
       contents: write
+      issues: write
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v4
       - name: Instalar dependencias
         run: |
           python3 -m venv ~/v && ~/v/bin/pip install -q requests pywebpush pillow
@@ -28,6 +34,12 @@ jobs:
           ECM_WORKER: ${{ secrets.ECM_WORKER }}
           ECM_WORKER_KEY: ${{ secrets.ECM_WORKER_KEY }}
         run: ~/v/bin/python extractor_asturias.py
+      - name: Comprobar los datos y renovar el backup (semanal, el archivo pesa 3 MB)
+        env:
+          FORZAR: ${{ inputs.forzar && '1' || '' }}
+        run: |
+          ~/v/bin/python extractor_control.py verificar datos_asturias.json asturias
+          ~/v/bin/python extractor_control.py backup datos_asturias.json datos_asturias_backup.json asturias 7
       - name: Enviar avisos push (si algo cambió)
         continue-on-error: true
         env:
@@ -40,7 +52,32 @@ jobs:
         run: |
           git config --local user.email "bot@ligafutbol.com"
           git config --local user.name "LigaFutbol Bot"
-          git add datos_asturias.json datos_asturias_escudos.json datos_asturias_campos.json static/escudos/ast
+          git add datos_asturias.json datos_asturias_backup.json datos_asturias_escudos.json datos_asturias_campos.json static/escudos/ast
           git diff --staged --quiet || git commit -m "🤖 Datos Asturias"
-          git pull --rebase --autostash origin main || true
-          git push
+          for i in 1 2 3; do
+            git pull --rebase --autostash origin main && git push && exit 0
+            git rebase --abort 2>/dev/null || true
+            sleep $((i * 5))
+          done
+          echo "::error::No se pudo subir a GitHub tras 3 intentos"
+          exit 1
+      - name: Avisar si falla (abre un aviso en GitHub Issues)
+        if: failure()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          t="⚠️ Falló: ${{ github.workflow }}"
+          n=$(gh issue list --state open --search "$t in:title" --json number --jq '.[0].number')
+          msg="Ejecución fallida: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          if [ -n "$n" ]; then gh issue comment "$n" --body "$msg"; else gh issue create --title "$t" --body "$msg"; fi
+      - name: Cerrar el aviso si ya funciona
+        if: success()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          t="⚠️ Falló: ${{ github.workflow }}"
+          for n in $(gh issue list --state open --search "$t in:title" --json number --jq '.[].number'); do
+            gh issue close "$n" --comment "Recuperado en la ejecución $GITHUB_RUN_ID"
+          done
