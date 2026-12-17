@@ -368,7 +368,7 @@ html[data-diseno="b"][data-theme] .mc-hijo { border-radius: 999px 12px 12px 999p
 html[data-diseno="b"][data-theme] .mc-ico, html[data-diseno="b"][data-theme] .mc-lugar, html[data-diseno="b"][data-theme] .mc-btn { border-radius: 12px !important; }
 html[data-diseno="b"][data-theme] .mc-modo { width: 36px; height: 36px; border-radius: 12px !important; }
 html[data-diseno="b"][data-theme] .ag-chip { border-radius: 999px 12px 12px 999px !important; }
-html[data-diseno="b"][data-theme] .ag-chip.todos, html[data-diseno="b"][data-theme] .ag-chip.ag-chip-deporte, html[data-diseno="b"][data-theme] .ag-chip.solo-texto { border-radius: 12px !important; }
+html[data-diseno="b"][data-theme] .ag-chip.todos, html[data-diseno="b"][data-theme] .ag-chip.ag-chip-deporte, html[data-diseno="b"][data-theme] .ag-chip.ag-dep, html[data-diseno="b"][data-theme] .ag-chip.solo-texto { border-radius: 12px !important; }
 
 /* ===== botón de filtro (Todos / Mi equipo): ancho fijo para que no salte ===== */
 html[data-diseno="b"][data-theme] #btn-filtro-cal, html[data-diseno="b"][data-theme] #btn-filtro-res { min-width: 10rem; box-sizing: border-box; }
