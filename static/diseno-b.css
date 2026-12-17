@@ -364,10 +364,10 @@ html[data-diseno="b"][data-theme] .gi-target { --ic: url("data:image/svg+xml,%3C
 html[data-diseno="b"][data-theme] .gi-chev { --ic: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='%23000'%20stroke-width='1.8'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='M6%209l6%206%206-6'/%3E%3C/svg%3E"); }
 
 /* ===== esquinas iguales (12px) en etiqueta del niño, iconos y botones; chips de deporte simétricos ===== */
-html[data-diseno="b"][data-theme] .mc-hijo { border-radius: 999px 12px 12px 999px !important; }
+html[data-diseno="b"][data-theme] .mc-hijo { border-radius: 18px 12px 12px 18px !important; }
 html[data-diseno="b"][data-theme] .mc-ico, html[data-diseno="b"][data-theme] .mc-lugar, html[data-diseno="b"][data-theme] .mc-btn { border-radius: 12px !important; }
 html[data-diseno="b"][data-theme] .mc-modo { width: 36px; height: 36px; border-radius: 12px !important; }
-html[data-diseno="b"][data-theme] .ag-chip { border-radius: 999px 12px 12px 999px !important; }
+html[data-diseno="b"][data-theme] .ag-chip { border-radius: 21px 12px 12px 21px !important; }
 html[data-diseno="b"][data-theme] .ag-chip.todos, html[data-diseno="b"][data-theme] .ag-chip.ag-chip-deporte, html[data-diseno="b"][data-theme] .ag-chip.ag-dep, html[data-diseno="b"][data-theme] .ag-chip.solo-texto { border-radius: 12px !important; }
 
 /* ===== botón de filtro (Todos / Mi equipo): ancho fijo para que no salte ===== */
