@@ -314,11 +314,24 @@ PROFESIONALES = {s for s in list(MUNICIPIO)[:23]} | {"cd-lugo", "ud-logrones", "
     "sd-ponferradina", "racing-club-de-ferrol", "barakaldo-cf", "cultural-leonesa", "zamora-cf", "cp-cacereno", "unionistas-de-salamanca-cf"}
 
 
+# Localidad de campos de Asturias confirmada en vivirasturias.com (docs/asturias_busqueda_internet.csv). Se usa si el equipo no tiene MUNICIPIO propio.
+LOCALIDAD_CAMPO = {
+    "Mareo": "Leorio, Gijón", "El Sotón": "La Pola, Lena", "Municipal de Nava": "Nava", "Les Caleyes": "Villaviciosa", "Hermanos Antuña": "Mieres",
+    "Covadonga": "Gijón", "Colegio Inmaculada": "Gijón", "Alejandro Ortea": "Noreña", "El Candín": "Tuilla, Langreo", "El Florán": "Samartín, San Martín del Rey Aurelio",
+    "Hermanos Llana": "Oviedo", "Fumea – Lolo Rodríguez": "Olloniego, Oviedo", "Municipal de Arriondas": "Les Arriondes, Parres", "El Naranco": "Lillo, Oviedo",
+    "Llaviada": "Boal", "El campón": "Puerto de Vega, Navia", "El Pardo": "Navia", "Coaña": "Coaña", "El Este": "El Franco", "El Zaguán": "Salas",
+    "El Soutón": "Vegadeo", "A Xungueira": "Tapia de Casariego", "Nuevo Ranón": "La Espina, Salas", "Alfredo Gómez": "Caborana, Aller", "Balbín": "Luanco, Gozón",
+    "La Brañona": "Panes, Peñamellera Baja", "La Cueva": "Infiesto, Piloña", "La Peña": "Colombres, Ribadedeva", "Oreyana": "Ribadesella",
+    "Nuevo Santa Cruz": "Cangas de Onís", "San José": "Llanes", "Santianes": "Colunga",
+}
+
 def aplicar_campo(p, campos, zona):
     slug = p.get("SlugLocal")
     c = (campos.get(slug) or {}).get("e", "")
     muni = MUNICIPIO.get(slug)
     zona = (muni if muni and "Andorra" in muni else f"{muni}, España") if muni else zona
+    if not muni and c in LOCALIDAD_CAMPO:
+        zona = f"{LOCALIDAD_CAMPO[c]}, Asturias, España"
     d = c
     if c and slug in PROFESIONALES and not re.search(r"estadio|stadium|ciudad|campo|complejo|instalaciones|municipal", c, re.I):
         d = "Estadio " + c
