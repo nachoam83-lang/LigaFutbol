@@ -747,6 +747,8 @@ _DIRECCIONES_CAMPO_RFFM = {
     # Direcciones oficiales (Comunidad de Madrid / BOCM): sin ellas Google busca el nombre suelto y cae en otro sitio.
     "COLEGIO NUESTRA SEÑORA DEL BUEN CONSEJO": "Colegio Nuestra Señora del Buen Consejo, Calle Ábalos 5, 28043",
     "COLEGIO VALDELUZ": "Colegio Valdeluz, Calle de Fermín Caballero 53, 28034",
+    # Nombre oficial de la instalación (dato facilitado por el usuario; no hay calle publicada): Instalación Deportiva Municipal de El Pardo.
+    "EL PARDO, MINGORRUBIO": "IDM Campo de fútbol Mingorrubio, El Pardo",
 }
 
 def _campo_rffm(nombre):
