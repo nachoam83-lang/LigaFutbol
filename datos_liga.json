@@ -72527,8 +72527,8 @@
             "URLEscudoEquipoVisitante": "/documentos/wallimages/imagepath/Emblema_0004.jpg",
             "IdInstitucionVisitante": 4,
             "FechaHora": "2026-12-11T19:45:00",
-            "ResultadoEquipoLocal": 4,
-            "ResultadoEquipoVisitante": 5,
+            "ResultadoEquipoLocal": 0,
+            "ResultadoEquipoVisitante": 10,
             "IdEquipoGanador": 31,
             "ResultadoParcial1": "",
             "ResultadoParcial2": "",
@@ -74081,9 +74081,9 @@
             "URLEscudoEquipoVisitante": "/Documentos/Instituciones/144/Emblema_0144_LA IN.PNG",
             "IdInstitucionVisitante": 144,
             "FechaHora": "2026-12-12T09:00:00",
-            "ResultadoEquipoLocal": 4,
-            "ResultadoEquipoVisitante": 3,
-            "IdEquipoGanador": 197,
+            "ResultadoEquipoLocal": 0,
+            "ResultadoEquipoVisitante": 10,
+            "IdEquipoGanador": 156,
             "ResultadoParcial1": "",
             "ResultadoParcial2": "",
             "ResultadoParcial3": "",
@@ -354763,8 +354763,8 @@
         "URLEscudoEquipoVisitante": "/static/escudos/Emblema_0004.jpg",
         "IdInstitucionVisitante": 4,
         "FechaHora": "2026-12-11T19:45:00",
-        "ResultadoEquipoLocal": 4,
-        "ResultadoEquipoVisitante": 5,
+        "ResultadoEquipoLocal": 0,
+        "ResultadoEquipoVisitante": 10,
         "IdEquipoGanador": 31,
         "ResultadoParcial1": "",
         "ResultadoParcial2": "",
@@ -359010,9 +359010,9 @@
         "URLEscudoEquipoVisitante": "/static/escudos/Emblema_0144_LA IN.PNG",
         "IdInstitucionVisitante": 144,
         "FechaHora": "2026-12-12T09:00:00",
-        "ResultadoEquipoLocal": 4,
-        "ResultadoEquipoVisitante": 3,
-        "IdEquipoGanador": 197,
+        "ResultadoEquipoLocal": 0,
+        "ResultadoEquipoVisitante": 10,
+        "IdEquipoGanador": 156,
         "ResultadoParcial1": "",
         "ResultadoParcial2": "",
         "ResultadoParcial3": "",
@@ -453041,8 +453041,8 @@
         "IdCategoria": 403,
         "IdJornada": 3011,
         "IdGrupo": 217,
-        "IdEstadoPartido": 10,
-        "EstadoPartido": "Disputado con Incidencias",
+        "IdEstadoPartido": 11,
+        "EstadoPartido": "Disputado sin Incidencias",
         "IdCampo": 170,
         "Campo": "AVENIDA DE SAN LUIS, 29 - CAMPO VOLEIBOL - EXTERIOR",
         "CampoJuego": {
@@ -453069,12 +453069,12 @@
         "URLEscudoEquipoVisitante": "/static/escudos/Emblema_0010.jpg",
         "IdInstitucionVisitante": 10,
         "FechaHora": "2026-12-16T19:00:00",
-        "ResultadoEquipoLocal": null,
-        "ResultadoEquipoVisitante": null,
-        "IdEquipoGanador": 0,
-        "ResultadoParcial1": "",
-        "ResultadoParcial2": "",
-        "ResultadoParcial3": "",
+        "ResultadoEquipoLocal": 2,
+        "ResultadoEquipoVisitante": 1,
+        "IdEquipoGanador": 1166,
+        "ResultadoParcial1": "25 - 21",
+        "ResultadoParcial2": "24 - 26",
+        "ResultadoParcial3": "25 - 20",
         "ResultadoParcial4": "",
         "ResultadoParcial5": "",
         "FechaJornada": "2026-11-28T00:00:00",
@@ -482056,8 +482056,8 @@
         "IdCategoria": 406,
         "IdJornada": 3074,
         "IdGrupo": 224,
-        "IdEstadoPartido": 10,
-        "EstadoPartido": "Disputado con Incidencias",
+        "IdEstadoPartido": 11,
+        "EstadoPartido": "Disputado sin Incidencias",
         "IdCampo": 170,
         "Campo": "AVENIDA DE SAN LUIS, 29 - CAMPO VOLEIBOL - EXTERIOR",
         "CampoJuego": {
@@ -482084,11 +482084,11 @@
         "URLEscudoEquipoVisitante": "/static/escudos/Emblema_0055_VIRGE.PNG",
         "IdInstitucionVisitante": 55,
         "FechaHora": "2026-12-16T17:30:00",
-        "ResultadoEquipoLocal": null,
-        "ResultadoEquipoVisitante": null,
-        "IdEquipoGanador": 0,
-        "ResultadoParcial1": "",
-        "ResultadoParcial2": "",
+        "ResultadoEquipoLocal": 0,
+        "ResultadoEquipoVisitante": 2,
+        "IdEquipoGanador": 756,
+        "ResultadoParcial1": "25 - 27",
+        "ResultadoParcial2": "21 - 25",
         "ResultadoParcial3": "",
         "ResultadoParcial4": "",
         "ResultadoParcial5": "",
@@ -544227,8 +544227,8 @@
         "URLEscudo": "/static/escudos/Emblema_0004.jpg",
         "Puntos": 6,
         "Jugados": 3,
-        "GF": 27,
-        "GC": 6,
+        "GF": 32,
+        "GC": 2,
         "Posicion": 1
       },
       {
@@ -544299,8 +544299,8 @@
         "URLEscudo": "/static/escudos/Emblema_0029.jpg",
         "Puntos": 0,
         "Jugados": 4,
-        "GF": 4,
-        "GC": 35,
+        "GF": 0,
+        "GC": 40,
         "Posicion": 9
       }
     ],
@@ -544342,13 +544342,22 @@
         "Posicion": 4
       },
       {
+        "NombreEquipo": "LA INMACULADA ESCOLAPIAS PUERTA DE HIERRO",
+        "URLEscudo": "/static/escudos/Emblema_0144_LA IN.PNG",
+        "Puntos": 2,
+        "Jugados": 3,
+        "GF": 16,
+        "GC": 22,
+        "Posicion": 5
+      },
+      {
         "NombreEquipo": "SAGRADOS CORAZONES \"A\"",
         "URLEscudo": "/static/escudos/Emblema_0053.jpg",
         "Puntos": 2,
         "Jugados": 3,
         "GF": 12,
         "GC": 20,
-        "Posicion": 5
+        "Posicion": 6
       },
       {
         "NombreEquipo": "SAGRADO CORAZÓN ROSALES \"ROJO\"",
@@ -544357,7 +544366,7 @@
         "Jugados": 4,
         "GF": 13,
         "GC": 23,
-        "Posicion": 6
+        "Posicion": 7
       },
       {
         "NombreEquipo": "AMOR DE DIOS ALCORCÓN",
@@ -544366,24 +544375,15 @@
         "Jugados": 4,
         "GF": 9,
         "GC": 29,
-        "Posicion": 7
+        "Posicion": 8
       },
       {
         "NombreEquipo": "CLARET \"A\"",
         "URLEscudo": "/static/escudos/Emblema_0048.jpg",
-        "Puntos": 2,
-        "Jugados": 4,
-        "GF": 7,
-        "GC": 29,
-        "Posicion": 8
-      },
-      {
-        "NombreEquipo": "LA INMACULADA ESCOLAPIAS PUERTA DE HIERRO",
-        "URLEscudo": "/static/escudos/Emblema_0144_LA IN.PNG",
         "Puntos": 0,
-        "Jugados": 3,
-        "GF": 9,
-        "GC": 26,
+        "Jugados": 4,
+        "GF": 3,
+        "GC": 36,
         "Posicion": 9
       }
     ],
@@ -545995,21 +545995,21 @@
         "Posicion": 3
       },
       {
-        "NombreEquipo": "MIRAMADRID \"ROJO\"",
-        "URLEscudo": "/static/escudos/Emblema_0010.jpg",
-        "Puntos": 5,
-        "Jugados": 4,
-        "GF": 4,
-        "GC": 3,
-        "Posicion": 4
-      },
-      {
         "NombreEquipo": "OBISPO PERELLÓ \"A\"",
         "URLEscudo": "/static/escudos/Emblema_0026_OBISP.PNG",
         "Puntos": 4,
         "Jugados": 4,
         "GF": 5,
         "GC": 4,
+        "Posicion": 4
+      },
+      {
+        "NombreEquipo": "MIRAMADRID \"ROJO\"",
+        "URLEscudo": "/static/escudos/Emblema_0010.jpg",
+        "Puntos": 4,
+        "Jugados": 4,
+        "GF": 5,
+        "GC": 5,
         "Posicion": 5
       },
       {
@@ -546042,10 +546042,10 @@
       {
         "NombreEquipo": "CRISTO REY \"A\" - CV MADRID",
         "URLEscudo": "/static/escudos/Emblema_0092.jpg",
-        "Puntos": 1,
+        "Puntos": 2,
         "Jugados": 4,
-        "GF": 1,
-        "GC": 6,
+        "GF": 3,
+        "GC": 7,
         "Posicion": 9
       },
       {
@@ -546621,22 +546621,13 @@
         "Posicion": 2
       },
       {
-        "NombreEquipo": "CRISTO REY - CV MADRID",
-        "URLEscudo": "/static/escudos/Emblema_0092.jpg",
-        "Puntos": 5,
-        "Jugados": 4,
-        "GF": 5,
-        "GC": 2,
-        "Posicion": 3
-      },
-      {
         "NombreEquipo": "VIRGEN DE MIRASIERRA \"B\"",
         "URLEscudo": "/static/escudos/Emblema_0055_VIRGE.PNG",
-        "Puntos": 5,
+        "Puntos": 6,
         "Jugados": 4,
-        "GF": 4,
+        "GF": 6,
         "GC": 3,
-        "Posicion": 4
+        "Posicion": 3
       },
       {
         "NombreEquipo": "FEC SANTA JOAQUINA DE VEDRUNA \"C\"",
@@ -546644,6 +546635,15 @@
         "Puntos": 4,
         "Jugados": 4,
         "GF": 6,
+        "GC": 4,
+        "Posicion": 4
+      },
+      {
+        "NombreEquipo": "CRISTO REY - CV MADRID",
+        "URLEscudo": "/static/escudos/Emblema_0092.jpg",
+        "Puntos": 4,
+        "Jugados": 4,
+        "GF": 5,
         "GC": 4,
         "Posicion": 5
       },
