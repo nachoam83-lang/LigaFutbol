@@ -387,3 +387,9 @@ html[data-diseno="b"][data-theme] details.pv-ob-m > .pv-ob-c { margin: 0 0 10px;
 html[data-diseno="b"][data-theme] .pv-esc small .gi { width: 1.1em; height: 1.1em; margin-right: 4px; vertical-align: -.2em; }
 html[data-diseno="b"][data-theme] .pv-esc div:nth-child(1) small .gi { color: #2E9E64; }
 html[data-diseno="b"][data-theme] .pv-esc div:nth-child(3) small .gi { color: #D6504A; }
+
+/* ===== chips de deporte (FS/F/FA) en modo claro: sin transparencia y con icono/texto oscuros para que se lean ===== */
+html[data-diseno="b"][data-theme="light"] .ag-chip.ag-dep { opacity: 1 !important; }
+html[data-diseno="b"][data-theme="light"] .ag-chip.ag-dep i { color: #3F4A55 !important; }
+html[data-diseno="b"][data-theme="light"] .ag-chip.ag-dep span { color: #26343F !important; }
+html[data-diseno="b"][data-theme="light"] .ag-chip.ag-dep[aria-pressed="true"] i, html[data-diseno="b"][data-theme="light"] .ag-chip.ag-dep[aria-pressed="true"] span { color: #fff !important; }
