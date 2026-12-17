@@ -744,6 +744,9 @@ _RE_COD_CAMPO = re.compile(r"\s*\((?:[A-Z]{1,3})\)")
 # Campos cuyo nombre solo no basta para Google Maps (dirección oficial: Comunidad de Madrid, centros educativos).
 _DIRECCIONES_CAMPO_RFFM = {
     "COLEGIO NUESTRA SEÑORA DEL RECUERDO": "Colegio Nuestra Señora del Recuerdo, Plaza del Duque de Pastrana 5, 28036",
+    # Direcciones oficiales (Comunidad de Madrid / BOCM): sin ellas Google busca el nombre suelto y cae en otro sitio.
+    "COLEGIO NUESTRA SEÑORA DEL BUEN CONSEJO": "Colegio Nuestra Señora del Buen Consejo, Calle Ábalos 5, 28043",
+    "COLEGIO VALDELUZ": "Colegio Valdeluz, Calle de Fermín Caballero 53, 28034",
 }
 
 def _campo_rffm(nombre):

@@ -36,7 +36,7 @@ const ROOT = path.join(__dirname, '..');
   await page.evaluate(() => abrirModalInfoApp());
   await page.waitForTimeout(400);
   const titulos = await page.$$eval('#modal-info-app h4', hs => hs.map(h => h.textContent.trim()));
-  const nums = titulos.map(t => (t.match(/\s(\d+)\.\s/) || [])[1]).map(Number);
+  const nums = titulos.map(t => (t.match(/(?:^|\s)(\d+)\.\s/) || [])[1]).map(Number);
   if (titulos.length < 5 || nums.some((n, i) => n !== i + 1)) fallos.push('Guía: los puntos no están numerados 1..N en orden: ' + JSON.stringify(titulos));
   await page.evaluate(() => cerrarModalInfoApp());
   await page.evaluate(() => abrirAjustes());

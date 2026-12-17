@@ -55,7 +55,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@700;800&display=swap">
-    <link rel="stylesheet" href="/static/diseno-b.css?v=20">
+    <link rel="stylesheet" href="/static/diseno-b.css?v=21">
     <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin>
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <script src="https://cdn.tailwindcss.com"></script>
@@ -677,61 +677,61 @@
     <!-- Modal de Información / Features -->
     <div id="modal-info-app" class="fixed inset-0 bg-black/50 z-[80] hide flex items-center justify-center opacity-0 transition-opacity" onclick="cerrarModalInfoApp()">
         <div class="bg-white w-[95%] max-w-md rounded-2xl p-5 shadow-xl max-h-[85vh] overflow-y-auto" onclick="event.stopPropagation()">
-            <h3 class="text-lg font-black text-center mb-2" style="color: var(--primary-color);">ℹ️ Funcionamiento y Guía</h3>
+            <h3 class="text-lg font-black text-center mb-2" style="color: var(--primary-color);"><i class="gi gi-info" aria-hidden="true"></i>Funcionamiento y Guía</h3>
             
             <div class="space-y-3 text-sm text-gray-700 mt-3">
                 <div class="p-3 bg-gray-50 rounded-lg border border-gray-100">
-                    <h4 class="font-bold text-gray-900 mb-1 text-xs">👤 1. Alta y Gestión de Jugadores (con foto)</h4>
+                    <h4 class="font-bold text-gray-900 mb-1 text-xs"><i class="gi gi-user" aria-hidden="true"></i>1. Alta y Gestión de Jugadores (con foto)</h4>
                     <p class="text-xs text-gray-600">Da de alta nuevos jugadores con su nombre y dorsal. Además, puedes <b>subir una foto o avatar personalizado</b> desde la galería de tu dispositivo para que las fichas y alineaciones sean totalmente visuales.</p>
                 </div>
 
                 <div class="p-3 bg-gray-50 rounded-lg border border-gray-100">
-                    <h4 class="font-bold text-gray-900 mb-1 text-xs">📅 2. Agenda Inteligente y Calendario (.ics)</h4>
+                    <h4 class="font-bold text-gray-900 mb-1 text-xs"><i class="gi gi-cal" aria-hidden="true"></i>2. Agenda Inteligente y Calendario (.ics)</h4>
                     <p class="text-xs text-gray-600">Consulta partidos a un mes vista. Cada encuentro incluye un botón para descargar un archivo <b>.ics</b> que añade automáticamente el partido a tu calendario personal con avisos previos.</p>
                 </div>
 
                 <div class="p-3 bg-gray-50 rounded-lg border border-gray-100">
-                    <h4 class="font-bold text-gray-900 mb-1 text-xs">🚗 3. Tiempo de Viaje y Salida</h4>
+                    <h4 class="font-bold text-gray-900 mb-1 text-xs"><i class="gi gi-car" aria-hidden="true"></i>3. Tiempo de Viaje y Salida</h4>
                     <p class="text-xs text-gray-600">Calcula de forma orientativa el tiempo y la ruta hasta el campo o pabellón, ayudándote a saber la hora exacta en la que debes salir de casa.</p>
                 </div>
 
                 <div class="p-3 bg-gray-50 rounded-lg border border-gray-100">
-                    <h4 class="font-bold text-gray-900 mb-1 text-xs">💬 4. Enlaces a Grupos de WhatsApp</h4>
+                    <h4 class="font-bold text-gray-900 mb-1 text-xs"><i class="gi gi-chat" aria-hidden="true"></i>4. Enlaces a Grupos de WhatsApp</h4>
                     <p class="text-xs text-gray-600">Registra y consulta los enlaces de invitación a los grupos de WhatsApp. Las altas pasan por un filtro de seguridad y validación de los administradores.</p>
                 </div>
 
                 <div class="p-3 bg-gray-50 rounded-lg border border-gray-100">
-                    <h4 class="font-bold text-gray-900 mb-1 text-xs">📤 5. Compartir Datos y Partidos</h4>
+                    <h4 class="font-bold text-gray-900 mb-1 text-xs"><i class="gi gi-share" aria-hidden="true"></i>5. Compartir Datos y Partidos</h4>
                     <p class="text-xs text-gray-600">Envía los detalles de cualquier partido (horario, campo, rival) directamente por WhatsApp o correo a tus compañeros y familiares con un solo toque.</p>
                 </div>
 
                 <div class="p-3 bg-gray-50 rounded-lg border border-gray-100">
-                    <h4 class="font-bold text-gray-900 mb-1 text-xs">🏆 6. Competiciones disponibles</h4>
+                    <h4 class="font-bold text-gray-900 mb-1 text-xs"><i class="gi gi-trophy" aria-hidden="true"></i>6. Competiciones disponibles</h4>
                     <p class="text-xs text-gray-600">Puedes seguir equipos de <b>Escuelas Deportivas (ECM)</b>, <b>Escuela Canal</b> y, desde la v1.07, <b>Fútbol 7 de la RFFM</b> (Comunidad de Madrid). Para añadir uno: elige deporte, competición, grupo y equipo. Cada deporte tiene su color (verde, azul y rojo). En modo administrador aparece además <b>Fútbol Asturias</b> (1ª Asturfútbol, con clasificación, calendario y goleadores dentro de Clasificación).</p>
                 </div>
 
                 <div class="p-3 bg-gray-50 rounded-lg border border-gray-100">
-                    <h4 class="font-bold text-gray-900 mb-1 text-xs">🔴 7. Fútbol 7 (RFFM)</h4>
+                    <h4 class="font-bold text-gray-900 mb-1 text-xs"><i class="gi gi-ball" aria-hidden="true"></i>7. Fútbol 7 (RFFM)</h4>
                     <p class="text-xs text-gray-600">Muestra jornadas, resultados y clasificación (3 puntos por victoria). Los grupos que sigas se actualizan automáticamente cada pocas horas; si eres el primero en seguir un grupo, los datos pueden tardar unos minutos en aparecer. Los equipos que descansan salen como «Descansa». Sin goleadores en esta competición.</p>
                 </div>
 
                 <div class="p-3 bg-gray-50 rounded-lg border border-gray-100">
-                    <h4 class="font-bold text-gray-900 mb-1 text-xs">📊 8. Previsión estadística</h4>
+                    <h4 class="font-bold text-gray-900 mb-1 text-xs"><i class="gi gi-chart" aria-hidden="true"></i>8. Previsión estadística</h4>
                     <p class="text-xs text-gray-600">En cada equipo, la pestaña <b>Previsión</b> estima las opciones de clasificación con los partidos que quedan y permite ver «¿Qué necesito?» para alcanzar un objetivo.</p>
                 </div>
 
                 <div class="p-3 bg-gray-50 rounded-lg border border-gray-100">
-                    <h4 class="font-bold text-gray-900 mb-1 text-xs">🔔 9. Avisos y notificaciones</h4>
+                    <h4 class="font-bold text-gray-900 mb-1 text-xs"><i class="gi gi-bell" aria-hidden="true"></i>9. Avisos y notificaciones</h4>
                     <p class="text-xs text-gray-600">Activa las notificaciones en Ajustes para recibir el resumen de la jornada, el recordatorio antes del partido y avisos si cambia la hora, el campo o se aplaza un partido. Los cambios también se marcan en la agenda.</p>
                 </div>
 
                 <div class="p-3 bg-gray-50 rounded-lg border border-gray-100">
-                    <h4 class="font-bold text-gray-900 mb-1 text-xs">👁️ 10. Ocultar un equipo</h4>
+                    <h4 class="font-bold text-gray-900 mb-1 text-xs"><i class="gi gi-eyeoff" aria-hidden="true"></i>10. Ocultar un equipo</h4>
                     <p class="text-xs text-gray-600">En <b>Mis Equipos</b>, toca el escudo de un equipo para ocultarlo de la agenda sin borrarlo (escudo en gris con un ojo tachado). Vuelve a tocarlo para mostrarlo. También se pausan sus notificaciones.</p>
                 </div>
 
                 <div class="p-3 bg-gray-50 rounded-lg border border-gray-100">
-                    <h4 class="font-bold text-gray-900 mb-1 text-xs">🔄 11. Solución de Fallos (Limpiar Caché)</h4>
+                    <h4 class="font-bold text-gray-900 mb-1 text-xs"><i class="gi gi-refresh" aria-hidden="true"></i>11. Solución de Fallos (Limpiar Caché)</h4>
                     <p class="text-xs text-gray-600">Si notas datos antiguos o extraños, ve a los <b>Ajustes</b> y pulsa en <b>"Limpiar Caché y Actualizar"</b> para dejar la app fresca y sincronizada al instante.</p>
                 </div>
             </div>
@@ -4385,6 +4385,8 @@
         function pvRnd(semilla) { let a = semilla >>> 0; return function () { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
         function pvSemilla(txt) { let h = 2166136261; for (let i = 0; i < txt.length; i++) { h ^= txt.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
         function pvPct(x) { return x <= 0.004 ? '<1%' : x >= 0.996 ? '>99%' : Math.round(x * 100) + '%'; }
+        const pvObAbiertos = new Set();
+        function pvObAlternar(el, k) { if (el.open) pvObAbiertos.add(k); else pvObAbiertos.delete(k); }
         function pvObjetivo(v) { pvObj = v; renderizarPrevisionUI(); }
         function pvReset() { pvFijados = {}; renderizarPrevisionUI(); }
         function pvAlternar(el) { pvAbierto = el.open; }
@@ -4460,9 +4462,10 @@
                     const pc = pvPct;
                     const filasO = stat.filter(st => st.r.EquipoLocal === miEq || st.r.EquipoVisitante === miEq).map(st => { const loc = st.r.EquipoLocal === miEq, rival = loc ? st.r.EquipoVisitante : st.r.EquipoLocal;
                         const [g, e, pe] = loc ? [st.p[0], st.p[1], st.p[2]] : [st.p[2], st.p[1], st.p[0]];
-                        return `<div class="pv-ob-m"><div class="pv-ob-h"><span class="r"><small>J${st.r.NumeroJornada}</small> vs ${escHtml(acortarNombre(rival))}</span></div><div class="pv-ob-c"><span class="g">Ganas <b>${pc(g)}</b></span><span>Empatas <b>${pc(e)}</b></span><span class="p">Pierdes <b>${pc(pe)}</b></span></div></div>`; }).join('');
+                        const kOb = 'J' + st.r.NumeroJornada + '|' + rival;
+                        return `<details class="pv-ob-m" ${pvObAbiertos.has(kOb) ? 'open' : ''} ontoggle="pvObAlternar(this, '${escHtml(kOb).replace(/'/g, "&#39;")}')"><summary class="pv-ob-h"><span class="r"><small>J${st.r.NumeroJornada}</small> vs ${escHtml(acortarNombre(rival))}</span><i class="gi gi-chev" aria-hidden="true"></i></summary><div class="pv-ob-c"><span class="g">Ganas <b>${pc(g)}</b></span><span>Empatas <b>${pc(e)}</b></span><span class="p">Pierdes <b>${pc(pe)}</b></span></div></details>`; }).join('');
                     const chips = [['1', '1º'], ['3', 'Podio'], ['M', 'Mitad alta']].map(([v, t]) => `<button type="button" class="${pvObj === v ? 'on' : ''}" onclick="pvObjetivo('${v}')">${t}</button>`).join('');
-                    objetivoHtml = `<div class="pv-obj"><div class="pv-obj-h"><b><i class="fas fa-bullseye"></i> ¿Qué necesito?</b><div class="pv-chips">${chips}</div></div><div class="pv-obj-big"><strong>${pc(pAct)}</strong> de probabilidad de ${txtObj}</div><div class="pv-esc"><div><b>${pc(esc3[0])}</b><small>🏆 ganas todo</small></div><div><b>${pc(esc3[1])}</b><small>🤝 empatas todo</small></div><div><b>${pc(esc3[2])}</b><small>😬 pierdes todo</small></div></div><div class="pv-ob-t">Si el partido acaba así, tu probabilidad de ${txtObj}:</div>${filasO}</div>`;
+                    objetivoHtml = `<div class="pv-obj"><div class="pv-obj-h"><b><i class="gi gi-target" aria-hidden="true"></i>¿Qué necesito?</b><div class="pv-chips">${chips}</div></div><div class="pv-obj-big"><strong>${pc(pAct)}</strong> de probabilidad de ${txtObj}</div><div class="pv-esc"><div><b>${pc(esc3[0])}</b><small><i class="gi gi-win" aria-hidden="true"></i>ganas todo</small></div><div><b>${pc(esc3[1])}</b><small><i class="gi gi-draw" aria-hidden="true"></i>empatas todo</small></div><div><b>${pc(esc3[2])}</b><small><i class="gi gi-loss" aria-hidden="true"></i>pierdes todo</small></div></div><div class="pv-ob-t">Toca un partido para ver tu probabilidad de ${txtObj} según cómo acabe:</div>${filasO}</div>`;
                 } else objetivoHtml = `<div class="pv-obj"><div class="pv-obj-big"><strong>${pvPct(pAct)}</strong> de ${txtObj}. A tu equipo ya no le quedan partidos.</div></div>`;
                 let best = null, bi = 0;
                 stat.forEach(st => { const v = st.c.map((c, o) => c >= 40 ? st.e[o] : null).filter(x => x !== null); if (v.length < 2) return; const imp = Math.max(...v) - Math.min(...v); if (!best || imp > bi) { best = st; bi = imp; } });
