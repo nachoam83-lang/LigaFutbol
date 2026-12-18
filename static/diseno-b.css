@@ -396,5 +396,4 @@ html[data-diseno="b"][data-theme="light"] .ag-chip.ag-dep[aria-pressed="true"] i
 
 /* ===== número de jornada (J5) en la tarjeta de la agenda, a la derecha de los equipos ===== */
 html[data-diseno="b"][data-theme] .mc-jor { align-self: flex-end; box-sizing: border-box; min-width: 62px; height: 62px; padding: 0 8px; display: flex; align-items: center; justify-content: center; border: 2.5px solid var(--sport, var(--b-bl)); border-radius: 12px; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 32px; line-height: 1; letter-spacing: .5px; color: #14232B; background: transparent; }
-html[data-diseno="b"][data-theme] .mc-jor.adic { font-size: 19px; letter-spacing: 0; }
 html[data-diseno="b"][data-theme="dark"] .mc-jor { color: #E6ECF0; }

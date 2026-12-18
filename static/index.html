@@ -55,7 +55,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@700;800&display=swap">
-    <link rel="stylesheet" href="/static/diseno-b.css?v=25">
+    <link rel="stylesheet" href="/static/diseno-b.css?v=26">
     <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin>
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <script src="https://cdn.tailwindcss.com"></script>
@@ -2499,6 +2499,8 @@
             const esVisFav = p.EquipoVisitante === eq.equipoFavorito;
             const esCanal = (eq.idDeporte === "4");
             const esPartidoEnCasa = esLocalFav || esCanal;
+            // Canal: un partido «adicional» (jornada 12) se muestra con la jornada que le toca por fecha (JornadaBase), no como J12
+            const jornadaTarjeta = (esCanal && p.JornadaBase) ? p.JornadaBase : p.NumeroJornada;
             const colorDeporte = colorDep(eq.idDeporte);
             const dateObj = new Date(p.FechaHora);
             const horaStr = dateObj.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit', hour12: false });
@@ -2574,7 +2576,7 @@
                         ${equipo(p.EquipoLocal, escLocal, esLocalFav, posLocal, 'local')}
                         ${equipo(p.EquipoVisitante, escVis, esVisFav, posVis, 'vis')}
                     </div>
-                    <div class="mc-side" id="side-agenda-${index}">${(p.NumeroJornada && !descansa) ? `<span class="mc-jor ${(esCanal && Number(p.NumeroJornada) === 12) ? 'adic' : ''}" title="${escHtml(nombreJornada(p.NumeroJornada, esCanal))}" aria-label="${escHtml(nombreJornada(p.NumeroJornada, esCanal))}">${(esCanal && Number(p.NumeroJornada) === 12) ? 'Adic.' : 'J' + escHtml(p.NumeroJornada)}</span>` : ''}${badges.join('')}</div>
+                    <div class="mc-side" id="side-agenda-${index}">${(jornadaTarjeta && !descansa) ? `<span class="mc-jor" title="Jornada ${escHtml(jornadaTarjeta)}" aria-label="Jornada ${escHtml(jornadaTarjeta)}">J${escHtml(jornadaTarjeta)}</span>` : ''}${badges.join('')}</div>
                 </div>
                 ${descansa ? '' : `<div class="mc-dir copiable" data-copiar="${escHtml(dirCompleta)}" title="Copiar dirección"><i class="fas fa-map-marker-alt"></i><span>${escHtml(nombreCampoCorto(p, esCanal, dirCompleta))}</span></div>
                 ${filaRuta}
@@ -3124,7 +3126,7 @@
             document.getElementById('ficha-contenido').innerHTML = `
                 <div class="fi-cab">
                     <div class="fi-cab-top">
-                        <h2>${p.NumeroJornada ? `${escHtml(nombreJornada(p.NumeroJornada, String(eq.idDeporte) === '4'))} · ` : ''}${escHtml(eq.nombreCompeticion || NOMBRES_DEPORTE[eq.idDeporte] || 'Partido')}</h2>
+                        <h2>${p.NumeroJornada ? `Jornada ${escHtml((String(eq.idDeporte) === '4' && p.JornadaBase) ? p.JornadaBase : p.NumeroJornada)} · ` : ''}${escHtml(eq.nombreCompeticion || NOMBRES_DEPORTE[eq.idDeporte] || 'Partido')}</h2>
                         <button type="button" class="fi-x" onclick="cerrarFicha()" aria-label="Cerrar ficha"><i class="fas fa-times"></i></button>
                     </div>
                     ${navegacionEquipo}
