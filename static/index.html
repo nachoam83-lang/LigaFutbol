@@ -55,7 +55,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@700;800&display=swap">
-    <link rel="stylesheet" href="/static/diseno-b.css?v=24">
+    <link rel="stylesheet" href="/static/diseno-b.css?v=25">
     <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin>
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <script src="https://cdn.tailwindcss.com"></script>
@@ -2574,7 +2574,7 @@
                         ${equipo(p.EquipoLocal, escLocal, esLocalFav, posLocal, 'local')}
                         ${equipo(p.EquipoVisitante, escVis, esVisFav, posVis, 'vis')}
                     </div>
-                    <div class="mc-side" id="side-agenda-${index}">${badges.join('')}</div>
+                    <div class="mc-side" id="side-agenda-${index}">${(p.NumeroJornada && !descansa) ? `<span class="mc-jor ${(esCanal && Number(p.NumeroJornada) === 12) ? 'adic' : ''}" title="${escHtml(nombreJornada(p.NumeroJornada, esCanal))}" aria-label="${escHtml(nombreJornada(p.NumeroJornada, esCanal))}">${(esCanal && Number(p.NumeroJornada) === 12) ? 'Adic.' : 'J' + escHtml(p.NumeroJornada)}</span>` : ''}${badges.join('')}</div>
                 </div>
                 ${descansa ? '' : `<div class="mc-dir copiable" data-copiar="${escHtml(dirCompleta)}" title="Copiar dirección"><i class="fas fa-map-marker-alt"></i><span>${escHtml(nombreCampoCorto(p, esCanal, dirCompleta))}</span></div>
                 ${filaRuta}
