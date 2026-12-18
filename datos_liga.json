@@ -477381,8 +477381,8 @@
         "IdCategoria": 403,
         "IdJornada": 3045,
         "IdGrupo": 221,
-        "IdEstadoPartido": 0,
-        "EstadoPartido": "Pendiente de Jugar",
+        "IdEstadoPartido": 11,
+        "EstadoPartido": "Disputado sin Incidencias",
         "IdCampo": 324,
         "Campo": "CALLE DE LA VIRGEN DEL SAGRARIO, 22 - VOLEY 4 - EXTERIOR",
         "CampoJuego": {
@@ -477409,12 +477409,12 @@
         "URLEscudoEquipoVisitante": "/static/escudos/Emblema_0160.jpg",
         "IdInstitucionVisitante": 160,
         "FechaHora": "2026-12-17T17:30:00",
-        "ResultadoEquipoLocal": null,
-        "ResultadoEquipoVisitante": null,
-        "IdEquipoGanador": 0,
-        "ResultadoParcial1": "",
-        "ResultadoParcial2": "",
-        "ResultadoParcial3": "",
+        "ResultadoEquipoLocal": 2,
+        "ResultadoEquipoVisitante": 1,
+        "IdEquipoGanador": 1061,
+        "ResultadoParcial1": "25 - 23",
+        "ResultadoParcial2": "17 - 25",
+        "ResultadoParcial3": "25 - 19",
         "ResultadoParcial4": "",
         "ResultadoParcial5": "",
         "FechaJornada": "2026-11-14T00:00:00",
@@ -556366,13 +556366,22 @@
         "Posicion": 5
       },
       {
+        "NombreEquipo": "OBISPO PERELLÓ \"B\"",
+        "URLEscudo": "/static/escudos/Emblema_0026_OBISP.PNG",
+        "Puntos": 4,
+        "Jugados": 4,
+        "GF": 4,
+        "GC": 6,
+        "Posicion": 6
+      },
+      {
         "NombreEquipo": "MATER IMMACULATA",
         "URLEscudo": "/static/escudos/Emblema_0025.jpg",
         "Puntos": 2,
         "Jugados": 4,
         "GF": 4,
         "GC": 7,
-        "Posicion": 6
+        "Posicion": 7
       },
       {
         "NombreEquipo": "SAGRADA FAMILIA OBERÓN \"A\"",
@@ -556381,15 +556390,6 @@
         "Jugados": 4,
         "GF": 3,
         "GC": 6,
-        "Posicion": 7
-      },
-      {
-        "NombreEquipo": "OBISPO PERELLÓ \"B\"",
-        "URLEscudo": "/static/escudos/Emblema_0026_OBISP.PNG",
-        "Puntos": 2,
-        "Jugados": 3,
-        "GF": 2,
-        "GC": 5,
         "Posicion": 8
       },
       {
@@ -556405,9 +556405,9 @@
         "NombreEquipo": "RAMÓN Y CAJAL",
         "URLEscudo": "/static/escudos/Emblema_0160.jpg",
         "Puntos": 0,
-        "Jugados": 3,
-        "GF": 1,
-        "GC": 6,
+        "Jugados": 4,
+        "GF": 2,
+        "GC": 8,
         "Posicion": 10
       }
     ],
