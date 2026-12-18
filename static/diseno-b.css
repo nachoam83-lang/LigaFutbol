@@ -402,3 +402,6 @@ html[data-diseno="b"][data-theme="dark"] .mc-jor { color: #E6ECF0; }
 html[data-diseno="b"][data-theme] #drawer-title, html[data-diseno="b"][data-theme] #lista-equipos-lateral h3 { font-family: 'Barlow Condensed', 'Barlow', sans-serif !important; font-weight: 800 !important; letter-spacing: .5px; }
 html[data-diseno="b"][data-theme] #drawer-title { font-size: 1.9rem !important; line-height: 1.1; }
 html[data-diseno="b"][data-theme] #lista-equipos-lateral h3 { font-size: 1.9rem !important; line-height: 1.05 !important; }
+
+/* ===== título «AGENDA» de la cabecera: más grande (Barlow Condensed) ===== */
+html[data-diseno="b"][data-theme] #main-title { font-size: 2.1rem !important; line-height: 1.05; font-weight: 800 !important; letter-spacing: .14em; }
