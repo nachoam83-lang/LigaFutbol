@@ -643,14 +643,25 @@ def corregir_anio(fecha_str, t=None):
         return str(anio) + fecha_str[4:]
     except Exception: return fecha_str
 
+def _jornada_canal_por_fecha(fecha, mapa):
+    """Jornada de una fecha según la tabla de la temporada. Si la fecha no está en la tabla se usa la de la
+    fecha anterior más cercana (o la 1ª si es anterior a todas), para que ningún partido desaparezca."""
+    if fecha in mapa: return mapa[fecha]
+    previas = [f for f in mapa if f <= fecha]
+    return mapa[max(previas)] if previas else mapa[min(mapa)]
+
 def calcular_jornadas_canal(partidos, categoria):
+    """Reparte los partidos de Canal en jornadas por fecha. Cada partido sale UNA sola vez: si un equipo ya juega
+    en esa jornada, el partido pasa a la jornada 12 («Partidos adicionales») y no se repite en su jornada de origen."""
     temporada = _temporada_canal()
     mapa_fechas = temporada["jornadas"]
+    ultima = max(mapa_fechas.values())
+    extra = ultima + 1
 
     for p in partidos:
         p["FechaHora"] = corregir_anio(p.get("FechaHora", ""), temporada)
         p["Fecha"] = p["FechaHora"].split("T")[0]
-        p["JornadaBase"] = mapa_fechas.get(p["Fecha"], 99)
+        p["JornadaBase"] = _jornada_canal_por_fecha(p["Fecha"], mapa_fechas)
         p["Descolgado"] = False
         p["NumeroJornada"] = p["JornadaBase"]
         # El extractor de Canal marca Cambio=True en todo partido que aparece en el PDF
@@ -659,39 +670,23 @@ def calcular_jornadas_canal(partidos, categoria):
         p["Cambio"] = False
 
     partidos.sort(key=lambda x: (x["JornadaBase"], x["FechaHora"]))
-    equipos = set()
-    for p in partidos:
-        equipos.add(p["EquipoLocal"])
-        equipos.add(p["EquipoVisitante"])
+    jornadas_finales = {j: [] for j in range(1, ultima + 1)}
+    adicionales = []
 
-    jornadas_finales = {j: [] for j in range(1, 12)}
-    descolgados = []
-
-    for j in range(1, 12):
-        partidos_j = [p for p in partidos if p["JornadaBase"] == j]
-        partidos_j.sort(key=lambda x: x["FechaHora"])
+    for j in range(1, ultima + 1):
         equipos_jugando = set()
-        
-        for p in partidos_j:
-            loc = p["EquipoLocal"]
-            vis = p["EquipoVisitante"]
+        for p in sorted((q for q in partidos if q["JornadaBase"] == j), key=lambda x: x["FechaHora"]):
+            loc, vis = p["EquipoLocal"], p["EquipoVisitante"]
             if loc not in equipos_jugando and vis not in equipos_jugando:
-                equipos_jugando.add(loc)
-                equipos_jugando.add(vis)
-                p["NumeroJornada"] = j
+                equipos_jugando.update((loc, vis))
                 jornadas_finales[j].append(p)
             else:
                 p["Descolgado"] = True
-                p["NumeroJornada"] = j
-                descolgados.append(p)
-                jornadas_finales[j].append(p)
+                p["NumeroJornada"] = extra
+                adicionales.append(p)
 
-    if descolgados:
-        jornadas_finales[12] = []
-        for p in descolgados:
-            p_copia = p.copy()
-            p_copia["NumeroJornada"] = 12
-            jornadas_finales[12].append(p_copia)
+    if adicionales:
+        jornadas_finales[extra] = sorted(adicionales, key=lambda x: x["FechaHora"])
 
     partidos_finales = []
     for j in sorted(jornadas_finales.keys()):
