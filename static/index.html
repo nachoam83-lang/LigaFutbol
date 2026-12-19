@@ -947,7 +947,7 @@
             <h2 class="aj-sec"><i class="fas fa-circle-half-stroke"></i> Apariencia</h2>
             <div class="card p-4">
                 <label class="block text-xs font-bold uppercase mb-1" style="color: var(--text-sec);">Tema</label>
-                <select id="select-tema" onchange="aplicarTema(this.value)" class="w-full p-3 rounded-lg text-sm font-medium mt-1" style="background-color: var(--bg-color); border: 1px solid var(--border-color); color: var(--text-main);">
+                <select id="select-tema" class="w-full p-3 rounded-lg text-sm font-medium mt-1" style="background-color: var(--bg-color); border: 1px solid var(--border-color); color: var(--text-main);">
                     <option value="auto">Automático</option>
                     <option value="claro">Claro</option>
                     <option value="oscuro">Oscuro</option>
@@ -984,7 +984,7 @@
                         <p class="text-xs text-gray-500">Te avisamos de cambios de hora, campo, aplazamientos y resultados de tus equipos, aunque la app esté cerrada.</p>
                     </div>
                     <label class="relative inline-flex items-center cursor-pointer shrink-0">
-                        <input type="checkbox" id="toggle-push" class="sr-only peer" onchange="alternarPush(this.checked)">
+                        <input type="checkbox" id="toggle-push" class="sr-only peer">
                         <div class="w-11 h-6 bg-gray-200 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#68737D]"></div>
                     </label>
                 </div>
@@ -2159,7 +2159,8 @@
             document.getElementById('select-transporte-fuera').value = userSettings.transportModeAway || 'driving';
             document.getElementById('select-transporte-casa').value = userSettings.transportModeHome || 'foot';
             try { document.getElementById('select-tema').value = localStorage.getItem('tema') || 'auto'; } catch (e) { regErr(e); }
-            estadoPush();
+            pushAlAbrir = null;
+            estadoPush().then(() => { const tg = document.getElementById('toggle-push'); pushAlAbrir = tg ? tg.checked : null; ajustesSnap = snapAjustes(); });
             document.getElementById('toggle-avisos').checked = userSettings.showChangeAlerts !== false;
             document.getElementById('input-tiempo-aviso').value = userSettings.alertDurationMinutes || 60;
             document.getElementById('toggle-alarmas').checked = userSettings.alarmEnabled === true;
@@ -2175,9 +2176,10 @@
 
         // Cambios sin guardar en Ajustes: foto de los campos al abrir y comparación al salir
         let ajustesSnap = null;
+        let pushAlAbrir = null;   // estado del interruptor de notificaciones al abrir Ajustes (se aplica solo al guardar)
         function snapAjustes() {
             const v = id => { const e = document.getElementById(id); return e ? (e.type === 'checkbox' ? e.checked : e.value) : null; };
-            return JSON.stringify(['input-casa', 'select-mapa-defecto', 'toggle-ruta', 'select-transporte-fuera', 'select-transporte-casa', 'toggle-avisos', 'input-tiempo-aviso', 'toggle-alarmas', 'input-alarma-evento', 'input-alarma-salida', 'input-margen-llegada', 'input-umbral-lluvia'].map(v));
+            return JSON.stringify(['input-casa', 'select-mapa-defecto', 'toggle-ruta', 'select-transporte-fuera', 'select-transporte-casa', 'toggle-avisos', 'input-tiempo-aviso', 'toggle-alarmas', 'input-alarma-evento', 'input-alarma-salida', 'input-margen-llegada', 'input-umbral-lluvia', 'select-tema', 'toggle-push'].map(v));
         }
 
         function actualizarEstadoAlarmas() {
@@ -2191,6 +2193,11 @@
         }
 
         async function guardarAjustes() {
+            // Notificaciones y tema solo se aplican al guardar. Lo de notificaciones va primero para conservar el gesto del toque (iOS pide permiso solo así).
+            const tgPush = document.getElementById('toggle-push');
+            if (tgPush && !tgPush.disabled && pushAlAbrir !== null && tgPush.checked !== pushAlAbrir) { await alternarPush(tgPush.checked); pushAlAbrir = tgPush.checked; }
+            const selTema = document.getElementById('select-tema');
+            if (selTema) aplicarTema(selTema.value);
             const dir = document.getElementById('input-casa').value.trim();
             userSettings.homeAddress = dir;
             userSettings.defaultMap = document.getElementById('select-mapa-defecto').value;
