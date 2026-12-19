@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title>Ligas Infantiles</title>
     <!-- ═══════════════════════════════════════════════════════════════════ -->
     <!--  #Indice_de_version                                                -->
@@ -644,6 +644,16 @@
         .fi-mapa-boton { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font-size: 13px; font-weight: 800; color: #34414B; background: transparent; }
         .fi-mapa-boton i { font-size: 24px; color: #68737D; }
 </style>
+    <style>
+        /* Sin zoom con los dedos ni doble toque (iOS ignora user-scalable; touch-action sí se respeta) */
+        html { touch-action: pan-x pan-y; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+        /* Móvil en horizontal: se pide girar (iOS no permite bloquear la orientación en una web) */
+        #aviso-girar { display: none; }
+        @media (orientation: landscape) and (max-height: 500px) and (pointer: coarse) {
+            #aviso-girar { position: fixed; inset: 0; z-index: 2147483000; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; background: #14232B; color: #fff; font-family: 'Barlow Condensed', 'Barlow', sans-serif; font-weight: 800; font-size: 26px; letter-spacing: 1px; text-align: center; padding: 20px; }
+            #aviso-girar i { font-size: 40px; opacity: .9; }
+        }
+    </style>
 </head>
 <body class="pb-20">
 
@@ -4728,5 +4738,7 @@
     }, { passive: true });
 })();
 </script>
+    <div id="aviso-girar" role="alert" aria-live="polite"><i class="fas fa-mobile-alt" aria-hidden="true"></i><span>Gira el móvil a vertical</span></div>
+    <script>["gesturestart","gesturechange","gestureend"].forEach(function (e) { document.addEventListener(e, function (ev) { ev.preventDefault(); }, { passive: false }); });</script>
 </body>
 </html>
