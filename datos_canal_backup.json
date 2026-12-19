@@ -2832,8 +2832,8 @@
       "EquipoVisitante": "Alevín 11",
       "URLEscudoEquipoLocal": "/static/escudo_canal.png",
       "URLEscudoEquipoVisitante": "/static/escudo_canal.png",
-      "ResultadoEquipoLocal": 0,
-      "ResultadoEquipoVisitante": 5,
+      "ResultadoEquipoLocal": 5,
+      "ResultadoEquipoVisitante": 0,
       "Cambio": false
     },
     {
@@ -5028,27 +5028,27 @@
         "Posicion": 4
       },
       {
-        "NombreEquipo": "Alevín 11",
-        "URLEscudo": "/static/escudo_canal.png",
-        "PJ": 9,
-        "PG": 6,
-        "PE": 0,
-        "PP": 3,
-        "GF": 29,
-        "GC": 28,
-        "Puntos": 18,
-        "Posicion": 5
-      },
-      {
         "NombreEquipo": "Alevín 6",
         "URLEscudo": "/static/escudo_canal.png",
         "PJ": 9,
-        "PG": 4,
+        "PG": 5,
         "PE": 2,
-        "PP": 3,
-        "GF": 36,
-        "GC": 30,
-        "Puntos": 14,
+        "PP": 2,
+        "GF": 41,
+        "GC": 25,
+        "Puntos": 17,
+        "Posicion": 5
+      },
+      {
+        "NombreEquipo": "Alevín 11",
+        "URLEscudo": "/static/escudo_canal.png",
+        "PJ": 9,
+        "PG": 5,
+        "PE": 0,
+        "PP": 4,
+        "GF": 24,
+        "GC": 33,
+        "Puntos": 15,
         "Posicion": 6
       },
       {
