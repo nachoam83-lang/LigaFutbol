@@ -9197,8 +9197,8 @@
             "IdCategoria": 206,
             "IdJornada": 2124,
             "IdGrupo": 130,
-            "IdEstadoPartido": 0,
-            "EstadoPartido": "Pendiente de Jugar",
+            "IdEstadoPartido": 11,
+            "EstadoPartido": "Disputado sin Incidencias",
             "IdCampo": 343,
             "Campo": "CALLE DEL MARQUÉS DE TORROJA, 81 - PISTA 4 POLIDEPORTIVO - CUBIERTO",
             "CampoJuego": {
@@ -9225,9 +9225,9 @@
             "URLEscudoEquipoVisitante": "/documentos/wallimages/imagepath/Emblema_0128.jpg",
             "IdInstitucionVisitante": 128,
             "FechaHora": "2026-12-20T11:00:00",
-            "ResultadoEquipoLocal": 0,
-            "ResultadoEquipoVisitante": 0,
-            "IdEquipoGanador": 0,
+            "ResultadoEquipoLocal": 44,
+            "ResultadoEquipoVisitante": 6,
+            "IdEquipoGanador": 571,
             "ResultadoParcial1": "",
             "ResultadoParcial2": "",
             "ResultadoParcial3": "",
@@ -21801,8 +21801,8 @@
             "IdCategoria": 212,
             "IdJornada": 2225,
             "IdGrupo": 139,
-            "IdEstadoPartido": 0,
-            "EstadoPartido": "Pendiente de Jugar",
+            "IdEstadoPartido": 11,
+            "EstadoPartido": "Disputado sin Incidencias",
             "IdCampo": 67,
             "Campo": "CALLE DE LA INFANTA MARÍA, S/N - PISTA BASKET - EXTERIOR",
             "CampoJuego": {
@@ -21829,9 +21829,9 @@
             "URLEscudoEquipoVisitante": "/documentos/wallimages/imagepath/Emblema_0150.jpg",
             "IdInstitucionVisitante": 150,
             "FechaHora": "2026-12-20T11:00:00",
-            "ResultadoEquipoLocal": 0,
-            "ResultadoEquipoVisitante": 0,
-            "IdEquipoGanador": 0,
+            "ResultadoEquipoLocal": 53,
+            "ResultadoEquipoVisitante": 11,
+            "IdEquipoGanador": 293,
             "ResultadoParcial1": "",
             "ResultadoParcial2": "",
             "ResultadoParcial3": "",
@@ -29185,8 +29185,8 @@
             "IdCategoria": 215,
             "IdJornada": 2359,
             "IdGrupo": 150,
-            "IdEstadoPartido": 0,
-            "EstadoPartido": "Pendiente de Jugar",
+            "IdEstadoPartido": 11,
+            "EstadoPartido": "Disputado sin Incidencias",
             "IdCampo": 67,
             "Campo": "CALLE DE LA INFANTA MARÍA, S/N - PISTA BASKET - EXTERIOR",
             "CampoJuego": {
@@ -29213,9 +29213,9 @@
             "URLEscudoEquipoVisitante": "/documentos/wallimages/imagepath/Emblema_0039.jpg",
             "IdInstitucionVisitante": 39,
             "FechaHora": "2026-12-20T12:15:00",
-            "ResultadoEquipoLocal": 0,
-            "ResultadoEquipoVisitante": 0,
-            "IdEquipoGanador": 0,
+            "ResultadoEquipoLocal": 13,
+            "ResultadoEquipoVisitante": 33,
+            "IdEquipoGanador": 321,
             "ResultadoParcial1": "",
             "ResultadoParcial2": "",
             "ResultadoParcial3": "",
@@ -149935,8 +149935,8 @@
         "IdCategoria": 203,
         "IdJornada": 1995,
         "IdGrupo": 120,
-        "IdEstadoPartido": 0,
-        "EstadoPartido": "Pendiente de Jugar",
+        "IdEstadoPartido": 11,
+        "EstadoPartido": "Disputado sin Incidencias",
         "IdCampo": 7,
         "Campo": "CALLE DEL GUADALQUIVIR, 9 - PATIO MAYORES 1 - EXTERIOR",
         "CampoJuego": {
@@ -149963,9 +149963,9 @@
         "URLEscudoEquipoVisitante": "/static/escudos/Emblema_0099.jpg",
         "IdInstitucionVisitante": 99,
         "FechaHora": "2026-12-20T12:30:00",
-        "ResultadoEquipoLocal": null,
-        "ResultadoEquipoVisitante": null,
-        "IdEquipoGanador": 0,
+        "ResultadoEquipoLocal": 7,
+        "ResultadoEquipoVisitante": 47,
+        "IdEquipoGanador": 1079,
         "ResultadoParcial1": "",
         "ResultadoParcial2": "",
         "ResultadoParcial3": "",
@@ -164254,8 +164254,8 @@
         "IdCategoria": 206,
         "IdJornada": 2124,
         "IdGrupo": 130,
-        "IdEstadoPartido": 0,
-        "EstadoPartido": "Pendiente de Jugar",
+        "IdEstadoPartido": 11,
+        "EstadoPartido": "Disputado sin Incidencias",
         "IdCampo": 343,
         "Campo": "CALLE DEL MARQUÉS DE TORROJA, 81 - PISTA 4 POLIDEPORTIVO - CUBIERTO",
         "CampoJuego": {
@@ -164282,9 +164282,9 @@
         "URLEscudoEquipoVisitante": "/static/escudos/Emblema_0128.jpg",
         "IdInstitucionVisitante": 128,
         "FechaHora": "2026-12-20T11:00:00",
-        "ResultadoEquipoLocal": 0,
-        "ResultadoEquipoVisitante": 0,
-        "IdEquipoGanador": 0,
+        "ResultadoEquipoLocal": 44,
+        "ResultadoEquipoVisitante": 6,
+        "IdEquipoGanador": 571,
         "ResultadoParcial1": "",
         "ResultadoParcial2": "",
         "ResultadoParcial3": "",
@@ -205820,8 +205820,8 @@
         "IdCategoria": 212,
         "IdJornada": 2225,
         "IdGrupo": 139,
-        "IdEstadoPartido": 0,
-        "EstadoPartido": "Pendiente de Jugar",
+        "IdEstadoPartido": 11,
+        "EstadoPartido": "Disputado sin Incidencias",
         "IdCampo": 67,
         "Campo": "CALLE DE LA INFANTA MARÍA, S/N - PISTA BASKET - EXTERIOR",
         "CampoJuego": {
@@ -205848,9 +205848,9 @@
         "URLEscudoEquipoVisitante": "/static/escudos/Emblema_0150.jpg",
         "IdInstitucionVisitante": 150,
         "FechaHora": "2026-12-20T11:00:00",
-        "ResultadoEquipoLocal": 0,
-        "ResultadoEquipoVisitante": 0,
-        "IdEquipoGanador": 0,
+        "ResultadoEquipoLocal": 53,
+        "ResultadoEquipoVisitante": 11,
+        "IdEquipoGanador": 293,
         "ResultadoParcial1": "",
         "ResultadoParcial2": "",
         "ResultadoParcial3": "",
@@ -235414,8 +235414,8 @@
         "IdCategoria": 215,
         "IdJornada": 2359,
         "IdGrupo": 150,
-        "IdEstadoPartido": 0,
-        "EstadoPartido": "Pendiente de Jugar",
+        "IdEstadoPartido": 11,
+        "EstadoPartido": "Disputado sin Incidencias",
         "IdCampo": 67,
         "Campo": "CALLE DE LA INFANTA MARÍA, S/N - PISTA BASKET - EXTERIOR",
         "CampoJuego": {
@@ -235442,9 +235442,9 @@
         "URLEscudoEquipoVisitante": "/static/escudos/Emblema_0039.jpg",
         "IdInstitucionVisitante": 39,
         "FechaHora": "2026-12-20T12:15:00",
-        "ResultadoEquipoLocal": 0,
-        "ResultadoEquipoVisitante": 0,
-        "IdEquipoGanador": 0,
+        "ResultadoEquipoLocal": 13,
+        "ResultadoEquipoVisitante": 33,
+        "IdEquipoGanador": 321,
         "ResultadoParcial1": "",
         "ResultadoParcial2": "",
         "ResultadoParcial3": "",
@@ -549925,21 +549925,21 @@
     ],
     "1_101_0_120": [
       {
+        "NombreEquipo": "CORAZONISTAS \"A\"",
+        "URLEscudo": "/static/escudos/Emblema_0099.jpg",
+        "Puntos": 10,
+        "Jugados": 5,
+        "GF": 212,
+        "GC": 29,
+        "Posicion": 1
+      },
+      {
         "NombreEquipo": "SAN AGUSTÍN",
         "URLEscudo": "/static/escudos/Emblema_0085_SAN A.PNG",
         "Puntos": 8,
         "Jugados": 4,
         "GF": 190,
         "GC": 38,
-        "Posicion": 1
-      },
-      {
-        "NombreEquipo": "CORAZONISTAS \"A\"",
-        "URLEscudo": "/static/escudos/Emblema_0099.jpg",
-        "Puntos": 8,
-        "Jugados": 4,
-        "GF": 165,
-        "GC": 22,
         "Posicion": 2
       },
       {
@@ -549979,21 +549979,21 @@
         "Posicion": 6
       },
       {
-        "NombreEquipo": "LA SALLE MARAVILLAS \"VERDE\"",
-        "URLEscudo": "/static/escudos/Emblema_0066_LA SA.JPG",
-        "Puntos": 2,
-        "Jugados": 3,
-        "GF": 93,
-        "GC": 134,
-        "Posicion": 7
-      },
-      {
         "NombreEquipo": "VIRGEN DE MIRASIERRA \"B\"",
         "URLEscudo": "/static/escudos/Emblema_0055_VIRGE.PNG",
         "Puntos": 2,
         "Jugados": 4,
         "GF": 44,
         "GC": 103,
+        "Posicion": 7
+      },
+      {
+        "NombreEquipo": "LA SALLE MARAVILLAS \"VERDE\"",
+        "URLEscudo": "/static/escudos/Emblema_0066_LA SA.JPG",
+        "Puntos": 2,
+        "Jugados": 4,
+        "GF": 100,
+        "GC": 181,
         "Posicion": 8
       },
       {
@@ -550185,10 +550185,10 @@
       {
         "NombreEquipo": "SAGRADO CORAZÓN CHAMARTÍN",
         "URLEscudo": "/static/escudos/Emblema_0107.jpg",
-        "Puntos": 6,
-        "Jugados": 4,
-        "GF": 151,
-        "GC": 56,
+        "Puntos": 8,
+        "Jugados": 5,
+        "GF": 195,
+        "GC": 62,
         "Posicion": 2
       },
       {
@@ -550219,22 +550219,13 @@
         "Posicion": 5
       },
       {
-        "NombreEquipo": "COLEGIO ALEMÁN DE MADRID",
-        "URLEscudo": "/static/escudos/Emblema_0128.jpg",
-        "Puntos": 0,
-        "Jugados": 4,
-        "GF": 61,
-        "GC": 157,
-        "Posicion": 6
-      },
-      {
         "NombreEquipo": "EL VALLE LAS TABLAS",
         "URLEscudo": "/static/escudos/Emblema_0150.jpg",
         "Puntos": 0,
         "Jugados": 4,
         "GF": 12,
         "GC": 122,
-        "Posicion": 7
+        "Posicion": 6
       },
       {
         "NombreEquipo": "SAN AGUSTÍN \"BLANCO\"",
@@ -550243,6 +550234,15 @@
         "Jugados": 4,
         "GF": 29,
         "GC": 158,
+        "Posicion": 7
+      },
+      {
+        "NombreEquipo": "COLEGIO ALEMÁN DE MADRID",
+        "URLEscudo": "/static/escudos/Emblema_0128.jpg",
+        "Puntos": 0,
+        "Jugados": 5,
+        "GF": 67,
+        "GC": 201,
         "Posicion": 8
       }
     ],
@@ -550923,10 +550923,10 @@
       {
         "NombreEquipo": "VALDEFUENTES",
         "URLEscudo": "/static/escudos/Emblema_0068.jpg",
-        "Puntos": 2,
-        "Jugados": 3,
-        "GF": 105,
-        "GC": 75,
+        "Puntos": 4,
+        "Jugados": 4,
+        "GF": 158,
+        "GC": 86,
         "Posicion": 4
       },
       {
@@ -550939,21 +550939,21 @@
         "Posicion": 5
       },
       {
-        "NombreEquipo": "EL VALLE LAS TABLAS",
-        "URLEscudo": "/static/escudos/Emblema_0150.jpg",
-        "Puntos": 0,
-        "Jugados": 3,
-        "GF": 32,
-        "GC": 119,
-        "Posicion": 6
-      },
-      {
         "NombreEquipo": "FEC SANTA JOAQUINA DE VEDRUNA",
         "URLEscudo": "/static/escudos/Emblema_0061.jpg",
         "Puntos": 0,
         "Jugados": 4,
         "GF": 77,
         "GC": 193,
+        "Posicion": 6
+      },
+      {
+        "NombreEquipo": "EL VALLE LAS TABLAS",
+        "URLEscudo": "/static/escudos/Emblema_0150.jpg",
+        "Puntos": 0,
+        "Jugados": 4,
+        "GF": 43,
+        "GC": 172,
         "Posicion": 7
       }
     ],
@@ -551295,19 +551295,19 @@
       {
         "NombreEquipo": "IRLANDESAS EL SOTO",
         "URLEscudo": "/static/escudos/Emblema_0039.jpg",
-        "Puntos": 6,
-        "Jugados": 3,
-        "GF": 151,
-        "GC": 31,
+        "Puntos": 8,
+        "Jugados": 4,
+        "GF": 184,
+        "GC": 44,
         "Posicion": 1
       },
       {
         "NombreEquipo": "VALDEFUENTES",
         "URLEscudo": "/static/escudos/Emblema_0068.jpg",
         "Puntos": 6,
-        "Jugados": 3,
-        "GF": 106,
-        "GC": 33,
+        "Jugados": 4,
+        "GF": 119,
+        "GC": 66,
         "Posicion": 2
       },
       {
