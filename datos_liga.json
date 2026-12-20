@@ -48749,8 +48749,8 @@
             "IdCategoria": 300,
             "IdJornada": 2503,
             "IdGrupo": 166,
-            "IdEstadoPartido": 0,
-            "EstadoPartido": "Pendiente de Jugar",
+            "IdEstadoPartido": 11,
+            "EstadoPartido": "Disputado sin Incidencias",
             "IdCampo": 147,
             "Campo": "CALLE DE EL GRECO, 16 - PISTA GRANDE - EXTERIOR",
             "CampoJuego": {
@@ -48778,8 +48778,8 @@
             "IdInstitucionVisitante": 72,
             "FechaHora": "2026-12-19T11:00:00",
             "ResultadoEquipoLocal": 0,
-            "ResultadoEquipoVisitante": 0,
-            "IdEquipoGanador": 0,
+            "ResultadoEquipoVisitante": 10,
+            "IdEquipoGanador": 1107,
             "ResultadoParcial1": "",
             "ResultadoParcial2": "",
             "ResultadoParcial3": "",
@@ -59123,8 +59123,8 @@
             "IdCategoria": 303,
             "IdJornada": 2564,
             "IdGrupo": 173,
-            "IdEstadoPartido": 0,
-            "EstadoPartido": "Pendiente de Jugar",
+            "IdEstadoPartido": 11,
+            "EstadoPartido": "Disputado sin Incidencias",
             "IdCampo": 452,
             "Campo": "CALLE DE BABILONIA, 19 - POLIDEPORTIVO - CUBIERTO",
             "CampoJuego": {
@@ -59151,9 +59151,9 @@
             "URLEscudoEquipoVisitante": "/documentos/wallimages/imagepath/Emblema_0078.jpg",
             "IdInstitucionVisitante": 78,
             "FechaHora": "2026-12-20T10:00:00",
-            "ResultadoEquipoLocal": 0,
-            "ResultadoEquipoVisitante": 0,
-            "IdEquipoGanador": 0,
+            "ResultadoEquipoLocal": 9,
+            "ResultadoEquipoVisitante": 3,
+            "IdEquipoGanador": 1096,
             "ResultadoParcial1": "",
             "ResultadoParcial2": "",
             "ResultadoParcial3": "",
@@ -63539,8 +63539,8 @@
             "IdCategoria": 303,
             "IdJornada": 2591,
             "IdGrupo": 176,
-            "IdEstadoPartido": 0,
-            "EstadoPartido": "Pendiente de Jugar",
+            "IdEstadoPartido": 11,
+            "EstadoPartido": "Disputado sin Incidencias",
             "IdCampo": 147,
             "Campo": "CALLE DE EL GRECO, 16 - PISTA GRANDE - EXTERIOR",
             "CampoJuego": {
@@ -63567,9 +63567,9 @@
             "URLEscudoEquipoVisitante": "/documentos/wallimages/imagepath/Emblema_0136.jpg",
             "IdInstitucionVisitante": 136,
             "FechaHora": "2026-12-19T12:15:00",
-            "ResultadoEquipoLocal": 0,
+            "ResultadoEquipoLocal": 10,
             "ResultadoEquipoVisitante": 0,
-            "IdEquipoGanador": 0,
+            "IdEquipoGanador": 1041,
             "ResultadoParcial1": "",
             "ResultadoParcial2": "",
             "ResultadoParcial3": "",
@@ -290761,8 +290761,8 @@
         "IdCategoria": 300,
         "IdJornada": 2503,
         "IdGrupo": 166,
-        "IdEstadoPartido": 0,
-        "EstadoPartido": "Pendiente de Jugar",
+        "IdEstadoPartido": 11,
+        "EstadoPartido": "Disputado sin Incidencias",
         "IdCampo": 147,
         "Campo": "CALLE DE EL GRECO, 16 - PISTA GRANDE - EXTERIOR",
         "CampoJuego": {
@@ -290790,8 +290790,8 @@
         "IdInstitucionVisitante": 72,
         "FechaHora": "2026-12-19T11:00:00",
         "ResultadoEquipoLocal": 0,
-        "ResultadoEquipoVisitante": 0,
-        "IdEquipoGanador": 0,
+        "ResultadoEquipoVisitante": 10,
+        "IdEquipoGanador": 1107,
         "ResultadoParcial1": "",
         "ResultadoParcial2": "",
         "ResultadoParcial3": "",
@@ -319505,8 +319505,8 @@
         "IdCategoria": 303,
         "IdJornada": 2564,
         "IdGrupo": 173,
-        "IdEstadoPartido": 0,
-        "EstadoPartido": "Pendiente de Jugar",
+        "IdEstadoPartido": 11,
+        "EstadoPartido": "Disputado sin Incidencias",
         "IdCampo": 452,
         "Campo": "CALLE DE BABILONIA, 19 - POLIDEPORTIVO - CUBIERTO",
         "CampoJuego": {
@@ -319533,9 +319533,9 @@
         "URLEscudoEquipoVisitante": "/static/escudos/Emblema_0078.jpg",
         "IdInstitucionVisitante": 78,
         "FechaHora": "2026-12-20T10:00:00",
-        "ResultadoEquipoLocal": 0,
-        "ResultadoEquipoVisitante": 0,
-        "IdEquipoGanador": 0,
+        "ResultadoEquipoLocal": 9,
+        "ResultadoEquipoVisitante": 3,
+        "IdEquipoGanador": 1096,
         "ResultadoParcial1": "",
         "ResultadoParcial2": "",
         "ResultadoParcial3": "",
@@ -332150,8 +332150,8 @@
         "IdCategoria": 303,
         "IdJornada": 2591,
         "IdGrupo": 176,
-        "IdEstadoPartido": 0,
-        "EstadoPartido": "Pendiente de Jugar",
+        "IdEstadoPartido": 11,
+        "EstadoPartido": "Disputado sin Incidencias",
         "IdCampo": 147,
         "Campo": "CALLE DE EL GRECO, 16 - PISTA GRANDE - EXTERIOR",
         "CampoJuego": {
@@ -332178,9 +332178,9 @@
         "URLEscudoEquipoVisitante": "/static/escudos/Emblema_0136.jpg",
         "IdInstitucionVisitante": 136,
         "FechaHora": "2026-12-19T12:15:00",
-        "ResultadoEquipoLocal": 0,
+        "ResultadoEquipoLocal": 10,
         "ResultadoEquipoVisitante": 0,
-        "IdEquipoGanador": 0,
+        "IdEquipoGanador": 1041,
         "ResultadoParcial1": "",
         "ResultadoParcial2": "",
         "ResultadoParcial3": "",
@@ -552417,10 +552417,19 @@
         "NombreEquipo": "SAN BUENAVENTURA",
         "URLEscudo": "/static/escudos/Emblema_0132.jpg",
         "Puntos": 8,
-        "Jugados": 4,
+        "Jugados": 5,
         "GF": 23,
-        "GC": 3,
+        "GC": 13,
         "Posicion": 1
+      },
+      {
+        "NombreEquipo": "JESÚS MAESTRO FET \"AZUL\"",
+        "URLEscudo": "/static/escudos/Emblema_0072.jpg",
+        "Puntos": 6,
+        "Jugados": 4,
+        "GF": 27,
+        "GC": 8,
+        "Posicion": 2
       },
       {
         "NombreEquipo": "NUESTRA SEÑORA DEL LORETO FESD \"C\"",
@@ -552429,15 +552438,6 @@
         "Jugados": 4,
         "GF": 25,
         "GC": 11,
-        "Posicion": 2
-      },
-      {
-        "NombreEquipo": "JESÚS MAESTRO FET \"AZUL\"",
-        "URLEscudo": "/static/escudos/Emblema_0072.jpg",
-        "Puntos": 4,
-        "Jugados": 3,
-        "GF": 17,
-        "GC": 8,
         "Posicion": 3
       },
       {
@@ -553040,13 +553040,22 @@
         "Posicion": 6
       },
       {
+        "NombreEquipo": "SAN PEDRO APÓSTOL",
+        "URLEscudo": "/static/escudos/Emblema_0159.jpg",
+        "Puntos": 3,
+        "Jugados": 5,
+        "GF": 28,
+        "GC": 32,
+        "Posicion": 7
+      },
+      {
         "NombreEquipo": "STELLA MARIS FESD",
         "URLEscudo": "/static/escudos/Emblema_0078.jpg",
         "Puntos": 2,
-        "Jugados": 3,
-        "GF": 9,
-        "GC": 10,
-        "Posicion": 7
+        "Jugados": 4,
+        "GF": 12,
+        "GC": 19,
+        "Posicion": 8
       },
       {
         "NombreEquipo": "CORAZÓN DE MARÍA",
@@ -553055,15 +553064,6 @@
         "Jugados": 4,
         "GF": 14,
         "GC": 28,
-        "Posicion": 8
-      },
-      {
-        "NombreEquipo": "SAN PEDRO APÓSTOL",
-        "URLEscudo": "/static/escudos/Emblema_0159.jpg",
-        "Puntos": 1,
-        "Jugados": 4,
-        "GF": 19,
-        "GC": 29,
         "Posicion": 9
       },
       {
@@ -553262,21 +553262,21 @@
         "Posicion": 1
       },
       {
+        "NombreEquipo": "SAN BUENAVENTURA",
+        "URLEscudo": "/static/escudos/Emblema_0132.jpg",
+        "Puntos": 8,
+        "Jugados": 5,
+        "GF": 33,
+        "GC": 22,
+        "Posicion": 2
+      },
+      {
         "NombreEquipo": "SAGRADO CORAZÓN ROSALES \"ROJO\"",
         "URLEscudo": "/static/escudos/Emblema_0075.jpg",
         "Puntos": 6,
         "Jugados": 3,
         "GF": 29,
         "GC": 2,
-        "Posicion": 2
-      },
-      {
-        "NombreEquipo": "SAN BUENAVENTURA",
-        "URLEscudo": "/static/escudos/Emblema_0132.jpg",
-        "Puntos": 6,
-        "Jugados": 4,
-        "GF": 23,
-        "GC": 22,
         "Posicion": 3
       },
       {
@@ -553316,21 +553316,21 @@
         "Posicion": 7
       },
       {
-        "NombreEquipo": "CONCEPCIONISTAS PRINCESA",
-        "URLEscudo": "/static/escudos/Emblema_0136.jpg",
-        "Puntos": 0,
-        "Jugados": 3,
-        "GF": 9,
-        "GC": 33,
-        "Posicion": 8
-      },
-      {
         "NombreEquipo": "FRAY LUIS DE LEÓN \"B\"",
         "URLEscudo": "/static/escudos/Emblema_0002.jpg",
         "Puntos": 0,
         "Jugados": 4,
         "GF": 5,
         "GC": 34,
+        "Posicion": 8
+      },
+      {
+        "NombreEquipo": "CONCEPCIONISTAS PRINCESA",
+        "URLEscudo": "/static/escudos/Emblema_0136.jpg",
+        "Puntos": 0,
+        "Jugados": 4,
+        "GF": 9,
+        "GC": 43,
         "Posicion": 9
       }
     ],
