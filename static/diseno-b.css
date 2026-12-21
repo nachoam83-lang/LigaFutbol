@@ -405,3 +405,7 @@ html[data-diseno="b"][data-theme] #lista-equipos-lateral h3 { font-size: 1.9rem 
 
 /* ===== título «AGENDA» de la cabecera: más grande (Barlow Condensed) ===== */
 html[data-diseno="b"][data-theme] #main-title { font-size: 2.1rem !important; line-height: 1.05; font-weight: 800 !important; letter-spacing: .14em; }
+
+/* ===== botón MI EQUIPO / TODOS más estrecho para que quepa el texto de la jornada ===== */
+html[data-diseno="b"][data-theme] #btn-filtro-cal, html[data-diseno="b"][data-theme] #btn-filtro-res { min-width: 7.4rem !important; flex: 0 0 auto !important; padding-left: .6rem !important; padding-right: .6rem !important; font-size: .75rem !important; letter-spacing: .05em !important; gap: .4rem; }
+html[data-diseno="b"][data-theme] #btn-filtro-cal i, html[data-diseno="b"][data-theme] #btn-filtro-res i { width: 14px; height: 14px; margin-right: 0 !important; }
